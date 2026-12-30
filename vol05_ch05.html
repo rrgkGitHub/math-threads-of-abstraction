@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="sans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 5 章 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机 — 《抽象之脉》</title>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('abstraction_reader_prefs_v1')||'{}');var r=document.documentElement;if(p.fontSize)r.style.setProperty('--reader-font-size',Math.max(14,Math.min(26,parseInt(p.fontSize,10)||18))+'px');if(p.lineHeight)r.style.setProperty('--reader-line-height',p.lineHeight);if(p.maxWidth)r.style.setProperty('--reader-max-width',p.maxWidth);if(p.theme)r.setAttribute('data-theme',p.theme);if(p.font)r.setAttribute('data-font',p.font);if(p.tocHidden)r.setAttribute('data-toc','hidden');}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" /><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body data-page="chapter" data-slug="vol05_ch05.html" data-title="第 5 章 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机" data-vol-title="第五卷：驯服随机与不确定性">
+<div id="progress-bar"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="sidebar-toggle" title="目录" aria-label="展开或收起目录">☰</button>
+    <a class="topbar-brand" href="index.html">《抽象之脉》</a>
+    <span class="topbar-crumb">/ 第五卷</span>
+  </div>
+  <div class="topbar-right">
+    <div class="font-quick" aria-label="快捷调整字体大小">
+      <button type="button" class="font-btn" id="font-dec" title="缩小字号">A-</button>
+      <span class="font-size-label" id="font-size-label">18px</span>
+      <button type="button" class="font-btn" id="font-inc" title="放大字号">A+</button>
+    </div>
+    <button type="button" class="icon-btn" id="toc-toggle" title="展开或隐藏右侧本章目录" aria-label="展开或隐藏右侧本章目录">大纲</button>
+    <button type="button" class="icon-btn" id="settings-toggle" title="阅读设置">Aa</button>
+    <button type="button" class="icon-btn" data-open-search title="搜索 (Ctrl+K)">🔍</button>
+  </div>
+</header>
+<div class="settings-panel" id="settings-panel" role="dialog" aria-label="阅读设置">
+  <div class="settings-row">
+    <div class="settings-label"><span>字体大小</span><span id="font-size-slider-val">18px</span></div>
+    <div class="settings-slider-wrap">
+      <input type="range" id="font-size-slider" min="14" max="26" step="1" value="18" aria-label="调整字体大小" />
+      <button type="button" class="icon-btn" id="font-reset" title="恢复默认设置">重置</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>阅读主题</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn theme-btn-light" data-set-theme="light">日间白</button>
+      <button type="button" class="seg-btn theme-btn-sepia" data-set-theme="sepia">羊皮纸</button>
+      <button type="button" class="seg-btn theme-btn-dark" data-set-theme="dark">夜间黑</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>正文字体</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-font="sans">无衬线</button>
+      <button type="button" class="seg-btn" data-set-font="serif">衬线书刊</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>行距</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-lh="1.65">紧凑</button>
+      <button type="button" class="seg-btn" data-set-lh="1.85">标准</button>
+      <button type="button" class="seg-btn" data-set-lh="2.1">宽松</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>版心宽度</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-width="680px">窄栏</button>
+      <button type="button" class="seg-btn" data-set-width="820px">标准</button>
+      <button type="button" class="seg-btn" data-set-width="980px">宽栏</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>右侧目录</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-toc="show">显示</button>
+      <button type="button" class="seg-btn" data-set-toc="hide">隐藏</button>
+    </div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+<a class="sidebar-home" href="index.html">← 返回全书总目录</a>
+<details class="nav-vol"><summary>第一卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol01_ch01.html" href="vol01_ch01.html"><span>1. 尺规、信仰与第一次数学危机：无理数如何击碎“万物皆数”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch02.html" href="vol01_ch02.html"><span>2. 穷竭法与阿基米德的机械灵魂：古代切片逼近与手稿密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch03.html" href="vol01_ch03.html"><span>3. 【幕间悖论】芝诺的飞矢、阿基里斯与无限的早产</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch04.html" href="vol01_ch04.html"><span>4. 【符号之脉·上】零、等号与代数符号革命：思维加速器的诞生</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch05.html" href="vol01_ch05.html"><span>5. 笛卡尔坐标系与费马轨迹：给几何装上代数引擎</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch06.html" href="vol01_ch06.html"><span>6. 瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch07.html" href="vol01_ch07.html"><span>7. 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch08.html" href="vol01_ch08.html"><span>8. 微积分基本定理：斜率与面积竟然互为逆运算</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch09.html" href="vol01_ch09.html"><span>9. 第二次数学危机：贝克莱主教与“消失量的鬼魂”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch10.html" href="vol01_ch10.html"><span>10. 【幕间悖论】加百列号角：有限体积为何需要无限油漆？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch11.html" href="vol01_ch11.html"><span>11. 【跨界深潜·物理】微积分与宇宙发条：开普勒定律、引力与拉普拉斯妖</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第二卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol02_ch01.html" href="vol02_ch01.html"><span>1. 柯西与魏尔斯特拉斯的铁笼：极限严格化如何驱逐无穷小幽灵</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch02.html" href="vol02_ch02.html"><span>2. 泰勒展开：局部蕴含全局——用加减乘除克隆弯曲世界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch03.html" href="vol02_ch03.html"><span>3. 常微分方程与相空间：从单摆、阻尼到生态周期律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch04.html" href="vol02_ch04.html"><span>4. 纳维-斯托克斯与蝴蝶效应：庞加莱、洛伦兹如何击碎确定论幻想</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch05.html" href="vol02_ch05.html"><span>5. 傅里叶分析：把世界拆成音符——从热传导僵局到频域视角</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch06.html" href="vol02_ch06.html"><span>6. 虚数不是虚幻：把一维数轴拓展成二维旋转平面的欧拉公式</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch07.html" href="vol02_ch07.html"><span>7. 柯西积分定理与黎曼曲面：为什么复平面上的可导拥有不可思议的刚性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch08.html" href="vol02_ch08.html"><span>8. 最速降线与变分法：伯努利兄弟的世纪战书与最小作用量原理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch09.html" href="vol02_ch09.html"><span>9. 病态函数与勒贝格测度：竖切不行就横切，积分大厦的彻底重建</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch10.html" href="vol02_ch10.html"><span>10. 【幕间悖论】巴拿赫-塔斯基分球悖论：一颗豌豆能否拆成两颗太阳？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch11.html" href="vol02_ch11.html"><span>11. 泛函分析：把整条函数压缩成无限维希尔伯特空间里的一个点</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch12.html" href="vol02_ch12.html"><span>12. 【幕间学派】哥廷根分析王朝：狄利克雷、黎曼与希尔伯特如何接管量子物理语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch13.html" href="vol02_ch13.html"><span>13. 【跨界深潜·物理与工程】从弦振动、不确定性原理到通信信号：分析学帝国的现代脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第三卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol03_ch01.html" href="vol03_ch01.html"><span>1. 跳出行列式算术泥潭：矩阵是空间的拉伸、挤压、旋转与基变换</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch02.html" href="vol03_ch02.html"><span>2. 特征向量与奇异值分解：剧烈变换中的不动骨架与数据降维之核</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch03.html" href="vol03_ch03.html"><span>3. 【幕间悖论】高维空间的橘子皮陷阱：为什么高维球体几乎只剩表皮？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch04.html" href="vol03_ch04.html"><span>4. 第五公设两千年悬案：高斯、罗巴切夫斯基、鲍耶与非欧几何破茧</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch05.html" href="vol03_ch05.html"><span>5. 高斯的绝妙定理：为什么折一下披萨就不耷拉，而地球仪总画不平？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch06.html" href="vol03_ch06.html"><span>6. 黎曼 1854 年就职演讲：摆脱外部三维空间，从内部测量弯曲流形</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch07.html" href="vol03_ch07.html"><span>7. 【跨界深潜·物理】引力不是超距力，而是弯曲的时空：黎曼几何如何托起广义相对论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch08.html" href="vol03_ch08.html"><span>8. 橡皮泥几何学与欧拉示性数：咖啡杯与甜甜圈在拓扑眼里为何同源</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch09.html" href="vol03_ch09.html"><span>9. 基本群、庞加莱猜想与佩雷尔曼：从绳套测洞到拒领百万美元的孤绝证明</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch10.html" href="vol03_ch10.html"><span>10. 分形与自相似：曼德勃罗为何说“英国海岸线长度是伪问题”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch11.html" href="vol03_ch11.html"><span>11. 【跨界深潜·图形与 AI】四元数旋转、微分流形与数字视觉世界的空间底座</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第四卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol04_ch01.html" href="vol04_ch01.html"><span>1. 文艺复兴方程决斗：塔尔塔利亚、卡尔达诺与被实根逼出来的虚数</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch02.html" href="vol04_ch02.html"><span>2. 五次方程为何无解？阿贝尔的寒门悲歌与伽罗瓦决斗前夜的思想革命</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch03.html" href="vol04_ch03.html"><span>3. 告别算数字，拥抱运算结构：群、环、域如何提炼宇宙的对称性语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch04.html" href="vol04_ch04.html"><span>4. 埃米·诺特的桥梁：为什么自然界每一种连续对称性必对应一条守恒律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch05.html" href="vol04_ch05.html"><span>5. 【跨界深潜·物理】李群、规范场与基本粒子动物园：对称群如何预言新粒子</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch06.html" href="vol04_ch06.html"><span>6. 素数的孤寂与秩序：从欧几里得无穷证明到少年高斯的素数密度律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch07.html" href="vol04_ch07.html"><span>7. 素数的交响乐：欧拉乘积、黎曼 ζ 函数与零点上的素数密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch08.html" href="vol04_ch08.html"><span>8. 时钟算术与费马小定理：从最无用的纯数论到现代数字护城河</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch09.html" href="vol04_ch09.html"><span>9. 【跨界深潜·信息安全】质因数分解与椭圆曲线：纯数学如何守卫每一次网络通信</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch10.html" href="vol04_ch10.html"><span>10. 用代数给高维空间拍 X 光片：同调群、贝蒂数与看不见的空洞</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch11.html" href="vol04_ch11.html"><span>11. 格罗滕迪克与“上涨的潮水”：概形如何重构代数几何大厦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch12.html" href="vol04_ch12.html"><span>12. 七年阁楼密战：怀尔斯如何以模形式与椭圆曲线终结费马大定理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch13.html" href="vol04_ch13.html"><span>13. 【幕间学派】布尔巴基秘密结社：咖啡馆公理化狂飙与“过度抽象杀死直觉”大争论</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol" open><summary>第五卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol05_ch01.html" href="vol05_ch01.html"><span>1. 赌桌上的通信：帕斯卡、费马与分赌注难题如何给偶然性立法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch02.html" href="vol05_ch02.html"><span>2. 概率论的公理化：莫斯科学派的柯尔莫哥洛夫如何把偶然变成测度</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch03.html" href="vol05_ch03.html"><span>3. 大数定律与中心极限定理：无数杂乱随机叠加为何必然涌现钟形曲线</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch04.html" href="vol05_ch04.html"><span>4. 贝叶斯逆概率：随新证据到来动态更新主观信念的理性算法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link active" data-chapter-slug="vol05_ch05.html" href="vol05_ch05.html"><span>5. 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch06.html" href="vol05_ch06.html"><span>6. 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch07.html" href="vol05_ch07.html"><span>7. 无记忆的马尔可夫链与花粉狂舞：爱因斯坦、维纳与布朗运动</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch08.html" href="vol05_ch08.html"><span>8. 锯齿噪声的微积分：伊藤清如何在“处处不可微”世界立起伊藤引理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch09.html" href="vol05_ch09.html"><span>9. 【跨界深潜·金融与经济】从复利 e、马科维茨组合到期权定价与肥尾崩盘</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch10.html" href="vol05_ch10.html"><span>10. 博弈论与机制设计：冯·诺依曼、纳什均衡、囚徒困境与激励相容</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch11.html" href="vol05_ch11.html"><span>11. 香农信息熵与汉明纠错码：把“信息”变为物理量并划定通信硬极限</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第六卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol06_ch01.html" href="vol06_ch01.html"><span>1. 柯尼斯堡七桥：欧拉如何撕掉距离尺子，发明只认连接关系的图论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch02.html" href="vol06_ch02.html"><span>2. 拉姆齐定理与埃尔德什：为什么完全的无序在足够大的系统里绝对不可能</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch03.html" href="vol06_ch03.html"><span>3. 小世界与无标度网络：六度分隔、PageRank 矩阵与系统韧性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch04.html" href="vol06_ch04.html"><span>4. 战时物流与单纯形法：康托罗维奇、丹齐格与高维多面体寻优</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch05.html" href="vol06_ch05.html"><span>5. 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch06.html" href="vol06_ch06.html"><span>6. 向近似妥协的智慧：有限元、FFT 与蒙特卡洛如何用算力破局无解方程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch07.html" href="vol06_ch07.html"><span>7. 什么是“可计算”？图灵机、丘奇演算与停机问题划出的第一道计算硬边界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch08.html" href="vol06_ch08.html"><span>8. 库克-莱文定理与 P vs NP：寻找解比验证解究竟难多少？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch09.html" href="vol06_ch09.html"><span>9. 【跨界深潜·AI 底层】深度学习的高维非凸谜题：交叉熵、损失地形与反向传播</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch10.html" href="vol06_ch10.html"><span>10. 【跨界深潜·大模型】注意力机制的几何本质：向量空间投影与压缩规律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch11.html" href="vol06_ch11.html"><span>11. 计算边界的未来：量子加速想象与物理算力的终极天花板</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第七卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol07_ch01.html" href="vol07_ch01.html"><span>1. 康托尔的天堂与孤战：对角线法如何证明“无穷大竟然分大小”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch02.html" href="vol07_ch02.html"><span>2. 第三次数学危机：罗素的一封信如何炸毁弗雷格毕生建造的逻辑地基</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch03.html" href="vol07_ch03.html"><span>3. 哲学三派百年大决裂：逻辑主义、形式主义与直觉主义的生死交锋</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch04.html" href="vol07_ch04.html"><span>4. 一阶逻辑与希尔伯特纲领：把全部数学公理化为无矛盾符号系统的雄心</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch05.html" href="vol07_ch05.html"><span>5. 哥德尔不完备定理：用数论编码自我指涉，划定人类形式理性的永恒裂缝</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch06.html" href="vol07_ch06.html"><span>6. 连续统假设与力迫法：为何有些真理在现行公理中“既不能证真也不能证伪”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch07.html" href="vol07_ch07.html"><span>7. 范畴论：艾伦伯格与麦克莱恩抽空集合元素，只用“箭头”重构数学版图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch08.html" href="vol07_ch08.html"><span>8. 米田引理、拓扑斯与函子：上帝视角如何打通代数、逻辑与函数式编程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch09.html" href="vol07_ch09.html"><span>9. 【基础悖论总览】希尔伯特无限旅馆、语义悖论与“数学是发明还是发现”</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第八卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol08_ch01.html" href="vol08_ch01.html"><span>1. 【黄金学派】哥廷根的黄昏：纳粹狂潮一夜倾覆百年灯塔与普林斯顿新火种</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch02.html" href="vol08_ch02.html"><span>2. 【黄金学派】莫斯科学派的孤岛奇迹：简陋讨论班如何迸发跨时代创造力</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch03.html" href="vol08_ch03.html"><span>3. 【黄金学派】剑桥走廊与“1729”：哈代与拉马努金跨越文明的公式直觉</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch04.html" href="vol08_ch04.html"><span>4. 【符号之脉·下】符号如何重写人类大脑：从虚数 i、Σ 到爱因斯坦求和与交换图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch05.html" href="vol08_ch05.html"><span>5. 【跨界深潜·生命与社会】图灵斑图、SIR 传染病与演化博弈：数学如何长出生命纹路</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch06.html" href="vol08_ch06.html"><span>6. 千禧年七大难题（上）：黎曼猜想与 BSD 猜想——数论皇冠上的未解悬赏</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch07.html" href="vol08_ch07.html"><span>7. 千禧年七大难题（下）：杨-米尔斯质量间隙、霍奇猜想与湍流之谜</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch08.html" href="vol08_ch08.html"><span>8. 朗兰兹纲领：数学界的罗塞塔石碑——连接数论、群表示与几何的大统一梦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch09.html" href="vol08_ch09.html"><span>9. 人类看不完的证明算不算证明？四色定理、开普勒猜想与机器验证风暴</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch10.html" href="vol08_ch10.html"><span>10. Lean 形式化与 AI 数学家：当机器成为发现定理的共同作者</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch11.html" href="vol08_ch11.html"><span>11. 终章：回应维格纳之问——为何人类脑海里的抽象之脉，能精准锁定宇宙的脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+</aside>
+<main class="main-col">
+  <div class="article-wrap">
+    <div class="chapter-meta-bar">
+      <span class="meta-pill">第五卷</span>
+      <span>约 22,881 字</span>
+      <span>预计阅读 54 分钟</span>
+    </div>
+    <article class="article-body">
+<h1>第 5 章 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机</h1>
+<h2 id="sec-01">5.1 看不见的底盘：基础概率谬误、自然频率与法庭冤案</h2>
+
+<p>在上一章（第5卷第4章），我们见证了逆概率工具如何一步步走入现代病房：面对发病率仅千分之一、灵敏度与特异度均为 99% 的筛查，单次阳性结果对应的真实患病概率不过 <strong>9.02%</strong>，只有经过第二次独立阳性检测，后验信念才会跃升到 <strong>90.75%</strong>。那个算例干净利落，可它同时留下了一个令人不安的疑问。</p>
+<p>公式明明只有一行，分子分母加减乘除不过小学算术。可为什么在真实世界里，经验丰富的医生、受过严格训练的科学家、乃至手握生杀大权的法官与陪审团，依然会一批接一批地在同一个坑里跌倒？</p>
+<p>答案不在黑板上的代数技巧里，而在人类大脑的出厂设置里。测度公理（第5卷第2章）替随机事件立好了严密语法，中心极限定理（第5卷第3章）为大样本平均值锻造了钟形护甲，贝叶斯定理（第5卷第4章）也给出了更新信念的齿轮。然而，一旦这些精致工具离开理想实验室，走进吵闹的急诊室、昏暗的十字路口和庄严的刑事法庭，<strong>数据本身并不会开口说话</strong>。真正让判断翻船的，往往不是计算错了小数点，而是我们一头扑向了眼前最鲜活的细节，顺手把脚下那块巨大的背景底盘忘得一干二净。</p>
+<h3 id="sub-001">一、三十名律师与七十名工程师：代表性直觉如何吞没分母</h3>
+
+<p>1973 年，两位以色列认知心理学家——<strong>丹尼尔·卡尼曼</strong>（Daniel Kahneman，1934—2024）与<strong>阿莫斯·特沃斯基</strong>（Amos Tversky，1937—1996）——在《心理学评论》上发表了一篇足以改写行为科学版图的论文《预测心理学》。他们没有给受试者摆出复杂的微积分难题，只是讲了一个像茶余饭后闲聊一样平淡的小故事。</p>
+<p>实验者告诉第一组受试者：心理学家从一个包含 <strong>100 名专业人士</strong>的群体里随机抽出了一个人，这群人由 <strong>30 名工程师</strong>和 <strong>70 名律师</strong>组成。实验者又告诉第二组受试者：比例正好颠倒过来，群体里有 <strong>70 名工程师</strong>和 <strong>30 名律师</strong>。接下来，两组人都读到了同一段人物素描：</p>
+<blockquote>
+<p>杰克今年 45 岁，已婚，有四个孩子。他总体上保守、谨慎、有进取心。他对政治和社会议题毫无兴趣，大部分空闲时间都花在木工、帆船和数学谜题上。</p>
+</blockquote>
+<p>读完这段话，受试者只需要回答一个问题：<strong>杰克是工程师的概率有多大？</strong></p>
+<p>按理说，群体构成相差如此悬殊，两组答案应该拉开巨大的鸿沟。如果你先闭眼不看描述，在“70 名工程师、30 名律师”的屋子里瞎抓一人，抓到工程师的初始机会是 70%；而在“30 名工程师、70 名律师”的屋子里瞎抓，初始机会只有 30%。即使杰克的素描听起来很像工程师，这份背景底盘也必须死死拽住你的判断。</p>
+<p>实验结果却让学界哗然。无论工程师原本占七成还是只占三成，两组受试者给出的平均概率<strong>几乎纹丝不动，双双贴近 90% 左右</strong>！卡尼曼和特沃斯基在 1974 年的《科学》综述里点破了这只看不见的手：人脑在面对不确定性时，最偷懒也最顺手的捷径叫做<strong>代表性启发式</strong>。我们不是去算“人群里到底有多少工程师”，而是在心里拿杰克的性格画像去比对“典型工程师模板”。只要画像越贴近模板，大脑就越兴奋地把相似度直接当成了概率。</p>
+<p>为了进一步测试这种直觉到底有多顽固，特沃斯基与卡尼曼在 1980 年发表了另一道流传半个世纪的经典难题——<strong>夜间蓝绿出租车案</strong>。</p>
+<p>某座城市里，所有出租车只有两家公司：<strong>绿色出租车占 85%，蓝色出租车占 15%</strong>。一天夜里，一辆出租车肇事逃逸。一名目击者指认肇事车辆是蓝色的。法庭随后在相同夜间照明条件下对目击者做了测试：无论开过的是蓝车还是绿车，目击者都有 <strong>80%</strong> 的概率识别正确，有 <strong>20%</strong> 的概率看走眼。</p>
+<p>请问：在这份目击证词之下，肇事车辆真是蓝色出租车的概率有多大？</p>
+<p>绝大多数读到题目的人，包括大量数学系大学生，都会不假思索地脱口而出 <strong>80%</strong>。他们盯着目击者那耀眼的 80% 准确率，觉得“城市里绿车多还是蓝车多，跟我眼前这个目击者有什么关系？”</p>
+<p>把百分比先放到一边，直接请出 100 辆发生夜间事故的出租车，排成两排站到灯光下数人头：</p>
+<ul>
+<li><strong>第一排是 15 辆蓝车</strong>。目击者有八成机会认对，于是其中 <strong>12 辆</strong>被指认为“蓝车”（另有 3 辆被误看成绿车）。</li>
+<li><strong>第二排是 85 辆绿车</strong>。目击者有两成机会看走眼，于是其中 <strong>17 辆</strong>绿车也被指认为“蓝车”（其余 68 辆被正确看成绿车）。</li>
+</ul>
+<p>现在抬头数一数：嘴上被喊成“蓝车”的车辆，一共站出来 12 + 17 = <strong>29 辆</strong>。在这 29 辆嫌疑车里，真正的蓝车只有 12 辆，混进来冒充蓝车的绿车却足足有 17 辆。</p>
+<p>因此，肇事车辆真的是蓝车的概率其实是：</p>
+$$P(\text{Blue} \mid \text{Report Blue}) = \frac{0.15 \times 0.80}{0.15 \times 0.80 + 0.85 \times 0.20} = \frac{12}{12 + 17} = \frac{12}{29} \approx 41.4\%$$
+<p>在这条式子里，分子 $0.15 \times 0.80$ 代表真实命中的蓝车份额，对应那 12 辆车；分母里的第二项 $0.85 \times 0.20$ 代表误报份额——绿车队伍太庞大，难免被目击者看花眼，对应那 17 辆车。决定最终胜负的，不仅是 80% 的识别准确度，更是绿车与蓝车高达 85 比 15 的基数悬殊。</p>
+<p>就算目击者八成靠得住，肇事车<strong>依然更有可能是绿色的（58.6%）</strong>。卡尼曼与特沃斯基将这种“紧盯眼前线索、无视背景基数”的思维盲区，正式命名为<strong>基础概率谬误</strong>（也称基础率忽略）。后来他们发现，只有当人们感到“绿车占比大”与肇事存在某种因果联想时，比如改成“85% 的事故发生在绿车司机身上”，大脑才肯勉强把那个被抛弃的分母请回牌桌。</p>
+<h3 id="sub-002">二、把百分比拆成人头：自然频率的“显形术”</h3>
+
+<p>既然人脑对孤立的百分比如此迟钝，那是不是人类天生就学不会贝叶斯推理？</p>
+<p>1995 年，德国心理学家<strong>格尔德·吉仁泽</strong>（Gerd Gigerenzer，1947—至今）与合作者<strong>乌尔里希·霍夫拉格</strong>（Ulrich Hoffrage）在《心理学评论》上提出了一个截然不同的视角。他们重新审视了学者<strong>戴维·埃迪</strong>（David Eddy）在 1982 年做过的一项调查：面对一套标准乳房 X 光筛查条件概率题，绝大多数临床医生给出的患癌估计竟高达 <strong>70% 到 80%</strong>。</p>
+<p>那道题的条件概率表述长这样：某年龄段无症状女性的乳腺癌患病率是 <strong>1%</strong>；如果患者真的患病，乳房 X 光检查呈阳性的概率是 <strong>80%</strong>；如果患者健康无病，检查却给出假阳性的概率是 <strong>9.6%</strong>。请问，一名女性检测呈阳性，她真的患乳腺癌的概率有多高？</p>
+<p>你若照着教科书掏出条件概率公式硬套，满眼都是小数乘小数，连资深医生都会头皮发麻。吉仁泽却换了一副眼镜——这是我们贯穿本章的“统计排雷五连问”中的<strong>第一问：先问分母有多大？</strong></p>
+<p>他主张，人类祖先在几十万年的狩猎采集演化里，从来没有读过“0.096”这样的标准化小数，大脑真正擅长处理的，是<strong>“十个人里有八个，一千个人里有九十五个”</strong>的整个人头计数。他把这套呈现方式称为<strong>自然频率</strong>。</p>
+<p>现在，我们用吉仁泽的自然频率重新拆装同一道筛查题。假想一座坐满 <strong>1,000 名</strong>无症状女性的体检大厅：</p>
+<ol>
+<li>按照 1% 的底盘，真患乳腺癌的有 <strong>10 人</strong>，健康无病的有 <strong>990 人</strong>。</li>
+<li>检查那 10 名真患者，按 80% 灵敏度，检出 <strong>8 名阳性</strong>。</li>
+<li>检查那 990 名健康人，按 9.6% 误报率，约有 <strong>95 名健康人也被贴上阳性标签</strong>（精确期望值 95.04 人）。</li>
+</ol>
+<p>让所有拿到阳性化验单的女性站起来，总数是 8 + 95 = <strong>103 人</strong>。其中真生病的只有 <strong>8 人</strong>，误报受惊的却有 <strong>95 人</strong>：</p>
+$$\frac{8}{8 + 95} = \frac{8}{103} \approx 7.8\%$$
+<p>从 70%—80% 暴跌到 <strong>7.8%</strong>，不是数学变了魔术，而是自然频率把分母差距直接摊在了桌面上。吉仁泽与霍夫拉格的对照实验证实：只需把条件概率改写成自然频率，受试者不经公式培训，正确推理的比例就大幅跃升。</p>
+<p>不过，自然频率也有一条诚实的边界：它只是“算术放大镜”，帮你看清已知参数下的比例结构；如果灵敏度或患病率本身采集失真，再通透的人头计数也照样算出错结论。更危险的是，当这种分母盲区闯入刑事法庭时，代价不再是一张虚惊一场的复查单，而是一个无辜者一生的自由。</p>
+<h3 id="sub-003">三、当条件概率倒置走进刑事法庭：检察官谬误</h3>
+
+<p>想象一座居住着 <strong>100 万人口</strong>的现代大都市。某夜发生一起入室抢劫案，现场留下一枚血迹样本。警方在数据库中比对后，锁定了城里一名此前并无任何直接不在场冲突的普通市民。控方专家站上证人席，神情庄重地宣读报告：“这种罕见血型在普通人群中的随机匹配概率，只有 <strong>十万分之一</strong>！”</p>
+<p>话音未落，陪审团里已有半数人暗自点头：十万分之一，那这名被告几乎铁定就是凶手了吧？至少有 99.999% 的可能是他！</p>
+<p>请立刻按下暂停键。控方在无意或有意间掉包了条件概率的箭头方向。</p>
+<p>“随机抓一个清白市民，血型恰好撞上的概率是十万分之一”，写成符号是 $P(E \mid H_0) = 1/100{,}000$，其中 $E$ 代表“血型匹配这份证据”，$H_0$ 代表“被告是清白的”。</p>
+<p>可陪审团和法官真正想知道的，却是箭头反过来的另一个数：“既然血型已经撞上了，被告依然是清白的概率有多大？”，写成符号是 $P(H_0 \mid E)$。</p>
+<p>1987 年，美国学者<strong>威廉·C·汤普森</strong>（William C. Thompson）与<strong>爱德华·L·舒曼</strong>（Edward L. Schumann）在《法律与人类行为》期刊上，把这种把 $P(E \mid H_0)$ 当成 $P(H_0 \mid E)$ 的致命倒置，正式命名为<strong>检察官谬误</strong>。</p>
+<p>我们同样把抽象概率拆成这座城市里的真实人头。一百万市民里，即使随机撞上的概率只有十万分之一，全城也照样有 <strong>10 名</strong>无辜者天然拥有这同一种血型！假如警方除了这份血型比对外，手里没有任何目击证人、监控录像或作案动机证据，那么在“全城 10 名无辜匹配者 + 1 名真凶”这 <strong>11 名</strong>候选人里，眼前这位被告其实是清白路人的概率高达：</p>
+$$P(H_0 \mid E) = \frac{10}{10 + 1} = \frac{10}{11} \approx 90.9\%$$
+<p>从“只有十万分之一可能是无辜的”，瞬间翻转成“<strong>高达九成以上可能是冤枉的</strong>”！决定两者天差地别的，正是那个被法庭遗忘的分母基数——城市总人口究竟有多大。</p>
+<p>有意思的是，汤普森与舒曼在 1987 年还同时点破了硬币的另一面：<strong>辩方谬误</strong>。狡猾的辩护律师有时会反过来喊道：“一百万人的城里有 11 个人血型一样，单凭血型他只有九成一是无辜的，所以这份证据根本毫无价值！”这种说法同样荒谬：如果原本随机抓一名路人他是凶手的概率只有百万分之一，一份血型匹配证据已经把他的嫌疑暴涨了近十万倍（从百万分之一飙升至十一分之一，即约 9.1%）。<strong>DNA 或血型证据绝非无用，它只是不能孤立地取代其他证据链与合理的先验背景。</strong></p>
+<p>遗憾的是，这些清晰的数学警示发表于 1987 年，但法庭大门依然在十多年后对它们紧闭。紧接着，两起震动欧洲的真实悲剧先后上演。</p>
+<h3 id="sub-004">四、两起血泪冤案：萨莉·克拉克与露西亚·德·伯克</h3>
+
+<p>第一起悲剧发生在英国。1996 年 12 月，英国女律师<strong>萨莉·克拉克</strong>（Sally Clark，1964—2007）年仅 11 周大的长子突然猝死；1998 年 1 月，她 8 周大的次子也在家中不幸离世。警方随后逮捕了克拉克，指控她蓄意杀害两名亲生婴儿。</p>
+<p>1999 年秋天的庭审上，英国著名儿科医生<strong>罗伊·梅多</strong>（Roy Meadow，1933—至今）作为控方专家证人出庭。梅多此前曾提出所谓“梅多法则”：一个家庭出现一例婴儿猝死是悲剧，出现两例便十分可疑，出现三例除非能证明是自然死亡，否则就当作谋杀。在法庭上，梅多引用一份研究估计：在一个不吸烟、经济条件良好、母亲年过 26 岁的英国家庭里，单个婴儿发生婴儿猝死综合征（SIDS）的概率大约是 <strong>1/8,543</strong>。</p>
+<p>紧接着，梅多做了一道令统计学家直呼荒唐的乘法。他把两个数字直接平方：</p>
+$$\frac{1}{8{,}543} \times \frac{1}{8{,}543} = \frac{1}{72{,}982{,}849} \approx 1.37 \times 10^{-8}$$
+<p>换算下来，大约就是 <strong>1/7,298 万</strong>（庭审中常取整念作“七千三百万分之一”）。梅多甚至打了个生动的比方：这好比连押四次 80 比 1 的冷门赛马全部赢钱。1999 年 11 月，克拉克被裁定双重谋杀罪成立，判处终身监禁。</p>
+<p>这道判决书里，叠放着<strong>两层致命的统计崩塌</strong>。</p>
+<p>第一层崩塌是<strong>盲目套用独立性假设</strong>。把两起事件概率直接相乘 $P(A \cap B) = P(A)P(B)$，前提是两件事彼此完全独立、毫无共享隐患。可两名亲兄弟同住一个屋檐下，共享同一套遗传基因、同一处睡眠环境和同一批潜伏细菌。只要存在共同的生物学或环境脆弱因素，第一例不幸发生后，同一家庭再次自然猝死的条件概率就会远高于普通家庭。独立相乘在此彻底失效。</p>
+<p>第二层崩塌正是<strong>检察官谬误</strong>。退一万步讲，即便自然双重猝死真的稀罕到“七千三百万分之一”，陪审团难道不应该同时问一句：一个毫无虐待前科的母亲，连续谋杀两名亲生婴儿的先验概率又有多低？两件极端罕见的事狭路相逢，比较它们必须看<strong>相对赔率比</strong>，绝不能只把自然原因的小数字拍在桌上，却默认谋杀的概率等于 1。</p>
+<p><strong>2001 年 10 月</strong>，英国皇家统计学会破例发布公开声明，严厉指出“1/7,300 万”在统计上<strong>毫无科学依据</strong>。后来律师又揭露控方隐瞒了一份关键微生物报告——克拉克次子体内其实检出了致命的金黄色葡萄球菌感染证据。<strong>2003 年 1 月</strong>，英国上诉法院撤销全部谋杀定罪。可长达三年的铁窗与丧子剧痛已摧毁她的身心，<strong>2007 年 3 月</strong>，这位冤案受害者在家中离世，年仅 42 岁。</p>
+<p>类似的一幕，竟然很快在北海对岸的荷兰重演。</p>
+<p>2000 年前后，海牙一家儿童医院的护士<strong>露西亚·德·伯克</strong>（Lucia de Berk，1961—至今）被怀疑在值班期间暗害病人。原因听起来很“吓人”：医院里好几起突发急救和死亡事件，碰巧都落在她的班次上。2003 年至 2004 年间，控方委托心理学家兼法律学者<strong>亨克·埃尔弗斯</strong>（Henk Elffers）计算巧合概率，法庭上抛出了一个极端微小的概率——仅仅凭运气遇上这么多起死亡事件，概率只有 <strong>3.42 亿分之一</strong>。</p>
+<p>2003 年初审与 2004 年二审，露西亚被判处终身监禁。</p>
+<p>所幸，数字没有永远沉默。莱顿大学英荷数理统计学家<strong>理查德·D·吉尔</strong>（Richard D. Gill，1951—至今）等学者介入复查后，顺藤摸瓜掀开了这笔“3.42 亿分之一”的黑箱，查出的问题比预想还要严重：</p>
+<p>首先，调查人员陷入了<strong>事后划线</strong>的圈套：他们先挑出露西亚值班时发生死亡最多的那家医院与那段时间窗，再去用这批已经被挑选过的数据检验“她是否异常”，这就相当于先朝墙壁随意射箭，再绕着箭孔画靶心。其次，埃尔弗斯在合并多所医院数据时，直接把几家医院的极小 p 值机械相乘，犯下了严重的统计学公式滥用错误，更遗漏了部分本该纳入分母的总班次与病例记录。最后，复核人员甚至发现，若干被指控为“投毒谋杀”的死亡病例，根本就没有可靠的毒理证据支持，纯属危重患儿的自然恶化。</p>
+<p>吉尔与同侪发起公开联署并递交严谨报告。<strong>2008 年 10 月</strong>，荷兰最高法院下令重开此案；<strong>2010 年 4 月</strong>，上诉法院彻底宣判露西亚·德·伯克无罪释放，荷兰司法大臣亲自致歉，这起冤案被载入现代法统计学教科书，成为警示后世的经典铁案。</p>
+<p>回顾这两起冤案，你会发现基础概率谬误并不是心理实验室里的无害小把戏。一旦人们忘了追问“总人数有多少”“另一种解释有多罕见”“到底有多少个班次没出事”，数学就会从辨伪的利刃滑落成伤人的凶器。</p>
+<p>而在露西亚案的查证过程中，吉尔抓出了一个更隐蔽的幽灵：调查员只盯着出事班次，却忽视了大批平安度过的夜班。这种“只看进门样本，遗忘沉默大多数”的陷阱，正是统计学暗礁的下一道险滩。</p>
+<h2 id="sec-02">5.2 沉默的坟场：伯克森悖论、瓦尔德弹孔考证与幸存者偏差</h2>
+
+<p>在法庭上，失踪的往往是一个庞大的<strong>背景分母</strong>；而在诊所、工厂、机场与金融市场里，失踪的往往是<strong>一整批再也没有机会走进统计表的人</strong>。</p>
+<p>把我们贯穿本章的“统计排雷五连问”往前推进到<strong>第二问：先问谁没进门？</strong></p>
+<p>很多初学者以为，只要样本量够大、记录够工整、计算公式没有一丝瑕疵，统计结论就必然靠谱。遗憾的是，如果走进表格的那批数据本身经过了一道看不见的“筛选闸门”，那么无论你在电脑里跑多少遍回归、画出多么精美的曲线，算出来的都可能是一个被闸门彻底扭曲的镜像。这个镜像有时会把毫无关系的两个因素硬扯成“仇敌”，有时则会把最致命的弹孔悄悄抹得一干二净。</p>
+<h3 id="sub-005">一、医院病床上的假性宿敌：伯克森 1946 年的警告</h3>
+
+<p>1946 年，美国梅奥诊所的医生兼生物统计学家<strong>约瑟夫·伯克森</strong>（Joseph Berkson，1899—1982）在《生物统计通报》上发表了一篇只有七页的论文。论文标题冷静克制：《四格表分析应用于医院数据的局限性》。可它扔进医学界的，却是一颗不折不扣的深水炸弹。</p>
+<p>当时的临床医学家非常喜欢做一类研究：去医院档案室翻出一批住院病人的病历，画一张简单的四格表，看看“胆囊炎”和“糖尿病”是不是经常一起出现。如果在住院病人里发现两种疾病总是碰不到一块，研究人员往往会欣喜若狂地宣布：“我们发现了一种生物学保护机制！得过甲病的人，似乎不容易得乙病！”</p>
+<p>伯克森在纸上画了几组极简的算式，冷冷地泼下了一盆冷水：<strong>就算甲病和乙病在街头巷尾完全独立、井水不犯河水，只要你只翻医院里的住院病历，它们也会立刻显现出刺眼的“互斥假象”！</strong></p>
+<p>我们不搬抽象定理，直接搭一座拥有 <strong>1,000 名</strong>社区居民的小镇，亲眼看着这道魔术是怎么变出来的。</p>
+<p>假设小镇里有两类完全互不相干的疾病：A 病（比如慢性呼吸病）和 B 病（比如某类关节炎）。在全体居民中，两病的发生彼此独立：</p>
+<ul>
+<li>患 A 病的比例恰好是 <strong>20%</strong>（200 人），没患 A 病的是 800 人；</li>
+<li>患 B 病的比例也恰好是 <strong>20%</strong>（200 人），没患 B 病的是 800 人。</li>
+</ul>
+<p>因为彼此独立，小镇四类居民人数一目了然：两病皆患 40 人（1,000 × 0.2 × 0.2），只患 A 病 160 人，只患 B 病 160 人，两病皆无 640 人。</p>
+<p>站在街口随便问一名 A 病患者“有没有 B 病”，答案是 40 / 200 = 20%；再问一名没有 A 病的居民，答案还是 160 / 800 = 20%。两病毫无瓜葛。</p>
+<p>现在立起医院大门这道<strong>筛选闸门</strong>。假设健康人不会住院（0%）；患 A 病有 50% 住院，患 B 病也有 50% 住院；两病叠加时，只要任一病触发住院就算入院，因此住院率升至 1 − 0.5 × 0.5 = <strong>75%</strong>。走进病房点数：</p>
+<ul>
+<li>两病皆患：40 × 75% = <strong>30 人</strong>；</li>
+<li>只患 A 病：160 × 50% = <strong>80 人</strong>；</li>
+<li>只患 B 病：160 × 50% = <strong>80 人</strong>；</li>
+<li>两病皆无：<strong>0 人</strong>。</li>
+</ul>
+<p>现在把医院当成全世界，重算那两道问题：在住院的 A 病患者（30 + 80 = 110 人）里，同时患 B 病的比例是 30 / 110 ≈ <strong>27.3%</strong>；而在住院却没有 A 病的患者（80 人）里，患 B 病的比例竟飙升到了 80 / 80 = <strong>100%</strong>。</p>
+<p>在街口明明独立的两病，一跨进医院门槛，就演变成了刺眼的负相关。哪怕调低住院率，或再塞进大批骨折住院者，只要 A 病和 B 病各自都能推高入院概率，这道虚假负相关就挥之不去。把动作放慢便一目了然：<strong>“住在医院里”是一道双开关闸门</strong>。既然人已经进了门，又没打开 A 开关，那他多半靠 B 开关推开了门。</p>
+<p>这种由共同结果筛选引发的虚假关联，叫作<strong>伯克森悖论</strong>，在现代因果推断里也称<strong>碰撞偏倚</strong>。两股无关水流撞进同一个水池，若你只蹲在池子里舀水研究，就会误以为左水流升高是因为右水流变弱了。</p>
+<h3 id="sub-006">二、从颜值与才华到新冠住院研究：看不见的筛选闸门</h3>
+
+<p>离开医院，你会惊奇地发现伯克森的隐形闸门几乎无处不在。</p>
+<p>年轻人在校园或社交圈里常流传着一句带着酸味的经验：“怎么感觉长得特别好看的人，通常都不太有才华；而非常有才华的人，长相往往比较普通？”</p>
+<p>假如在全部同龄人当中，“颜值”和“才华”其实彼此独立（既没有上帝公平分配的补偿，也没有必然同高的绑定），为什么你在自己的理想社交圈、顶尖名校或者热门演艺公司里，依然强烈地感受到这股“此消彼长”的负相关？</p>
+<p>画一道斜线就能瞬间解开这个谜团。假设只有“颜值 + 才华”总分够高的人，才会被你纳入视野（比如能进同一家光鲜机构，或值得你多看一眼）。现在画出一块直角坐标系，横轴是颜值，纵轴是才华。原本整片正方形里均匀撒满了无数点，毫无斜率。可一旦你拿剪刀剪掉“总分太低”的左下角，剩下的三角形点云里立刻浮现出一条清晰向右下倾斜的负相关趋势线！在留下来的那群人里，如果一个人的才华非常平庸，他能跨过门槛站在你面前，大概率得靠极高的颜值弥补；反之，一个长相普通却能跻身圈子的人，多半靠的是过硬的才华。<strong>那条负相关线根本不在人群里，它长在你的筛选剪刀上。</strong></p>
+<p>这同样解释了招聘与录取中的错觉：在已录取学生里，考试分高者的推荐信反而略显平淡，只因考分失手却仍能进门者，多半怀揣耀眼推荐信。</p>
+<p>2020 年新冠疫情暴发初期，这道闸门甚至酿成过全球误判。多个国家的医院团队先后发布观察报告：住院新冠患者里的吸烟者比例，显著低于当地普通人群。一时间，社交平台上冒出了“抽烟防重症”的荒诞流言。</p>
+<p>稍有警惕的学者立刻指出：<strong>你看的是住院队列，还是全社会人口？</strong> 当收治与检测规则将吸烟和感染新冠共同推入同一道住院闸门，伯克森碰撞偏倚就能把危险因素伪装成“保护伞”。大规模全人群追踪研究很快戳破了这层幻象——吸烟反而实打实推高了重症与死亡风险。</p>
+<p>当然，伯克森悖论并非宣布住院病历毫无价值。面对罕见病，医院档案仍是宝贵起点；其诚实边界在于：<strong>只握有过筛样本时，切勿把门内关联直接外推到门外全人群。</strong></p>
+<h3 id="sub-007">三、亚伯拉罕·瓦尔德与幸存轰炸机：剥离红点传说的真正数学</h3>
+
+<p>在所有与“看不见的门外人”有关的故事里，没有哪一个比二战轰炸机弹孔分析更家喻户晓了。</p>
+<p>流传最广的版本是这样的：二战期间，美国军方看着从欧洲战场飞回基地的轰炸机，机翼和机身密密麻麻布满弹孔，引擎和驾驶舱却光洁如新。一位暴躁的将军指着图纸拍板：“快！给红点最多的机翼焊上厚钢板！”此时，数学家<strong>亚伯拉罕·瓦尔德</strong>（Abraham Wald，1902—1950）站出来力排众议，一针见血地喊道：“将军，恰恰相反！装甲必须焊在那些没有红点的引擎上——因为引擎中弹的飞机，根本没机会飞回来！”</p>
+<p>这个故事画面感十足，几乎每一场商业演讲和科普课堂都会配上一张工整的、点满红点的灰色轰炸机剪影图。</p>
+<p>然而，在把它的数学讲透之前，我们必须先履行史学辨伪的职责，给这段传奇轻轻拂去后世演义的粉尘。</p>
+<blockquote>
+<p><strong>史料辨伪：瓦尔德真的在会议室怒指将军、对着红点图拍板加装甲吗？</strong>
+2016 年 6 月，数学家<strong>比尔·卡塞尔曼</strong>（Bill Casselman）在美国数学会（AMS）专栏发表了考据文章《亚伯拉罕·瓦尔德的传奇》。他逐页翻查了原始军方档案后指出：1943 年，身为奥匈裔美国统计学家的瓦尔德确实受雇于纽约哥伦比亚大学的统计研究小组（SRG），撰写了一系列关于如何依据返航幸存飞机损伤记录估算飞机易损性的技术备忘录。这套内部报告后来在 <strong>1980 年 7 月</strong>由美国海军分析中心解密重印，编号为 <strong>CRC 432</strong>。<strong>但是，在瓦尔德全部原始手稿里，既没有那场戏剧化的将军对峙台词，也没有直接命令军方往具体部位焊钢板，更没有那张红点轰炸机剪影图。</strong> 那张图只是现代科普为了直观演示条件概率反转而画的隐喻。</p>
+</blockquote>
+<p>剥离了演义戏码之后，瓦尔德在 1943 年纸面上真正完成的工作，其实比电影台词更加冷静，也更加令人敬畏。</p>
+<p>他面对的是一个实打实的数据截断难题。军方交给他的统计表，只记录了<strong>成功飞回基地的幸存飞机</strong>上的弹孔分布：机身每平方英尺弹孔数多，引擎区域每平方英尺弹孔数却少得多。军方最想知道的，并不是“哪块铁皮更招子弹”，而是“<strong>一旦一颗子弹真的命中了某部位 $j$，这架飞机当场坠毁的概率究竟有多大？</strong>”</p>
+<p>用我们今天熟悉的概率语言来说，军方手里直接数出来的，是“在<strong>幸存</strong>前提下，子弹打中某部位的比例” $P(\text{Hit}_j \mid \text{Survive})$；可他们真正急需的，却是箭头反过来的“在<strong>子弹打中该部位</strong>前提下，飞机<strong>坠毁</strong>的概率” $P(\text{Down} \mid \text{Hit}_j)$！</p>
+<p>这又是第5卷第4章贝叶斯逆转与本节“谁没进门”的双重交汇。我们不妨用一批简洁的假想计数，亲手把瓦尔德的推理还原出来。</p>
+<p>假设有 <strong>100 架</strong>飞向战区的轰炸机，且简化设定每架恰中一弹。若机身与引擎受弹面积相等、炮火均匀落弹，则 <strong>50 架</strong>机身中弹，<strong>50 架</strong>引擎中弹。</p>
+<ul>
+<li>机身中弹后 <strong>80%</strong> 能撑着飞回来，停机坪出现 <strong>40 架</strong>机身带孔飞机，10 架失踪；</li>
+<li>引擎中弹后只有 <strong>10%</strong> 能逃生，停机坪只出现 <strong>5 架</strong>引擎带孔飞机，<strong>45 架</strong>再未返航。</li>
+</ul>
+<p>停机坪上共停着 40 + 5 = <strong>45 架</strong>幸存机。粗看报表，幸存弹孔里 40 / 45 = 88.9% 在机身，只有 5 / 45 = 11.1% 在引擎上。</p>
+<p>瓦尔德没有被这张幸存表糊弄。他在 1943 年备忘录里把飞机按面积切分，用复合分布刻画“一架飞机挨多枪”的叠加效应，并修正各部位暴露面积。在最简化的单部位均衡命中情形下，记 $S$ 为总返航率，$r_j$ 为幸存机上部位 $j$ 的弹孔占比，$d_j$ 为全部炮火落在部位 $j$ 的真实占比，便可由贝叶斯关系反推存活率：</p>
+$$P(\text{Survive} \mid \text{Hit}_j) = \frac{S \cdot r_j}{d_j}$$
+<p>逐项拆解：$S$ 把比例拉回全部出击机基数；$d_j$ 是部位 $j$ 按面积理应承受的“公平挨打份额”；$r_j$ 是停机坪上<strong>实际看到的弹孔份额</strong>。一旦 $r_j$ 远低于 $d_j$，比值骤然跌向零，意味着该部位<strong>坠毁易损率</strong> $1 - P(\text{Survive} \mid \text{Hit}_j)$ 逼近百分之百。</p>
+<p>套回 100 架飞机的算例：总返航率 $S = 45/100 = 0.45$，机身与引擎公平挨打各占 $d_j = 0.50$，幸存表中引擎只占 $r_{\text{engine}} = 5/45 = 1/9$。于是引擎中弹存活率为 $(0.45 \times 1/9)/0.50 = 10\%$，机身则为 $(0.45 \times 8/9)/0.50 = 80\%$。瓦尔德更了不起的地方在于，面对无人记录的失踪总架次与多重弹孔叠加，他还用递推不等式划出了易损率的上下界。</p>
+<h3 id="sub-008">四、基金榜单、长寿秘诀与截断世界的诚实边界</h3>
+
+<p>学会了识别伯克森的“进门闸门”与瓦尔德的“返航筛选”，你再回头打量日常生活里的各种排行榜，眼里就会自动多出一层滤镜。</p>
+<p>金融投资界最隐秘的营销幻术叫作<strong>幸存者偏差</strong>。每年年初，无数公募基金和私募产品广告都会骄傲地宣称：“过去十年，本类主动股票型基金的年化平均回报跑赢了大盘！”这句宣传语有时候一个数字也没造假——<strong>只要它悄悄把那些在十年里业绩崩盘、被迫清盘解散的亏损基金，从数据库名单里抹除掉了。</strong> 只有活着撑过十年的“返航飞机”留在了平均数分母里，而坠毁在半途中的倒霉产品早已沉入沉默的坟场。</p>
+<p>类似的故事同样充斥在商业畅销书和养生鸡汤里。书店门口总摆满《白手起家亿万富翁的五大共同习惯》，作者访谈了一百位成功企业家，发现他们几乎都早起、都爱冒险、都曾经孤注一掷押上全部积蓄。读者心潮澎湃地照抄行动，却忘了统计圈外同样沉默着成千上万名<strong>每天五点起床、同样孤注一掷、最后却破产负债的普通人</strong>。甚至连人类保存下来的古希腊哲学著作和古罗马大理石神庙，也深受幸存者偏差塑造——写在易腐莎草纸上的普通账本与木头民居早已被岁月销毁，只剩刻在石头上的帝王颂词和干燥沙漠里封存下来的经典残卷，使后人误以为古人只热衷于形而上学与宏大建筑。</p>
+<p>不过，把话说到这里，我们也必须给“幸存者偏差”立一条防止滥用的诚实边界。</p>
+<p>第一，<strong>“沉默者存在”并不自动证明“反向操作一定正确”</strong>。很多职场段子学会了瓦尔德的皮毛，动不动就高喊“没成功的人也辍学了，所以读书最稳妥”或者“机场没见着哪处弹孔，那处一定最关键”。其实，瓦尔德的公式里有一个极其关键的假设前提——<strong>敌人火力近似均匀落在各处（知道 $d_j$）</strong>！如果某架飞机某个部件本身面积只有巴掌大，或者躲在机腹死角里本来就很难被打中，那么它没有弹孔只是因为<strong>它压根没怎么挨过枪子</strong>，而不是它一碰就碎！同样的道理，在商业分析里，你不能单凭“市面上看不到某类产品”就断言它是被市场谋杀的绝世好创意，它也可能只是根本没人需要。</p>
+<p>第二，在很多现实研究——譬如考古学、古生物学、战时情报与重症急诊——里，缺失未幸存样本不是懒惰，而是<strong>物理上不可逾越的硬限制</strong>。伯克森与瓦尔德告诉我们的，不是绝望地丢下笔说“有偏差就没法研究了”，而是逼迫我们把<strong>数据是怎么进入表格的采样机制</strong>写进数学模型里，诚实估算缺失尾巴可能造成多大的偏差区间。</p>
+<p>可这还没完。假设没有任何一架飞机失踪，也没有一个病人被拒之门外。整整 <strong>700 名</strong>患者的结局全都规规矩矩躺在表里，一分不差。可是拆开分组看时，每一组病情里 A 疗法都胜过 B 疗法；合在一起算总账时，B 疗法却反超了 A 疗法。</p>
+<p>欢迎撞上统计学最著名的暗礁——辛普森悖论。</p>
+<h2 id="sec-03">5.3 当局部全胜却全局惨败：辛普森悖论、向量几何与珀尔的因果革命</h2>
+
+<p>设想你正在替一家大型医院挑选下季度的主打手术方案。报表里整整齐齐登记着 <strong>700 名</strong>肾结石患者，没有藏起任何一名病例：其中 350 人接受传统开放手术（疗法 A），另 350 人接受微创的经皮肾镜手术（疗法 B）。</p>
+<p>医院主任先按结石大小拆开账本让你看：</p>
+<ul>
+<li>面对<strong>小结石</strong>患者，疗法 A 成功率为 <strong>93.10%</strong>，疗法 B 为 <strong>86.67%</strong>——<strong>A 赢！</strong></li>
+<li>面对<strong>大结石</strong>患者，疗法 A 成功率为 <strong>73.00%</strong>，疗法 B 为 <strong>68.75%</strong>——<strong>还是 A 赢！</strong></li>
+</ul>
+<p>你合上笔记本，准备顺理成章地在推荐栏里写下“优先采用疗法 A”。可院务秘书突然递过来一张只有两行的全院汇总表：</p>
+<ul>
+<li>全部 350 名接受疗法 A 的患者里，成功 <strong>273 人</strong>，总成功率 <strong>78.00%</strong>；</li>
+<li>全部 350 名接受疗法 B 的患者里，成功 <strong>289 人</strong>，总成功率 <strong>82.57%</strong>——<strong>B 竟然反过来赢了 16 例，高出 4.6 个百分点！</strong></li>
+</ul>
+<p>这既不是算错了四则运算，也没有隐瞒任何失踪病例。每一名患者都清清楚楚地坐在报表里，可局部分组喊出的口号与全局汇总喊出的口号竟然迎头相撞，喊出了一模一样但方向截然相反的“科学结论”。</p>
+<h3 id="sub-009">一、被遗忘半个世纪的先驱：辛普森与布莱斯的同年巧合</h3>
+
+<p>这个令无数人疑心自己看花了眼的现象，今天在教科书上响亮地叫作<strong>辛普森悖论</strong>。不过，在拆解它的几何玄机之前，我们得先替历史上的几位先驱正一次名——正如第5卷第4章提过的斯蒂格勒命名定律，科学史上许多著名的冠名，往往并不属于最早叩响大门的人。</p>
+<p>早在 <strong>1899 年</strong>，英国数理统计奠基人<strong>卡尔·皮尔逊</strong>（Karl Pearson，1857—1936——请留心将他与下一节登场的儿子<strong>埃贡·皮尔逊</strong>严格区分）便与合作者<strong>艾丽丝·李</strong>（Alice Lee）、<strong>莱斯利·布拉姆利-摩尔</strong>（Lesley Bramley-Moore）在《哲学汇刊 A 辑》上，首次记录过分组子表与合并总表呈现相反关联趋势的反常现象。紧接着在 <strong>1903 年</strong>，英国统计学家<strong>乔治·乌德尼·尤尔</strong>（George Udny Yule，1871—1951）又在《生物统计》期刊上，系统剖析了列联表合并是如何悄悄扭曲两个属性之间关联强度的。</p>
+<p>那么，爱德华·辛普森本人又做了什么？<strong>爱德华·休·辛普森</strong>（Edward Hugh Simpson，1922—2019）年轻时曾在布莱切利园参与破译德军密码。<strong>1951 年</strong>，他在《英国皇家统计学会会刊 B 辑》上发表了一篇只有四页纸的短文《列联表中交互作用的解释》，严谨讨论了 $2 \times 2 \times 2$ 三维列联表中“每一层都无交互作用或同向关联，合并后却发生反转”的条件。辛普森在文章里甚至没有宣称这是一个自己“首次发现”的悖论，更没有给自己冠名。</p>
+<p>真正创造并推广“<strong>辛普森悖论</strong>”这个响亮名字的，是加拿大统计学家<strong>科林·R·布莱斯</strong>（Colin R. Blyth，1922—2019）。<strong>1972 年</strong>，布莱斯在《美国统计协会会刊》上发表论文探讨该悖论与决策论中“必赢原则”的冲突，自此这一名称传遍全球。数学史在这里留下了一个令人会心一笑的巧合：<strong>辛普森与布莱斯竟然同生于 1922 年，又同逝于 2019 年！</strong> 在更严谨的统计史文献里，它有时也被尊称为“<strong>尤尔—辛普森效应</strong>”。</p>
+<h3 id="sub-010">二、1973 年伯克利录取案：数字没有说谎，也没有替谁免责</h3>
+
+<p>让辛普森悖论走出学院象牙塔、轰动全球新闻界的第一案，发生在 <strong>1973 年秋季</strong>的加利福尼亚大学伯克利分校。</p>
+<p>那一年，校方统计研究生院全校录取结果时吓了一跳：大约 <strong>8,442 名</strong>男性申请者中，有约 <strong>44%</strong> 拿到了录取通知；而在约 <strong>4,321 名</strong>女性申请者中，录取率却只有约 <strong>35%</strong>。九个百分点的刺眼差距立刻引发了强烈质疑——伯克利是不是在招生环节系统性地歧视了女性？</p>
+<p>面对潜在诉讼，统计学家<strong>彼得·J·比克尔</strong>（Peter J. Bickel，1940—至今）、人类学家<strong>尤金·A·哈梅尔</strong>（Eugene A. Hammel）与<strong>约翰·W·奥康奈尔</strong>（John W. O'Connell）临危受命，逐系拆查原始档案，并于 <strong>1975 年</strong>将调查结果发表在《科学》杂志上。</p>
+<p>若只挑出全校申请人数最多的 <strong>6 个最大系</strong>（代号 A 至 F）合并汇总，差距比全校均值还要夸张：男性合计录取 <code>1,198 / 2,691 = 44.5%</code>，女性合计录取 <code>557 / 1,835 = 30.4%</code>，男性竟然高出 <strong>14.1 个百分点</strong>！</p>
+<p>然而，当研究团队推开每一扇系主任办公室的门、把这六个系的账本分别摊开时，所有人都愣住了：</p>
+<ul>
+<li><strong>A 系</strong>：男性录取 <strong>62.1%</strong>，女性录取 <strong>82.4%</strong>（女性高出 <strong>20.3 个百分点</strong>）；</li>
+<li><strong>B 系</strong>：男性录取 <strong>63.0%</strong>，女性录取 <strong>68.0%</strong>（女性高出 <strong>5.0 个百分点</strong>）；</li>
+<li><strong>C 系</strong>：女性录取率略低于男性 <strong>2.9 个百分点</strong>；</li>
+<li><strong>D 系</strong>：男性录取 <strong>33.1%</strong>，女性录取 <strong>34.9%</strong>（女性高出 <strong>1.8 个百分点</strong>）；</li>
+<li><strong>E 系</strong>：女性录取率略低于男性 <strong>3.8 个百分点</strong>；</li>
+<li><strong>F 系</strong>：男性录取 <strong>5.9%</strong>，女性录取 <strong>7.0%</strong>（女性高出 <strong>1.1 个百分点</strong>）。</li>
+</ul>
+<p>六个最大系里面，竟有 <strong>四个系反而略微偏向女性</strong>，其中 A 系对女性的录取率更是高出男性整整二十多个百分点；只有 C、E 两个系略微偏向男性！</p>
+<p>这怎么可能？谜底藏在“男女到底报了哪类系”的权重分布里。A 系与 B 系多为理工科系，经费充裕、招生名额多，平均录取率高达六成以上，而且<strong>男性申请者大量扎堆在 A、B 两系</strong>。相反，C、D、E、F 多为竞争极度惨烈的人文社科系，F 系的录取率更是惨跌到 6% 左右，而<strong>女性申请者恰恰高度集中报考了这些最难进的院系</strong>。</p>
+<p>通俗地说，<strong>男性大多在相对宽敞的大门里排队，女性却大多挤在极窄的独木桥前竞争</strong>。哪怕每个系在各自门槛前都没有歧视女性，合并算全校总账时，女性的总体录取率依然会被“挤窄门”的权重狠狠拖低十四个百分点。</p>
+<p>不过，正如我们在前两节坚持的诚实原则，<strong>这里必须防范一种极其流行的过度翻案</strong>。不少通俗读物读完 1975 年的《科学》论文，便洋洋得意地宣布：“看！伯克利完全证明了根本不存在任何性别偏见，一切只是数学错觉！”</p>
+<p>这种结论未免轻率。统计去混杂确实澄清了“各系招生委员会大多没有在审阅材料时压低女性”，但它同时抛出了一个更深沉的社会学追问：<strong>为什么在 1973 年的美国，女性申请人会如此不成比例地远离高录取率、高资助率的理工院系，集体挤向经费稀缺、淘汰率极高的低录取率学科？</strong> 数学可以把隐藏在表格背后的权重机制剥出来，却不能替社会结构和教育引导机制自动签发免罪金牌。</p>
+<h3 id="sub-011">三、把表格折成箭头：Charig 1986 肾结石与向量斜率几何</h3>
+
+<p>为了彻底看懂这种“每组都赢、合并却输”的诡异力量，我们不妨把“统计排雷五连问”推进到<strong>第三问：用向量斜率看清加权错觉！</strong></p>
+<p>开头提到的那 700 名肾结石患者，并不是教科书编造的练习题，它来自 <strong>1986 年</strong>外科医生 <strong>C·R·查里格</strong>（C. R. Charig）等人在《英国医学杂志》（<em>BMJ</em>）发表的真实临床对照记录。2001 年，统计学者<strong>斯图尔特·G·贝克</strong>（Stuart G. Baker）与<strong>巴里·S·克雷默</strong>（Barry S. Kramer）推广了一种极妙的几何视觉化方法，能让你在三秒钟内彻底看透辛普森悖论的全部秘密。</p>
+<p>把下面这张三面板主图展开，先看最左侧的 <strong>Panel A</strong>（随后两节还会分别回到 Panel B 与 Panel C）：</p>
+<figure class="book-figure"><img src="assets/vol05_ch05_statistics_traps_simpson_pval.webp" alt="统计学的暗礁：混杂权重逆转、多重检验假阳性通胀与发现可靠性危机" loading="lazy" decoding="async" /><figcaption>统计学的暗礁：混杂权重逆转、多重检验假阳性通胀与发现可靠性危机</figcaption></figure>
+<p>请盯住 <strong>Panel A</strong> 里那些蓝橙交错的箭头。这里没有枯燥的百分比表格，我们做了一次物理翻译：<strong>把每一组治疗记录，折成一根从原点出发的平面箭头！</strong></p>
+<ul>
+<li><strong>横向长度</strong>代表这一组接诊的<strong>病例数 $n$</strong>；</li>
+<li><strong>纵向高度</strong>代表这一组成功治愈的<strong>治愈数 $s$</strong>；</li>
+<li><strong>箭头的陡峭程度（斜率 $s / n$）</strong>，就是这组患者的<strong>治愈率</strong>！箭头越仰起头朝上陡，疗效就越好。</li>
+</ul>
+<p>现在，按这个几何规则把查里格 1986 年的真实数据逐一画到坐标系里：</p>
+<ul>
+<li><strong>疗法 A（开放手术，深蓝色）</strong>：先接手小结石患者 <strong>87 例</strong>，治愈 <strong>81 例</strong>（斜率 81/87 = 93.10%），画出起点那根又短又陡的深蓝实线箭头；接着再接手大结石患者 <strong>263 例</strong>，治愈 <strong>192 例</strong>（斜率 192/263 = 73.00%），把这根又长又缓的深蓝虚线箭头接在前一根的箭头尖端。两根头尾相接，终点的坐标正好落在 (350, 273)，总斜率就是连接原点到终点的弦——<strong>273/350 = 78.00%</strong>。</li>
+<li><strong>疗法 B（经皮肾镜，暖橙色）</strong>：先接手小结石患者 <strong>270 例</strong>，治愈 <strong>234 例</strong>（斜率 234/270 = 86.67%），画出一条又长、但比蓝实线略平缓一点的橙色实线箭头；再把大结石患者 <strong>80 例</strong>、治愈 <strong>55 例</strong>（斜率 55/80 = 68.75%）那根又短又缓的橙色虚线箭头接在尾巴上。两根相加，终点落在了 (350, 289)，总斜率达到 <strong>289/350 = 82.57%</strong>。</li>
+</ul>
+<p>你甚至可以在图上看到那两块半透明的平行四边形——因为向量加法满足交换律，先画大结石再画小结石，最终依然会抵达同一个总终点。</p>
+<p>现在，秘密不需要多费一句口舌就已经跃然纸上了：<strong>把两根箭头头尾相接时，哪一根长得离谱，它就死死拖着最终的总斜率向自己靠拢！</strong></p>
+<p>仔细比较两根箭头的斜率：蓝色小结石箭头比橙色小结石箭头更陡（93.10% &gt; 86.67%）；蓝色大结石箭头也比橙色大结石箭头更陡（73.00% &gt; 68.75%）。疗法 A 的每一根分箭头都严格胜过疗法 B。</p>
+<p>可为什么终点高度却反过来被橙色压高了 <strong>+16 例</strong>（+4.6 个百分点）？低头看看医生当初怎么分诊的就明白了：医生觉得大结石病情凶险，于是把 <strong>75.1%</strong> 的大结石重症（263/350）塞给了经验老道的开放手术 A，只给了 A 疗法 <strong>24.9%</strong> 的小结石轻症（87/350）；反过来，他们把 <strong>77.1%</strong> 的轻松小结石（270/350）交给了微创的经皮肾镜 B，只让 B 碰了 <strong>22.9%</strong> 的棘手大结石（80/350）。</p>
+<p>于是，疗法 A 用一根短陡箭拼上一根极长的缓箭，总斜率被重度病例死死按低；疗法 B 则用一根极长的陡箭拼上一根短缓箭，总斜率被轻症福利一路抬高。<strong>辛普森悖论从不是什么魔术，它不过是“两根不同长度的向量做首尾相加时，权重失衡扭转了合向量斜率”。</strong></p>
+<h3 id="sub-012">四、表格里没有答案：朱迪亚·珀尔的因果图与干预算子</h3>
+
+<p>看透了向量相加的机关，你一定会紧跟着追问最要命的一个实践问题：<strong>既然“分层表”说 A 好，“汇总表”说 B 好，那我现在坐在手术室门口，到底该给下一位病人开疗法 A，还是开疗法 B？</strong></p>
+<p>如果你以为翻开统计学课本就能找到一条通用铁律——比如“永远相信分层结果”或者“永远相信大样本汇总结果”——那这里正藏着本章最关键的一次视角转换。</p>
+<p>答案出乎许多只盯着表格算账的学者意料：<strong>仅凭一张数字表格，哪怕你把全部 700 个乃至 7 亿个病例算到小数点后一百位，数学上也永远无法决定该看分层还是该看汇总！</strong></p>
+<p>为了亲眼验证这个惊人的事实，我们来做一个思想实验。想象现在摆在你面前的有两张<strong>每个格子数字一模一样</strong>的临床表格：A 在每一小组都胜过 B，但合计表里 B 胜过 A。唯一的区别，是医院里医生记录“第三列变量 $Z$”的<strong>现实因果故事</strong>不同：</p>
+<ul>
+<li><strong>第一个故事（结石大小）</strong>：病人是先长出大结石还是小结石（$Z$），医生看了片子后，才决定给他做开放手术 A 还是经皮肾镜 B（$X$）；同时，结石大小本身也直接决定了最终治愈率（$Y$）。画成箭头就是一张叉路口：<strong>$X \leftarrow Z \rightarrow Y$</strong>。在这里，$Z$ 是同时操纵治疗方案与疗效的<strong>混杂因子</strong>。为了公平比较两种手术，我们绝不能让 A 吃重症亏、B 占轻症便宜，<strong>必须按 $Z$ 分层比较——疗法 A 真正更强！</strong></li>
+<li><strong>第二个故事（降压药与血压）</strong>：假设 $X$ 代表一种新型降压药，医生随机扔硬币给病人分组（一半吃药，一半吃安慰剂），因此药效比较本就毫无分配偏倚；而 $Z$ 换成了<strong>服药一周后的血压数值</strong>！假如这种新药真的有效降低血压，但同时有一小撮患者服药后出现隐蔽的代谢副作用，使得“在同等血压水平下”，服药组反而比未服药组多了一点并发症。此时，若你把表格拆开按“服药后的血压 $Z$”强行分层比较，你实际上是在<strong>拿掉了新药降压的功劳之后，再去只比它的副作用</strong>，甚至导致药物在“高血压层”和“低血压层”看起来全都不如安慰剂，而总表里它却明明救了更多人的命！画成箭头就是一条串联管道：<strong>$X \rightarrow Z \rightarrow Y$</strong>。在这里，$Z$ 是药物起效的<strong>中介变量</strong>，<strong>绝不能对它分层——汇总表才是对的！</strong></li>
+<li><strong>第三个故事（回到上一节的伯克森闸门）</strong>：如果 $Z$ 变成了“是否因并发症住进了医院”，它同时受 $X$ 与 $Y$ 影响，箭头迎头撞在一起：<strong>$X \rightarrow Z \leftarrow Y$</strong>。在这里，$Z$ 是<strong>碰撞节点</strong>——正如伯克森 1946 年警示的，一旦强行按 $Z$ 分层，反而会凭空捏造出根本不存在的虚假关联！</li>
+</ul>
+<p>三张数字完全相同的表格，只因为背后<strong>现实世界里谁引发了谁</strong>的箭头方向不同，就分别要求你“必须分层”“绝不能分层”和“警惕碰撞”。传统统计学只管描绘联合概率分布 $P(X, Y, Z)$——它像一台只懂得拍静态照片的相机，能忠实记录数字同时出现的画面，却看不见是谁按下了开关、谁在背后拽动绳索。</p>
+<p>直到 <strong>1995 年</strong>，以色列裔美国计算机科学家、后来的图灵奖得主<strong>朱迪亚·珀尔</strong>（Judea Pearl，1936—至今；他于 <strong>2025 年</strong>当选英国皇家学会外籍会士）在《生物统计》发表论文《实证研究中的因果图》，并在 <strong>2000 年</strong>出版专著《因果性》（2018 年又推出面向公众的《为什么》），这场僵局才被彻底打破。</p>
+<p>珀尔把概率统计之外缺失的那套语法，凝练成了一张极简的<strong>有向无环图</strong>（DAG）：用节点代表变量，用单向箭头代表不可逆转的因果机制，再发明了一套严密的符号动作——<strong>干预算子 $do(\cdot)$</strong> 与<strong>后门准则</strong>。他用一把锐利的手术刀划开了两个截然不同的世界：<strong>看见（$P(Y \mid X)$）</strong>和<strong>动手做（$P(Y \mid do(X))$）</strong>。看到人群中吃某药的人病重，可能是因为医生只给重病号开了这药；而“强行让所有人都改吃这种药会发生什么”，那是抹掉医生原本挑病人的箭头之后的新世界。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong> —— 辛普森悖论的向量不等式、后门准则与诚实边界</span></div><div class="callout-body"><p><strong>1. 合并反转的凸组合机制</strong>：设两层中疗法 A 的成功数与病例数为 $(s_1, n_1)$ 与 $(s_2, n_2)$，疗法 B 为 $(t_1, m_1)$ 与 $(t_2, m_2)$。记各子层治愈率为 $p_i = s_i/n_i$、$q_i = t_i/m_i$（$i=1,2$），分配权重为 $w_A = \frac{n_1}{n_1+n_2}$、$w_B = \frac{m_1}{m_1+m_2}$。则两疗法的总治愈率分别为各自子率的加权平均（凸组合）：
+$$\bar{p}_A = w_A p_1 + (1 - w_A) p_2, \qquad \bar{p}_B = w_B q_1 + (1 - w_B) q_2$$
+逐项拆解：这里 $p_1$ 与 $p_2$ 像是两档“固定台阶高度”（如小结石高疗效档与大结石低疗效档），权重 $w_A$ 与 $w_B$ 则像滑动指针，决定了你有多大比例落在高台阶上。哪怕疗法 A 在两档上都稳压 B（$p_1 &gt; q_1$ 且 $p_2 &gt; q_2$），只要两档落差 $p_1 - p_2$ 足够大，且疗法 A 的指针严重偏向低档（如 Charig 1986 中 $w_A = 24.9\%$ 而 $w_B = 77.1\%$），总得分就完全可能逆转为 $\bar{p}_A &lt; \bar{p}_B$。</p>
+<p><strong>2. 珀尔的干预算子与后门调整公式</strong>：面对混杂叉路 $X \leftarrow Z \rightarrow Y$，为了算出“强制施加疗法 $X$ 的真实因果效应”，后门准则要求对阻断所有指向 $X$ 的后门路径的变量集合 $Z$ 进行加权调整：
+$$P(Y \mid do(X)) = \sum_z P(Y \mid X, z)\, P(z)$$
+逐项拆解：右边的 $P(Y \mid X, z)$ 表示在“同一个病情组 $z$ 内部”公平比较疗法效果；而外面乘上的 $P(z)$ 强行把两套疗法放回<strong>完全相同的全院病人构成比例</strong>去加总——它用统一标尺取代了原本倾斜的医生派单权重 $P(z \mid X)$！在查里格数据里，全院共有 700 人，小结石占 <code>357/700 = 51.0%</code>，大结石占 <code>343/700 = 49.0%</code>。若统一按这个比例重算，疗法 A 的期望治愈率是 <code>0.51 × 93.10% + 0.49 × 73.00% = 83.25%</code>，高于疗法 B 的 <code>0.51 × 86.67% + 0.49 × 68.75% = 77.89%</code>（反超逾五个百分点！）。</p>
+<p><strong>3. 诚实边界</strong>：DAG 与 $do$-演算绝非无中生有的魔法。它们把“靠什么假设才能从相关跃迁到因果”摆在了明处，却<strong>无法仅靠数据本身去自动证明图里没有漏画某个隐藏混杂变量 $U$</strong>。如果你忘了把某个关键的隐藏基因或经济地位画进因果图里，再严谨的调整公式也依然可能算错方向。因果推断的第一块基石，永远是诚实的领域科学知识与尽可能扎实的随机对照设计。</p></div></aside>
+<p>从卡尼曼的基础概率、伯克森与瓦尔德的隐藏筛网，走到辛普森的向量斜率与珀尔的因果图，我们似乎已经把现实世界里最阴险的暗礁扫除干净了。然而，另一座更大、波及面更广、足以撼动整个现代科学大厦的冰山，其实正潜伏在无数发表于顶级期刊的学术论文里——在那里，研究者哪怕既没有漏掉基数，也没有忽视混杂，只靠死死抱住一个被神化的小数 <strong><code>0.05</code></strong>，就能日复一日地用纯粹的随机噪点制造出满天星斗般的“重大发现”。</p>
+<h2 id="sec-04">5.4 被神化的 0.05：p 值异化史、分叉小径与多重检验通胀</h2>
+
+<p>2009 年 6 月，人类脑图谱年会上挂出了一张看似荒诞到极点的学术海报。心理学家<strong>克雷格·M·贝内特</strong>（Craig M. Bennett）与同事把一条<strong>早已死去的成年大西洋鲑鱼</strong>放进价值数百万美元的功能性磁共振成像仪（fMRI）里，煞有介事地给它播放描绘人类社交情绪的照片，要求它“体会照片里人物的感受”。</p>
+<p>随后，研究团队拿来神经科学界当时常用的成像软件做常规统计分析。屏幕一闪，那条死鱼的脑腔内部竟<strong>亮起了一簇小红斑块</strong>，未校正单次阈值越过了神圣的 <code>0.001</code>。</p>
+<p>这当然不是死鱼通灵，而是现代科学史上最著名的一次黑色幽默警报。这段实验在 <strong>2010 年</strong>成文发表，并在 <strong>2012 年</strong>拿下搞笑诺贝尔神经科学奖。贝内特真正想抛给全球实验室的，是一个刺痛人心的问题：<strong>连死鱼的脑扫描噪点都能刷出“统计显著”，过去几十年刊印在期刊上、只贴着一枚 <code>p &lt; 0.05</code> 勋章的“重大发现”，又有多少其实也是噪点里捞出来的幻影？</strong></p>
+<p>要查清 <strong><code>0.05</code></strong> 这道魔咒是怎么爬上科学神坛的，我们得先把时钟拨回一百年前的英国农田。</p>
+<h3 id="sub-013">一、一场没人批准的联姻：费舍尔与内曼—埃贡·皮尔逊</h3>
+
+<p>故事从一段并不愉快的学术恩怨开始，我们在第5卷第4章曾追溯过这几位主角对贝叶斯派的围剿，但很少有人意识到，他们留下的理论裂痕在半个世纪后反过来噬咬了统计学自己。</p>
+<p><strong>1925 年</strong>，英国统计巨匠<strong>罗纳德·费舍尔</strong>（Ronald A. Fisher，1890—1962）出版了影响深远的实操手册《研究工作者的统计方法》。面对当时农学和生物学里缺乏计算器的研究人员，费舍尔希望给出一个简单好记的经验参照，用于衡量“眼前的实验结果到底是不是纯粹碰巧”。于是，他顺手写下了那句在后世被奉为金科玉律的话：可以把 <strong>1/20</strong>（也就是 <code>0.05</code>，对应正态分布约 1.96 倍标准差之外的尾端）作为一个“<strong>方便的权宜界线</strong>”，用以判断一项偏离是否值得引起科学家的兴趣。</p>
+<p>费舍尔本人的态度非常灵活。他从未打算把 <code>0.05</code> 铸成一道非生即死的铁闸：在他眼里，<code>p</code> 值只是<strong>一段连续的意外程度指标</strong>——如果算出 <code>0.04</code>，或许说明有点苗头，值得回头多做几轮重复实验；至于 <code>0.051</code> 和 <code>0.049</code> 之间，根本没有任何神学鸿沟。</p>
+<p>仅仅八年后，<strong>1933 年</strong>，波兰裔美国统计学家<strong>耶日·内曼</strong>（Jerzy Neyman，1894—1981）与英国统计学家<strong>埃贡·皮尔逊</strong>（Egon S. Pearson，1895—1980——再次提示，他是前一节登场过的<strong>卡尔·皮尔逊</strong>之子）联手提出了另一套截然不同的决策框架：<strong>假设检验理论</strong>。</p>
+<p>内曼与埃贡·皮尔逊关心的不是“单次实验心里觉得有多惊讶”，而是工业流水线质检般的长远控制规则。他们要求研究者<strong>在看数据之前</strong>，就明确划定两个竞争命题（原假设与备择假设），预先锁死两类错误的容忍上限：把真无效误判为有效的<strong>第一类错误率 $\alpha$</strong>，以及把真有效漏掉的<strong>第二类错误率 $\beta$</strong>（于是成功抓住真效应的<strong>统计检验效能</strong>就是 $1 - \beta$）。这套规则的核心是“按长期重复动作去控制误判率”，他们甚至反对把每一次具体的 <code>p</code> 值大小当作“证据强弱”来解读。</p>
+<p>两派理念水火不容，费舍尔与内曼在晚年甚至爆发过激烈笔战。然而讽刺的是，从二十世纪四十年代起，为了让非统计专业的心理学、医学、经济学学生快速套表算题，一批流行教科书竟在没有征得任何一位当事人同意的情况下，把费舍尔的 <code>p</code> 值与内曼—埃贡·皮尔逊的“拒绝/不拒绝”红线强行嫁接到一起，拼凑出了一只四不像的混合怪物——<strong>零假设显著性检验（NHST）</strong>。</p>
+<p>在这套畸形仪式里，原本只是参考尺子的 <code>p &lt; 0.05</code>，悄悄变身成了发表论文、申请经费、评定职称的唯一“通关咒语”。更糟的是，无数使用者顺手重犯了我们在第一节见过的<strong>检察官谬误</strong>！</p>
+<p>请大声念清 <code>p</code> 值的唯一合法定义：<strong>假如原假设（例如“新药完全无效”）真的成立，且采样与统计模型分毫不差，那么光靠随机碰运气，出现“与眼前同样极端、甚至更极端”的数据的概率有多大？</strong> 写成符号是 $P(\text{Data} \mid H_0)$。</p>
+<p>可一转头，许多人——甚至不少期刊编辑与新闻记者——竟理直气壮地把 <code>p = 0.03</code> 读成了：“新药无效的概率只有 3%，它有效的概率高达 97%！”这又是把 $P(\text{Data} \mid H_0)$ 倒写成 $P(H_0 \mid \text{Data})$！正如第一节的罕见血型冤案一样，要判断原假设究竟有几成可能是真的，你永远绕不开“这个研究领域原本有多少真命题”的背景基础概率。</p>
+<h3 id="sub-014">二、听披头士变年轻与分叉小径花园：自由度如何透支</h3>
+
+<p>当一枚孤零零的数字成了学术晋升的唯一门票，研究者手里的“分析弹性”就会立刻变成扭曲现实的杠杆。</p>
+<p><strong>2011 年</strong>，三位心理学家——<strong>约瑟夫·P·西蒙斯</strong>（Joseph P. Simmons）、<strong>莱夫·D·纳尔逊</strong>（Leif D. Nelson）与<strong>乌里·西蒙松</strong>（Uri Simonsohn）——在《心理科学》杂志上发表了一篇极具讽刺意味的实验论文《假阳性心理学》。为了证明只要稍微挥舞几下日常分析里看似无害的灵活手段，科学家就能轻松把彻头彻尾的废话“证出显著”，他们招募了真实大学生，做了两轮极其荒诞的随机对照实验：</p>
+<p>一轮实验让受试者听披头士乐队那首欢快的《当我六十四岁时》（<em>When I'm Sixty-Four</em>），对照组听一首普通器乐；然后让他们汇报自己感觉“年龄变小了吗”。另一轮实验则直接拿走生理年龄，在挑出并控制了受试者父亲年龄等协变量后，居然汇报出：<strong>听完这首歌，受试者在生理出生年份上“显著地变年轻了约 1.5 岁”（<code>p = 0.04</code>）。</strong></p>
+<p>时间当然没有倒流。他们只不过是公开演示了学术界心照不宣的“<strong>数据拷问</strong>”手法——今天通称 <strong><code>p-hacking</code></strong>（操纵 <code>p</code> 值）：</p>
+<ul>
+<li>边收数据边偷看结果，一旦凑到 <code>p &lt; 0.05</code> 立刻宣布叫停实验（可选停止）；</li>
+<li>一口气测量七八个指标或情绪量表，最后只把碰巧显著的那一个写进论文；</li>
+<li>试着把某个“看着不顺眼”的极端值踢掉，再试着控制一下性别、父亲职业或生日月份，直到红色显著星号终于亮起来；</li>
+<li>觉得两组样本太小不显著？那就先保留原数据，再偷偷补测十个人重算一遍。</li>
+</ul>
+<p>三位作者用模拟计算给出了冷静而刺眼的数字：只要同时放宽这四条日常里司空见惯的“研究者自由度”，原本名义上承诺只犯 <strong>5%</strong> 假阳性的统计检验，真实的假阳性率会一路飙升到 <strong>60% 以上</strong>！</p>
+<p>如果说 <code>p-hacking</code> 听起来还带着几分“故意钻空子”的味道，那么 <strong>2013 年至 2014 年</strong>，哥伦比亚大学统计学家<strong>安德鲁·格尔曼</strong>（Andrew Gelman，1965—至今）与合作者<strong>埃里克·洛肯</strong>（Eric Loken）提出的一个比喻，则精准刺中了绝大多数<strong>心地善良、自认严守规范</strong>的科研人员。他们把这种更加隐蔽的陷阱，命名为<strong>分叉小径花园</strong>。</p>
+<p>想象一位极其诚实的心理学家或医学研究员，她发誓自己绝不造假，也绝不私下把同一套数据算二十遍然后挑最好的报。然而，当一批昂贵的数据终于回到电脑硬盘里时，现实中的科学分析从来不是一条笔直的高速公路，而是一座满是岔路口的花园：</p>
+<ul>
+<li>这几份答题时间异常短的问卷，算不算“没认真填”而应该剔除？</li>
+<li>“高收入”和“低收入”该按中位数两分法，还是按四分位切开？</li>
+<li>年龄这个变量，该直接放进直线回归，还是先取个对数再平方？</li>
+<li>结果如果只在年轻男性子群里特别明显，是不是说明存在有趣的“性别调节效应”？</li>
+</ul>
+<p>最要命的一步来了：<strong>即使这位研究者主观上只在“这一套最终方案”上按了一次运行键、算了一个 <code>p</code> 值，但她的每一步岔路选择，都是在已经瞄过数据风向之后才做出的！</strong> 如果当初刮来的是另一阵风，她自然会拐进花园里的另一条小径去寻找“合理模式”。因此，表面上论文里只印着一个干净的 <code>p = 0.03</code>，实质上它却背负了整座花园里<strong>几十条未被记录在案的潜在测试路径</strong>。只要随机噪点够丰富，你总能顺着数据波动蜿蜒走出一条通往“显著奇迹”的优雅小径。</p>
+<h3 id="sub-015">三、死大西洋鲑鱼与多重检验的数学爆炸</h3>
+
+<p>把“统计排雷五连问”再往前推一步，便来到<strong>第四问：别只晒中奖彩票，先交出你到底买过多少张！</strong></p>
+<p>先玩一个毫不费力的抛硬币思想实验。如果我拿出一枚声称经过“灵气开光”的公平硬币，连抛 5 次全部正面朝上，你会不会心头一震？毕竟单人连抛 5 次全正面的概率只有 <code>1/32 ≈ 3.1%</code>，低于 <code>0.05</code> 门槛。可要是我悄悄召集 <strong>100 名</strong>助手每人拿一枚普通硬币各抛 5 次，然后只把唯一连抛 5 次正面的那位请上舞台领奖——这还是神迹吗？当然不是！这不过是把买过的一百张废票悄悄扔进了台下垃圾桶。</p>
+<p>这个简单的抽屉拣选动作，就是<strong>多重检验陷阱</strong>。</p>
+<p>假设我们同时检验 $m$ 个彼此独立、且事实上<strong>全都没有真实效应</strong>的原假设（就像死鲑鱼脑子里那一大片纯粹随机起伏的成像像素），并且每一次检验都守着传统的 $\alpha = 0.05$ 门槛。那么，单次不犯假阳性的安全概率是 <code>1 - 0.05 = 0.95</code>；连续 $m$ 次全都幸运过关、一次也没误报的概率就是 <code>0.95^m</code>。反过来，<strong>整批测试里至少犯一次假阳性</strong>的概率——统计学里叫作<strong>族系错误率（FWER）</strong>——就会像吹气球一样迅速膨胀：</p>
+$$\mathrm{FWER} = 1 - (1 - 0.05)^m$$
+<p>请移步回到第 5.3 节那张主图的 <strong>Panel B</strong>，盯住那条飙红上扬的实线。它忠实记录着假阳性失控的速度：</p>
+<ul>
+<li>当只做 <strong>$m = 1$</strong> 次检验时，误报率规规矩矩等于 <strong>5.00%</strong>；</li>
+<li>仅仅测到 <strong>$m = 5$</strong> 个指标，误报率已经窜升到 <strong>22.62%</strong>；</li>
+<li>测到 <strong>$m = 10$</strong> 个指标，达到 <strong>40.13%</strong>；</li>
+<li>一旦跨越 <strong>$m = 14$</strong> 个指标，至少抓出一条“假新闻”的概率就正式突破半数线，高达 <strong>51.23%</strong>！</li>
+<li>若是一张常见问卷同时跑 <strong>$m = 20$</strong> 次相关性检验，假阳性概率高达 <strong>64.15%</strong>；</li>
+<li>到了 <strong>$m = 46$</strong> 次，破九成（<strong>90.55%</strong>）；<strong>$m = 50$</strong> 次达到 <strong>92.31%</strong>；</li>
+<li>等到 <strong>$m = 100$</strong> 次，未校正的假阳性概率几乎顶到了天花板——<strong>99.41%</strong>！</li>
+</ul>
+<p>现在回头看看那条可怜的死大西洋鲑鱼。在 2009 年贝内特的 fMRI 扫描切片里，大脑并非一个单独的数字，而是被切成足足 <strong>$m = 130{,}000$ 个微小体素</strong>（三维像素）！对着十三万个纯粹随机抖动的噪点挨个跑统计检验，哪怕把单次门槛压到 <code>0.001</code>，平均也照样会凭空蹦出上百个闪烁红光的“虚假激活点”。这就像拿一张网眼粗糙的大网去捞大海里的随机浪花，死鱼之所以“读懂了人类表情”，纯粹是因为我们忘了告诉软件：<strong>你刚才一口气投了十三万次骰子！</strong></p>
+<h3 id="sub-016">四、两道防波堤：邦费罗尼的铁闸与本雅米尼—霍赫伯格的弹性筛网</h3>
+
+<p>既然多买彩票一定会中假奖，统计学家便筑起了第一道简单粗暴的防波堤。</p>
+<p>意大利数学家<strong>卡洛·埃米利奥·邦费罗尼</strong>（Carlo Emilio Bonferroni，1892—1960）早在概率论里推证过一组经典的并集概率上界不等式；到了 <strong>1961 年</strong>，加州大学洛杉矶分校生物统计学家<strong>奥利弗·简·邓恩</strong>（Olive Jean Dunn，1915—2008）在《美国统计协会会刊》上，把它正式改造成一套极易上手的多重比较校正工具——今天统称<strong>邦费罗尼校正</strong>（又称邓恩程序）。</p>
+<p>它的动作直白得像均分蛋糕：既然总预算只允许犯 <strong>5%</strong> 的误报，你一共要做 $m$ 次检验，那就把每次的及格门槛狠狠除以 $m$，压低到 <strong><code>α / m</code></strong>！</p>
+<p>看看主图 <strong>Panel B</strong> 的右侧蓝轴虚线：随着 $m$ 从 1 增至 100，在对数纵轴上，蓝色点划线一路俯冲至 <code>0.0005</code>，硬生生把绿色的“校正后 FWER”死死压在了 <strong>5.00%</strong> 水平线下方。至于那条包含 130,000 个体素的死鲑鱼，一旦套上邦费罗尼铁闸，单次门槛立刻骤降到 <strong>0.05 / 130,000 ≈ 3.846 × 10⁻⁷</strong>。果不其然，死鲑鱼脑腔里那些耀眼的“情感活跃区”瞬间灰飞烟灭，只剩一片安安静静的冰冷鱼肉。</p>
+<p>然而，工程界从来没有免费的午餐。邦费罗尼铁闸虽然守住了“零假警报”的底线，却也付出了沉重代价：<strong>在现代基因组学、脑成像和天体巡天这类动辄上万乃至数百万次并行检验的前沿领域，这道铁闸实在太严酷了！</strong> 当门槛被压到百万分之一以下，大量微弱却真实有效的生物学信号会被无情扼杀，漏检率（第二类错误）飙升到令人绝望。</p>
+<p>转机发生在 <strong>1995 年</strong>。以色列特拉维夫大学的统计学家<strong>约阿夫·本雅米尼</strong>（Yoav Benjamini，1949—至今）与<strong>约瑟夫·霍赫伯格</strong>（Yosef Hochberg，1945—2013）在《英国皇家统计学会会刊 B 辑》上，用一次精彩绝伦的“视角扭转”重写了游戏规则。</p>
+<p>前人死磕的防线是：<strong>“在一万个检验里，绝不能混进哪怕一个假阳性！”</strong>
+本雅米尼与霍赫伯格扭转目光问了一句更贴近科研现实的话：<strong>“假如我打算一口气筛选出 100 个候选基因送去下一轮湿实验验证，那么这 100 个入选名单里混进 5 个废品，真的那么可怕吗？我只要牢牢控制住‘宣布发现的名单中，假货所占的平均比例’不超过 5%，不就行了！”</strong></p>
+<p>这个新指标叫做<strong>错误发现率（FDR）</strong>，而他们发明的那套阶梯筛查法则，便是今日横扫生命科学与大数据分析的 <strong>BH 程序</strong>。</p>
+<p>它的操作优雅得像排队过安检。请看主图 <strong>Panel B 右中侧的白色插图</strong>：这里展示了一组 <code>m = 20</code>、目标错误发现率 <code>q = 0.05</code> 的模拟检验排序 <code>p</code> 值谱。前七名从小到大依次排成：<code>0.00018, 0.00095, 0.00210, 0.00580, 0.01120, 0.01410, 0.02950</code>。</p>
+<p>如果什么都不校正，死守 <code>0.05</code> 水平线，前 <strong>7 项</strong>全部亮灯；如果拉下死板的邦费罗尼水平铁闸（<code>0.05 / 20 = 0.00250</code>），只有前 <strong>3 项</strong>侥幸过关（第 4 项 <code>0.00580</code> 被残酷枪毙）。</p>
+<p>而 BH 阶梯线 <code>(i / m) × q</code> 是一条从左下往右上斜着升高的弹性标尺：第 1 名要求极其苛刻（<code>0.00250</code>），第 6 名放宽到 <code>0.01500</code>，第 7 名则是 <code>0.01750</code>。算法从大往小回查，找到<strong>最后一个仍压在斜线下方</strong>的位次：</p>
+<ul>
+<li>第 6 名：<code>p_(6) = 0.01410 ≤ 0.01500</code>——<strong>达标！</strong></li>
+<li>第 7 名：<code>p_(7) = 0.02950 &gt; 0.01750</code>——<strong>越线！</strong></li>
+</ul>
+<p>于是 BH 稳稳把第 1 至第 <strong>6 名</strong>全部收入囊中！相比邦费罗尼只拒了 <strong>3 项</strong>，BH 阶梯在把预期假发现比例锁死在 5% 以内的前提下，干净利落地挽回了 <strong>3 个原本会被误杀的宝贵信号</strong>（插图中的青绿色方块）。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong> —— FWER、邦费罗尼不等式、BH (1995) FDR 与诚实边界</span></div><div class="callout-body"><p><strong>1. FWER 与邦费罗尼并集界</strong>：对于 $m$ 个彼此独立且全部成立的原假设，各自使用阈值 $\alpha$，整体至少犯 1 次误报的族系错误率为 $\mathrm{FWER} = 1 - (1 - \alpha)^m$。邦费罗尼校正（邓恩 1961）援引了无需任何独立性前提的布尔并集不等式：
+$$P\left(\bigcup_{i=1}^{m} A_i\right) \le \sum_{i=1}^{m} P(A_i)$$
+逐项拆解：把 $A_i$ 看作第 $i$ 次检验不幸发生假阳性的坏事件。哪怕各次检验彼此纠缠相关，坏事件“至少发生一件”的总面积，也永远不会超过把各自面积硬加在一起的总和！因此只要强令每个 $P(A_i) \le \alpha/m$，加总上限就严丝合缝守住 $\alpha$。</p>
+<p><strong>2. Benjamini–Hochberg (1995) 阶梯判据</strong>：将 $m$ 个检验的 <code>p</code> 值升序排为 $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$，记 $V$ 为最终被错误拒绝的原假设数，$R$ 为总共拒绝的原假设数，定义错误发现率为 $\mathrm{FDR} = \mathbb{E}[V / \max(R, 1)]$。给定控制水平 $q$，找出最大的整数 $k$ 使得：
+$$p_{(k)} \le \frac{k}{m}\, q$$
+随后拒绝前 $k$ 项假设（若无满足条件的 $k$ 则一项也不拒）。在各检验相互独立（或满足正回归相关 PRDS）的前提下，该程序严格保证 $\mathrm{FDR} \le \frac{m_0}{m}\,q \le q$（$m_0$ 为真实成立的原假设个数）。</p>
+<p><strong>3. 诚实边界</strong>：FDR 约束的是“<strong>整批宣布名单里的平均假货比例</strong>”，它不能向你承诺某一个单独拎出来的阳性条目一定百分之百为真；此外，如果各检验之间存在剧烈的负相关或任意未知依赖结构，标准 BH 理论界可能失守，需改用更保守的修正变体（如本雅米尼—耶库蒂利程序）。同时，任何多重检验校正都救不了<strong>压根没有被记录进分母的隐蔽分叉小径</strong>。</p></div></aside>
+<p>邦费罗尼和本雅米尼—霍赫伯格替单个实验室装上了防波堤。可当整座学术生态系统把“发表新奇阳性结果”当作唯一通货，让成千上万间实验室各自在茫茫未知的荒漠里盲目挥舞探测器时，真正席卷全球科学界的大风暴才刚刚开始。</p>
+<h2 id="sec-05">5.5 可重复性危机与重建契约：约阿尼迪斯 PPV、ASA 之争与开放科学</h2>
+
+<p>假想你背着一台昂贵的金属探测器走进一片广袤的荒漠。厂商拍着胸脯保证：“这台机器性能一流！只要地下真有金子，它 <strong>80%</strong> 的概率会立刻蜂鸣；要是底下只有空罐头，它误报的概率只有 <strong>5%</strong>！”</p>
+<p>听完参数，你大概信心满满。可如果我提醒你一句：<strong>这片荒漠里埋着的 100 处目标中，有 99 处是废弃铁罐，只有 1 处是真金子</strong>——现在探测器突然响了起来，你猜铲子挖下去见到真金子的机会有多大？</p>
+<p>欢迎来到我们“统计排雷五连问”的最后一站——<strong>第五问：先看荒漠里有多少金子，再信金属探测器！</strong></p>
+<p>拿笔算一笔小学人头账：在那 1 处真金子上，机器有 0.80 的概率响铃；而在那 99 处废铁罐上，机器虽然只有 5% 的误报率，可分母足足大了九十九倍，于是响铃的废铁罐高达 <code>99 × 0.05 = 4.95</code> 处！把所有蜂鸣声加起来，真金子只占 <code>0.80 / (0.80 + 4.95) ≈ 13.9%</code>（若按赔率 <code>R = 0.01</code> 精确计算为 <strong>13.8%</strong>）。</p>
+<p>机器没有撒谎，操作也没违规，可<strong>八成六以上的响铃挖出来的全是垃圾</strong>。</p>
+<h3 id="sub-017">一、探测器再灵，荒漠里也挖不出金子：约阿尼迪斯 2005</h3>
+
+<p><strong>2005 年</strong>，希腊裔美国斯坦福大学元科学教授<strong>约翰·约阿尼迪斯</strong>（John P. A. Ioannidis，1965—至今）在《PLoS 医学》发表了一篇注定震动整个二十一世纪科学史的短文，标题直白而尖锐：《为何多数已发表研究发现都是错的》。</p>
+<p>约阿尼迪斯并没有靠煽情口号博眼球，他做的事干净冷峻：把前面几节里我们拆解过的<strong>基础概率、检验效能与 <code>p-hacking</code> 偏倚</strong>，全部焊进了同一个可靠性仪表盘——<strong>阳性预测值（PPV）</strong>，也就是“<strong>一篇宣布 <code>p &lt; 0.05</code> 的已发表论文，背后那条效应真正成立的概率到底有多高？</strong>”</p>
+<p>请移步回到第 5.3 节那张主图的 <strong>Panel C</strong>。在这幅热图里，固定国际通用的 $\alpha = 0.05$，横轴用对数刻度铺开一个领域的<strong>预研究真假赔率 $R$</strong>（也就是研究开始前“真关系数量 / 假关系数量”之比，等价先验比例 $\pi = R/(R+1)$），纵轴是实验设计的<strong>统计检验效能 $1 - \beta$</strong>（如果真有效应，实验靠足够样本量成功抓住它的概率）。颜色越深红，说明宣布“显著发现”的论文越像海市蜃楼；越青绿，越坚实可靠。</p>
+<p>沿着图中四个白色圆圈依次巡视，四种真实科研生态的命运一目了然：</p>
+<ol>
+<li><strong>大通量探索筛查（如早期候选基因盲筛，$R = 0.01$，先验 $\pi = 1.0\%$，效能 <code>0.80</code>）</strong>：就算每个实验样本量都充沛到能保持 80% 效能，只要地里九成九是空靶，<strong>PPV 也只有惨淡的 <code>13.8%</code></strong>；若再混入一点点选择性报道与分析自由度（偏倚因子 <code>u = 0.20</code>），PPV 立刻塌陷到 <strong><code>3.4%</code></strong>！</li>
+<li><strong>小样本低效能探索研究（$R = 0.10$，先验 $\pi = 9.1\%$，效能 <code>0.20</code>）</strong>：这是许多经费紧张的小实验室最常见的处境。样本太少、信号太弱，<strong>即便没有任何人为偏倚（<code>u = 0</code>），PPV 也只有 <code>28.6%</code></strong>；一旦沾上 <code>u = 0.20</code> 的偏倚，直接摔落到 <strong><code>13.0%</code></strong>。</li>
+<li><strong>中等发现性观察研究（$R = 0.20$，先验 $\pi = 16.7\%$，效能 <code>0.78</code>）</strong>：在干净无偏倚的理想世界里，它的 PPV 原本可达还算体面的 <strong><code>75.7%</code></strong>。可是请盯住图中那条从黑色实线向右大幅偏移的<strong>红色点线（<code>u = 0.20</code>）</strong>——只要在挑选变量、控制协变量和只报显著上动了一点歪心思，这一类研究的 PPV 就会瞬间暴跌到 <strong><code>40.7%</code></strong>，从“大多为真”直接跌穿“半数可信”的红线！</li>
+<li><strong>高功效预注册随机对照试验（RCT，$R = 1.00$，先验 $\pi = 50.0\%$，效能 <code>0.80</code>）</strong>：在已经积累了扎实的理论和前期证据（真假对半开）且严格预注册的领域里，<strong>PPV 高达 <code>94.1%</code></strong>（即使略带 <code>u = 0.20</code> 偏倚仍维持在 <code>77.8%</code>）。</li>
+</ol>
+<p>这幅相图道出了科学史上最清醒的一条规律：并非所有打着“科学论文”标签的 <code>p &lt; 0.05</code> 都生而平等。在一个热门新领域里，如果大家一窝蜂去追逐离奇反直觉的冷门假说（极低的 $R$）、只招几十个受试者匆忙跑实验（极低的效能）、又在学术评价压力下拼命筛挑显著子群（极高的偏倚 $u$），那么整片文献森林里结出的果实，十有八九都会在复验中干瘪化灰。</p>
+<h3 id="sub-018">二、一百项研究的体检单：2015 年心理学可重复性危机</h3>
+
+<p>约阿尼迪斯 2005 年拉响警报后，不少人起初仍抱有侥幸，认为那只是纸上推演的极端模型。直到十年后的 <strong>2015 年</strong>，一把冰冷的体检尺真正量在了科学共同体自己身上。</p>
+<p>美国社会心理学家、开放科学中心（COS）联合创始人<strong>布莱恩·诺塞克</strong>（Brian Nosek，1973—至今）召集了全球 270 位研究者组成开放科学协作组，从三本顶尖心理学期刊上系统挑选了 <strong>100 项</strong>已发表的经典实验与相关研究，尽量严格按原方案、往往使用更大的样本量重做了一遍，并将结果刊登于 <strong>2015 年</strong>的《科学》杂志。</p>
+<p>体检单翻开的那一刻，全球学术界陷入了长时间的沉默：</p>
+<ul>
+<li>在原始论文里，高达 <strong>97%</strong> 的研究报告了“统计显著”（<code>p &lt; 0.05</code>）；</li>
+<li>然而在独立复现中，只有 <strong>36%</strong> 的研究再次达到统计显著！</li>
+<li>即便放宽到由复现团队主观判断“核心结论是否大致重演”，成功率也只有 <strong>39%</strong>；</li>
+<li>原始效应量落在复现研究 95% 置信区间内的比例仅 <strong>47%</strong>；</li>
+<li><strong>平均而言，复现得到的效应强度比原论文直接腰斩了一半！</strong></li>
+</ul>
+<p>面对这一组数字，切忌急躁地把板子全都打在“科学家品行败坏”上。事实上，真正伪造数据的学术骗子在科学界仍是极少数；让效应量腰斩、让显著率暴跌的真正元凶，是一套系统性的<strong>发表偏倚与“赢家诅咒”</strong>。</p>
+<p>想想看：假设某条真实存在但很微弱的效应，十间实验室同时做实验，受随机波动影响，八间算出不显著的平淡结果，被期刊编辑退稿锁进抽屉（所谓<strong>文件抽屉效应</strong>）；只有两间恰好碰上顺风浪花、测出比真实值夸张一倍的效应并轻松冲破 <code>p &lt; 0.05</code>，光荣见刊。后来者拿着更大更稳的样本重新测量，随机顺风消散，数字自然跌回平实甚至归零——这叫<strong>向均值回归</strong>。随后几年里，从癌症临床前生物实验、实验经济学到部分社会科学领域，多项大规模复现工程纷纷暴露了类似的落差。人们终于不得不承认：一场深层的<strong>可重复性危机</strong>已经摆在了桌面中央。</p>
+<h3 id="sub-019">三、ASA 声明到底废除了 p 值吗？一场平衡的学界辩论</h3>
+
+<p>危机沸腾之下，矛头自然齐刷刷指向了那枚被神化近百年的 <strong><code>0.05</code></strong>。一时间，不少科普文章和新闻标题激动地宣称：“美国统计学会正式宣布封杀 <code>p</code> 值，以后发论文不许再用 <code>p &lt; 0.05</code> 了！”</p>
+<p>这又是一起以讹传讹的典型误解。真实发生的学界辩论，远比一句口号更加克制、精微，也更加值得细品。</p>
+<p><strong>2016 年</strong>，在执行主任<strong>罗纳德·L·瓦瑟斯坦</strong>（Ronald L. Wasserstein）与统计学家<strong>妮可·A·拉扎尔</strong>（Nicole A. Lazar，1966—至今）推动下，拥有一百七十余年历史的美国统计学会（ASA）首次就单一统计概念发布官方立场文件，在《美国统计学家》刊出 <strong>p 值六大原则</strong>。这份文件没有废除 <code>p</code> 值，而是严正替它正本清源：</p>
+<ul>
+<li><code>p</code> 值衡量的是“眼前数据与指定统计模型之间的不相容程度”，<strong>绝不是原假设为真的概率</strong>，也不是结果纯粹由运气造成的概率；</li>
+<li>科学结论绝不能仅靠跨过某个武断门槛（如 <code>0.05</code>）就自动盖章成立；</li>
+<li><strong>恰当的推断需要透明报告</strong>：研究者必须摊开所有跑过的分析、挑过的变量与丢弃的数据；</li>
+<li><code>p</code> 值既不代表效应的大小，也不代表研究在现实世界的重要性。</li>
+</ul>
+<p><strong>2018 年</strong>，《自然·人类行为》杂志爆发了一场正面交锋。<strong>丹尼尔·本杰明</strong>（Daniel Benjamin）等七十二位学者联名建议：既然 <code>0.05</code> 假阳性太高，不妨把“新发现的统计显著门槛”整体收紧十倍，统一改为 <strong><code>p &lt; 0.005</code></strong>（把 <code>0.005</code> 到 <code>0.05</code> 降级为“提示性证据”）。几乎同时，荷兰统计心理学家<strong>丹尼尔·拉肯斯</strong>（Daniel Lakens）等八十八位学者立刻发文反驳，提出“<strong>证明你的 $\alpha$</strong>”：一刀切改成 <code>0.005</code> 会暴增研究成本、扼杀探索性研究，真正理性的做法是让每个实验结合具体误判代价、样本量与先验背景，在动工前自己合理论证阈值。</p>
+<p>紧接着在 <strong>2019 年</strong>，瓦瑟斯坦、<strong>艾伦·L·舍姆</strong>（Allen L. Schirm）与拉扎尔在《美国统计学家》出版了一期“走向超越 <code>p &lt; 0.05</code> 的世界”特刊，并在开篇社论里喊出了一句极具冲击力的口号：<strong>“是时候彻底抛弃‘统计显著’这个词了！”</strong> 然而请务必看清文献身份——这<strong>只是一篇特刊编者社论，绝非 ASA 的官方禁令</strong>！</p>
+<p>果不其然，激进口号很快引来了许多顶尖统计学家的严肃忧虑。他们担心：如果连“统计显著”这道防线也一股脑拆掉，研究者岂不是更可以指着一堆摇摇晃晃的噪点含糊地说“数据大致支持我的故事”？于是，时任 ASA 主席专门组建了特别工作组，由我们在上一节见过的 FDR 奠基人<strong>约阿夫·本雅米尼</strong>领衔，于 <strong>2021 年</strong>在《应用统计年刊》发布了权威澄清声明。声明明确写道：<strong>如果使用得当、解读诚实，<code>p</code> 值与显著性检验依然是保障科学研究严谨性与可重复性的重要工具。</strong></p>
+<p>弗吉尼亚理工大学的科学哲学家<strong>黛博拉·G·梅奥</strong>（Deborah G. Mayo，1953—至今）同样一针见血地指出：我们真正该批判的，从来不是 <code>p</code> 值这把尺子本身，而是<strong>“只准发表阳性结果、隐瞒探索分叉、无视基数与效能、还把 <code>p</code> 值偷换成真理概率”的坏制度</strong>。把体温计砸碎，并不能治好发烧。</p>
+<h3 id="sub-020">四、重建契约：预注册、注册报告与 2024—2026 开放科学</h3>
+
+<p>走出吵吵闹闹的“存废之争”后，真正的科学共同体没有停留在嘴上争论，而是悄悄动手重修整座房子的地基——靠的不是哪一条神奇新公式，而是一份坦荡透明的<strong>新科研契约</strong>。</p>
+<ul>
+<li><strong>第一条契约：分清“探险”与“考证”，落地预注册</strong>。科学探索少不了天马行空的摸索，就像在陌生森林里四处寻路一样宝贵。新规矩从不禁止你在数据里自由寻宝，只要求你贴上诚实的标签：<strong>探索阶段</strong>挖出来的任何奇异规律，只能作为猜想线索；想要宣称“已经证实”，必须在采集下一批新数据之前，提前在公开平台上锁死你的假说、样本量、剔除规则与统计方案——这就是<strong>预注册</strong>，它一举封死了“先射箭再画靶心”和格尔曼笔下的分叉小径花园。</li>
+<li><strong>第二条契约：把裁判哨声吹在开赛前——注册报告</strong>。<strong>2013 年</strong>，英国卡迪夫大学神经科学家<strong>克里斯·钱伯斯</strong>（Chris Chambers）在《皮层》期刊率先推出革命性的两阶段审稿机制——<strong>注册报告</strong>。审稿人<strong>在实验还没做、数据还不存在之前</strong>，先审查研究问题重不重要、实验设计够不够严密、样本效能足不足够；一旦第一阶段通过，期刊就<strong>当场签发“原则性接收”合同</strong>！此后不管最终算出来是激动人心的 <code>p = 0.001</code>，还是平淡无奇的 <code>p = 0.72</code>（零结果），只要团队严格照方案执行，论文都能顺利刊登。一招之内，彻底拔掉了逼迫学者 <code>p-hacking</code> 和制造文件抽屉效应的制度毒根。</li>
+<li><strong>第三条契约：公开工具箱，拥抱多元证据</strong>。越来越严的期刊开始强制要求公开脱敏原始数据与完整分析代码；统计汇报不再只给一枚光秃秃的星号，而是同时展示<strong>效应量、置信区间</strong>，必要时配合第5卷第4章介绍的<strong>贝叶斯因子与完整后验分布</strong>，把单次阈值判决改造成丰富的证据光谱。</li>
+</ul>
+<p>这套改革在最近几年已经交出了令人鼓舞的真实成绩单。自 <strong>2024 年</strong>起，《自然·人类行为》等期刊联合“复现研究所”（I4R）推进常态化的系统性核验与代码复跑。同样在 <strong>2024 年至 2026 年</strong>间，由开放科学中心（COS）承接美国国防高级研究计划局（DARPA）资助的大型社会与行为科学评估项目 <strong>SCORE</strong>，陆续在《自然》等顶刊公布了海量实测结果：<strong>只要论文附带开放的原始数据与分析脚本，第三方团队把同一套结果完整重算一遍的“计算可重复率”即可突破 90%；而对于那些缺乏预注册、只凭旧模式发表的文献，换一批新数据做独立复现的成功率依然只在 50% 上下徘徊！</strong> 这一冷一热的反差，把“透明度”与“可信度”的因果关系钉得再牢不过。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong> —— Ioannidis (2005) 阳性预测值模型与改革的诚实边界</span></div><div class="callout-body"><p><strong>1. 含偏倚的 PPV 解析式</strong>：设一个研究领域的真假命题预研究赔率为 $R$（等价先验真概率 $\pi = R/(R+1)$），名义显著性水平为 $\alpha$，第二类错误率为 $\beta$（检验效能为 $1-\beta$）。引入偏倚因子 $u \in [0, 1]$，刻画“原本没有拿到阳性结果的研究，因选择性报告或分析自由度最终被包装成显著发表”的比例。于是，无偏倚与含偏倚的阳性预测值分别为：
+$$\mathrm{PPV}(u=0) = \frac{(1-\beta)R}{R - \beta R + \alpha}, \qquad \mathrm{PPV}(u) = \frac{(1-\beta)R + u\beta R}{R + \alpha - \beta R + u - u\alpha + u\beta R}$$
+逐项拆解：无偏倚式子的分子 $(1-\beta)R$ 是“真命题被成功捕获”的份额，分母则在它之外多了一项 $\alpha$（假命题碰巧误报的噪音）；一旦加入偏倚 $u$，分母里立刻多出一大项 $u(1-\alpha)$——它代表<strong>大批本来安静待在抽屉里的假命题，被自由度硬生生推上了阳性舞台</strong>！</p>
+<p><strong>2. 偏倚如何抬高“半数可信”门槛</strong>：在常规 $\alpha = 0.05$、高功效 $1-\beta = 0.80$ 条件下，令 $\mathrm{PPV} = 0.50$ 求解临界赔率 $R$：当 $u = 0$ 时，只需 $R &gt; 0.0625$（即领域内至少有 $\pi &gt; 5.9\%$ 的假设为真）；一旦混入 $u = 0.20$ 的轻微偏倚，门槛陡然飙升至 $R &gt; 0.2857$（$\pi &gt; 22.2\%$），足足<strong>扩大了 4.6 倍</strong>！当 $u = 0.30$ 时，更是要高达 $R &gt; 0.3895$（$\pi &gt; 28.0\%$）才能保住一半的发现为真。</p>
+<p><strong>3. 诚实边界</strong>：约阿尼迪斯的模型本身也做了大幅简化——它假定研究命题非真即假（二元切分），没有刻画连续效应量的渐进修正与元分析的累积力量，学界也曾争论他宣称“多数研究必假”的总体量化是否偏于严酷。但作为警惕“低先验 + 低效能 + 高自由度”三重叠加的警世钟，其数理方向坚不可摧。同理，<strong>注册报告</strong>主要护佑“验证性研究”，绝不可拿来捆死科学家自由发散的“探索性研究”——成熟科学的秘诀不是扼杀好奇心，而是诚实标注哪一步在探险、哪一步在验证。</p></div></aside>
+<p>回望这一整章的暗礁之旅，我们可以把分散在认知、采样、混杂与制度里的所有防线，收束成下面这张全景演化图：</p>
+<div class="mermaid-wrap"><pre class="mermaid" data-mermaid-src="flowchart LR
+    A[&quot;概率与检验工具: 贝叶斯, 费舍尔 1925 与内曼-埃贡·皮尔逊 1933&quot;] --&gt; B[&quot;认知暗礁: 忽视基数与检察官谬误&quot;]
+    A --&gt; C[&quot;采样与混杂暗礁: 截断幸存与权重反转&quot;]
+    A --&gt; D[&quot;制度暗礁: NHST 阈值仪式与自由度通胀&quot;]
+    B --&gt; E[&quot;卡尼曼-特沃斯基, 吉仁泽自然频率, 克拉克与德·伯克冤案&quot;]
+    C --&gt; F[&quot;伯克森 1946, 瓦尔德 1943, 辛普森 1951 / 布莱斯 1972 / 伯克利 1973&quot;]
+    D --&gt; G[&quot;死鲑鱼 fMRI, 听披头士 p-hacking, 分叉小径与 OSC 2015&quot;]
+    E --&gt; H[&quot;解法一: 赔率与自然频率呈现&quot;]
+    F --&gt; I[&quot;解法二: 珀尔 DAG 因果图与 do-演算&quot;]
+    G --&gt; J[&quot;解法三: BH-FDR, 约阿尼迪斯 PPV 视角, ASA 2016/2021 澄清&quot;]
+    H --&gt; K[&quot;现代契约: 预注册, 注册报告, 开放数据与 SCORE 核验&quot;]
+    I --&gt; K
+    J --&gt; K">flowchart LR
+    A["概率与检验工具: 贝叶斯, 费舍尔 1925 与内曼-埃贡·皮尔逊 1933"] --&gt; B["认知暗礁: 忽视基数与检察官谬误"]
+    A --&gt; C["采样与混杂暗礁: 截断幸存与权重反转"]
+    A --&gt; D["制度暗礁: NHST 阈值仪式与自由度通胀"]
+    B --&gt; E["卡尼曼-特沃斯基, 吉仁泽自然频率, 克拉克与德·伯克冤案"]
+    C --&gt; F["伯克森 1946, 瓦尔德 1943, 辛普森 1951 / 布莱斯 1972 / 伯克利 1973"]
+    D --&gt; G["死鲑鱼 fMRI, 听披头士 p-hacking, 分叉小径与 OSC 2015"]
+    E --&gt; H["解法一: 赔率与自然频率呈现"]
+    F --&gt; I["解法二: 珀尔 DAG 因果图与 do-演算"]
+    G --&gt; J["解法三: BH-FDR, 约阿尼迪斯 PPV 视角, ASA 2016/2021 澄清"]
+    H --&gt; K["现代契约: 预注册, 注册报告, 开放数据与 SCORE 核验"]
+    I --&gt; K
+    J --&gt; K</pre></div>
+<p>回望这一百年的往复，一条清晰的历史弧线已然浮现。1925 年，费舍尔在农田里写下 <code>0.05</code> 作权宜尺子；1933 年，内曼与埃贡·皮尔逊在质检语境下立起长期错误率的规矩；1943 年，瓦尔德在哥伦比亚大学的演算纸上提醒世人，沉默的未返航者同样会改写分母。几代开创者留下的精密工具，曾一度在后世的捷径思维、混杂表格与阈值崇拜里走样变形；而今，预注册、注册报告、开放数据与 2024—2026 年的复现核验，正是重新接续那份诚实契约——把分母摆回桌面、把门外人请回视线、把因果箭头画进图纸、把尝试过的票根全部公开。真实世界里翻船的，从来不是<strong>安德烈·柯尔莫哥洛夫</strong>的公理、拉普拉斯的公式，也不是 <code>p</code> 值本身；<strong>真正掀翻小船的，始终是被遗忘的背景基数、被挡在门外的沉默样本、被扭曲的混杂权重，以及被功利机制异化的阈值仪式。</strong></p>
+<p>不过，在踏入随时间翻滚起伏的随机过程（第5卷第7章与第5卷第8章）之前，我们还得顺道拐进一座专门收藏大脑“死机现场”的奇异展厅——下一章（第5卷第6章），我们将走进幕间《概率奇谈馆》，看看在没有任何法庭偏见、没有缺失病历也没有学术灌水的<strong>纯理想赌局</strong>里，一根绳子、三扇木门与无穷倍翻的硬币，又会如何把人类的概率直觉戏弄得晕头转向。</p>
+<hr />
+<h2>参考资料与史料来源</h2>
+<h3 id="sub-021">一手经典论文与专著</h3>
+<ul>
+<li>Karl Pearson, Alice Lee &amp; Lesley Bramley-Moore (1899), <em>"Mathematical Contributions to the Theory of Evolution. VI. Genetic (Reproductive) Selection: Inheritance of Fertility in Man, and of Fecundity in Thoroughbred Racehorses"</em>, <em>Phil. Trans. R. Soc. Lond. A</em>, 192, 257–330.</li>
+<li>George Udny Yule (1903), <em>"Notes on the theory of association of attributes in statistics"</em>, <em>Biometrika</em>, 2(2), 121–134.</li>
+<li>Ronald A. Fisher (1925), <em>Statistical Methods for Research Workers</em>（载 <code>P = 0.05</code> 权宜界线原文）.</li>
+<li>Abraham Wald (1943; reprinted July 1980), <em>A Method of Estimating Plane Vulnerability Based on Damage of Survivors</em>, SRG memoranda / Center for Naval Analyses CRC 432.</li>
+<li>Joseph Berkson (1946), <em>"Limitations of the Application of Fourfold Table Analysis to Hospital Data"</em>, <em>Biometrics Bulletin</em>, 2(3), 47–53.</li>
+<li>Edward H. Simpson (1951), <em>"The Interpretation of Interaction in Contingency Tables"</em>, <em>JRSSB</em>, 13(2), 238–241.</li>
+<li>Olive Jean Dunn (1961), <em>"Multiple Comparisons among Means"</em>, <em>JASA</em>, 56(293), 52–64.</li>
+<li>Colin R. Blyth (1972), <em>"On Simpson's paradox and the sure-thing principle"</em>, <em>JASA</em>, 67(339), 364–366.</li>
+<li>Daniel Kahneman &amp; Amos Tversky (1973), <em>"On the Psychology of Prediction"</em>, <em>Psychological Review</em>, 80(4), 237–251; (1974), <em>"Judgment under Uncertainty: Heuristics and Biases"</em>, <em>Science</em>, 185, 1124–1131; Amos Tversky &amp; Daniel Kahneman (1980), <em>"Causal schemas in judgments under uncertainty"</em>, in M. Fishbein (Ed.), <em>Progress in Social Psychology</em>, Vol. 1, pp. 49–72.</li>
+<li>Peter J. Bickel, Eugene A. Hammel &amp; John W. O'Connell (1975), <em>"Sex Bias in Graduate Admissions: Data from Berkeley"</em>, <em>Science</em>, 187, 398–404.</li>
+<li>C. R. Charig, D. R. Webb, S. R. Payne &amp; J. E. Wickham (1986), <em>"Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy"</em>, <em>BMJ</em>, 292(6524), 879–882.</li>
+<li>William C. Thompson &amp; Edward L. Schumann (1987), <em>"Interpretation of Statistical Evidence in Criminal Trials: The Prosecutor's Fallacy and the Defense Attorney's Fallacy"</em>, <em>Law and Human Behavior</em>, 11(3), 167–187.</li>
+<li>Gerd Gigerenzer &amp; Ulrich Hoffrage (1995), <em>"How to Improve Bayesian Reasoning Without Instruction: Frequency Formats"</em>, <em>Psychological Review</em>, 102(4), 684–704.</li>
+<li>Yoav Benjamini &amp; Yosef Hochberg (1995), <em>"Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing"</em>, <em>JRSSB</em>, 57(1), 289–300.</li>
+<li>Judea Pearl (1995), <em>"Causal diagrams for empirical research"</em>, <em>Biometrika</em>, 82(4), 669–710; <em>Causality</em> (2000; 2nd ed., 2009); with Dana Mackenzie, <em>The Book of Why</em> (2018).</li>
+<li>Stuart G. Baker &amp; Barry S. Kramer (2001), <em>"Good for women, good for men, bad for people: Simpson's paradox and the importance of sex-specific analysis in observational studies"</em>, <em>J. Women's Health &amp; Gender-Based Medicine</em>, 10(9), 867–872.</li>
+<li>Royal Statistical Society (October 2001), <em>Statement on the Sally Clark Case</em>.</li>
+<li>John P. A. Ioannidis (2005), <em>"Why Most Published Research Findings Are False"</em>, <em>PLoS Medicine</em>, 2(8), e124.</li>
+<li>Craig M. Bennett, Abigail A. Baird, Michael C. Miller &amp; George L. Wolford (2009/2010), <em>"Neural Correlates of Interspecies Perspective Taking in the Post-Mortem Atlantic Salmon"</em>, <em>J. Serendipitous and Unexpected Results</em> (2012 Ig Nobel Prize in Neuroscience).</li>
+<li>Joseph P. Simmons, Leif D. Nelson &amp; Uri Simonsohn (2011), <em>"False-Positive Psychology"</em>, <em>Psychological Science</em>, 22(11), 1359–1366.</li>
+<li>Chris Chambers (2013), <em>"Registered Reports: A new publishing initiative at Cortex"</em>, <em>Cortex</em>.</li>
+<li>Andrew Gelman &amp; Eric Loken (2013/2014), <em>"The statistical crisis in science" / "The garden of forking paths"</em>, <em>American Scientist</em>.</li>
+<li>Open Science Collaboration (2015), <em>"Estimating the reproducibility of psychological science"</em>, <em>Science</em>, 349(6251), aac4716.</li>
+<li>Ronald L. Wasserstein &amp; Nicole A. Lazar (2016), <em>"The ASA's Statement on p-Values: Context, Process, and Purpose"</em>, <em>The American Statistician</em>, 70(2), 129–133.</li>
+<li>Daniel J. Benjamin et al. (2018), <em>"Redefine statistical significance"</em>, <em>Nature Human Behaviour</em>; Daniel Lakens et al. (2018), <em>"Justify your alpha"</em>, <em>Nature Human Behaviour</em>, 2, 168–171.</li>
+<li>Ronald L. Wasserstein, Allen L. Schirm &amp; Nicole A. Lazar (2019), <em>"Moving to a World Beyond 'p &lt; 0.05'"</em>, <em>The American Statistician</em>, 73(S1), 1–19.</li>
+<li>Yoav Benjamini et al. (2021), <em>"The ASA President's Task Force Statement on Statistical Significance and Replicability"</em>, <em>Annals of Applied Statistics</em>, 15(3), 1084–1085.</li>
+</ul>
+<h3 id="sub-022">史料辨伪与 2024—2026 动态来源</h3>
+<ul>
+<li>Bill Casselman (June 2016), <em>"The Legend of Abraham Wald"</em>, AMS Feature Column.</li>
+<li>Springer Nature / <em>Nature Human Behaviour</em> &amp; Institute for Replication (2024 合作复现项目)；Center for Open Science / DARPA <strong>SCORE</strong> 项目 <em>Nature</em> 成果（2024—2026）.</li>
+<li>UCLA、英国皇家学会、斯坦福大学、特拉维夫大学、弗吉尼亚理工大学、莱顿大学与普林斯顿大学公开学术档案（核实 2024—2026 生卒与在世状态；其中丹尼尔·卡尼曼 2024 年 3 月 27 日逝世，约瑟夫·霍赫伯格 2013 年 12 月 3 日逝世，朱迪亚·珀尔 2025 年当选英国皇家学会外籍会士）。</li>
+</ul>
+    </article>
+    <nav class="pager" aria-label="章节翻页">
+      <a class="pager-card prev" id="pager-prev" href="vol05_ch04.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 4 章 贝叶斯逆概率：随新证据到来动态更新主观信念的理性算法</span></a>
+      <a class="pager-card home" href="index.html">全书目录</a>
+      <a class="pager-card next" id="pager-next" href="vol05_ch06.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 6 章 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论</span></a>
+    </nav>
+  </div>
+</main>
+<nav class="toc" id="toc" aria-label="本章目录"><div class="toc-title"><span>本章目录</span><button type="button" class="toc-close-btn" id="toc-close" title="隐藏本章目录">隐藏</button></div><ul><li><a class="" href="#sec-01">5.1 看不见的底盘：基础概率谬误、自然频率与法庭冤案</a></li><li><a class="toc-sub" href="#sub-001">一、三十名律师与七十名工程师：代表性直觉如何吞没分母</a></li><li><a class="toc-sub" href="#sub-002">二、把百分比拆成人头：自然频率的“显形术”</a></li><li><a class="toc-sub" href="#sub-003">三、当条件概率倒置走进刑事法庭：检察官谬误</a></li><li><a class="toc-sub" href="#sub-004">四、两起血泪冤案：萨莉·克拉克与露西亚·德·伯克</a></li><li><a class="" href="#sec-02">5.2 沉默的坟场：伯克森悖论、瓦尔德弹孔考证与幸存者偏差</a></li><li><a class="toc-sub" href="#sub-005">一、医院病床上的假性宿敌：伯克森 1946 年的警告</a></li><li><a class="toc-sub" href="#sub-006">二、从颜值与才华到新冠住院研究：看不见的筛选闸门</a></li><li><a class="toc-sub" href="#sub-007">三、亚伯拉罕·瓦尔德与幸存轰炸机：剥离红点传说的真正数学</a></li><li><a class="toc-sub" href="#sub-008">四、基金榜单、长寿秘诀与截断世界的诚实边界</a></li><li><a class="" href="#sec-03">5.3 当局部全胜却全局惨败：辛普森悖论、向量几何与珀尔的因果革命</a></li><li><a class="toc-sub" href="#sub-009">一、被遗忘半个世纪的先驱：辛普森与布莱斯的同年巧合</a></li><li><a class="toc-sub" href="#sub-010">二、1973 年伯克利录取案：数字没有说谎，也没有替谁免责</a></li><li><a class="toc-sub" href="#sub-011">三、把表格折成箭头：Charig 1986 肾结石与向量斜率几何</a></li><li><a class="toc-sub" href="#sub-012">四、表格里没有答案：朱迪亚·珀尔的因果图与干预算子</a></li><li><a class="" href="#sec-04">5.4 被神化的 0.05：p 值异化史、分叉小径与多重检验通胀</a></li><li><a class="toc-sub" href="#sub-013">一、一场没人批准的联姻：费舍尔与内曼—埃贡·皮尔逊</a></li><li><a class="toc-sub" href="#sub-014">二、听披头士变年轻与分叉小径花园：自由度如何透支</a></li><li><a class="toc-sub" href="#sub-015">三、死大西洋鲑鱼与多重检验的数学爆炸</a></li><li><a class="toc-sub" href="#sub-016">四、两道防波堤：邦费罗尼的铁闸与本雅米尼—霍赫伯格的弹性筛网</a></li><li><a class="" href="#sec-05">5.5 可重复性危机与重建契约：约阿尼迪斯 PPV、ASA 之争与开放科学</a></li><li><a class="toc-sub" href="#sub-017">一、探测器再灵，荒漠里也挖不出金子：约阿尼迪斯 2005</a></li><li><a class="toc-sub" href="#sub-018">二、一百项研究的体检单：2015 年心理学可重复性危机</a></li><li><a class="toc-sub" href="#sub-019">三、ASA 声明到底废除了 p 值吗？一场平衡的学界辩论</a></li><li><a class="toc-sub" href="#sub-020">四、重建契约：预注册、注册报告与 2024—2026 开放科学</a></li><li><a class="toc-sub" href="#sub-021">一手经典论文与专著</a></li><li><a class="toc-sub" href="#sub-022">史料辨伪与 2024—2026 动态来源</a></li></ul></nav>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
+  <img id="lightbox-img" src="" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+<div class="search-backdrop" id="search-backdrop">
+  <div class="search-modal" role="dialog" aria-label="站内搜索">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="search" id="search-input" placeholder="搜索章节、小节、数学家或术语（支持 Ctrl+K / 快捷键 /）…" autocomplete="off" />
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>

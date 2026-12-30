@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="sans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 5 章 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速 — 《抽象之脉》</title>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('abstraction_reader_prefs_v1')||'{}');var r=document.documentElement;if(p.fontSize)r.style.setProperty('--reader-font-size',Math.max(14,Math.min(26,parseInt(p.fontSize,10)||18))+'px');if(p.lineHeight)r.style.setProperty('--reader-line-height',p.lineHeight);if(p.maxWidth)r.style.setProperty('--reader-max-width',p.maxWidth);if(p.theme)r.setAttribute('data-theme',p.theme);if(p.font)r.setAttribute('data-font',p.font);if(p.tocHidden)r.setAttribute('data-toc','hidden');}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" /><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body data-page="chapter" data-slug="vol06_ch05.html" data-title="第 5 章 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速" data-vol-title="第六卷：离散、优化与计算革命">
+<div id="progress-bar"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="sidebar-toggle" title="目录" aria-label="展开或收起目录">☰</button>
+    <a class="topbar-brand" href="index.html">《抽象之脉》</a>
+    <span class="topbar-crumb">/ 第六卷</span>
+  </div>
+  <div class="topbar-right">
+    <div class="font-quick" aria-label="快捷调整字体大小">
+      <button type="button" class="font-btn" id="font-dec" title="缩小字号">A-</button>
+      <span class="font-size-label" id="font-size-label">18px</span>
+      <button type="button" class="font-btn" id="font-inc" title="放大字号">A+</button>
+    </div>
+    <button type="button" class="icon-btn" id="toc-toggle" title="展开或隐藏右侧本章目录" aria-label="展开或隐藏右侧本章目录">大纲</button>
+    <button type="button" class="icon-btn" id="settings-toggle" title="阅读设置">Aa</button>
+    <button type="button" class="icon-btn" data-open-search title="搜索 (Ctrl+K)">🔍</button>
+  </div>
+</header>
+<div class="settings-panel" id="settings-panel" role="dialog" aria-label="阅读设置">
+  <div class="settings-row">
+    <div class="settings-label"><span>字体大小</span><span id="font-size-slider-val">18px</span></div>
+    <div class="settings-slider-wrap">
+      <input type="range" id="font-size-slider" min="14" max="26" step="1" value="18" aria-label="调整字体大小" />
+      <button type="button" class="icon-btn" id="font-reset" title="恢复默认设置">重置</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>阅读主题</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn theme-btn-light" data-set-theme="light">日间白</button>
+      <button type="button" class="seg-btn theme-btn-sepia" data-set-theme="sepia">羊皮纸</button>
+      <button type="button" class="seg-btn theme-btn-dark" data-set-theme="dark">夜间黑</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>正文字体</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-font="sans">无衬线</button>
+      <button type="button" class="seg-btn" data-set-font="serif">衬线书刊</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>行距</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-lh="1.65">紧凑</button>
+      <button type="button" class="seg-btn" data-set-lh="1.85">标准</button>
+      <button type="button" class="seg-btn" data-set-lh="2.1">宽松</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>版心宽度</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-width="680px">窄栏</button>
+      <button type="button" class="seg-btn" data-set-width="820px">标准</button>
+      <button type="button" class="seg-btn" data-set-width="980px">宽栏</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>右侧目录</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-toc="show">显示</button>
+      <button type="button" class="seg-btn" data-set-toc="hide">隐藏</button>
+    </div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+<a class="sidebar-home" href="index.html">← 返回全书总目录</a>
+<details class="nav-vol"><summary>第一卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol01_ch01.html" href="vol01_ch01.html"><span>1. 尺规、信仰与第一次数学危机：无理数如何击碎“万物皆数”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch02.html" href="vol01_ch02.html"><span>2. 穷竭法与阿基米德的机械灵魂：古代切片逼近与手稿密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch03.html" href="vol01_ch03.html"><span>3. 【幕间悖论】芝诺的飞矢、阿基里斯与无限的早产</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch04.html" href="vol01_ch04.html"><span>4. 【符号之脉·上】零、等号与代数符号革命：思维加速器的诞生</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch05.html" href="vol01_ch05.html"><span>5. 笛卡尔坐标系与费马轨迹：给几何装上代数引擎</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch06.html" href="vol01_ch06.html"><span>6. 瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch07.html" href="vol01_ch07.html"><span>7. 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch08.html" href="vol01_ch08.html"><span>8. 微积分基本定理：斜率与面积竟然互为逆运算</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch09.html" href="vol01_ch09.html"><span>9. 第二次数学危机：贝克莱主教与“消失量的鬼魂”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch10.html" href="vol01_ch10.html"><span>10. 【幕间悖论】加百列号角：有限体积为何需要无限油漆？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch11.html" href="vol01_ch11.html"><span>11. 【跨界深潜·物理】微积分与宇宙发条：开普勒定律、引力与拉普拉斯妖</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第二卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol02_ch01.html" href="vol02_ch01.html"><span>1. 柯西与魏尔斯特拉斯的铁笼：极限严格化如何驱逐无穷小幽灵</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch02.html" href="vol02_ch02.html"><span>2. 泰勒展开：局部蕴含全局——用加减乘除克隆弯曲世界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch03.html" href="vol02_ch03.html"><span>3. 常微分方程与相空间：从单摆、阻尼到生态周期律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch04.html" href="vol02_ch04.html"><span>4. 纳维-斯托克斯与蝴蝶效应：庞加莱、洛伦兹如何击碎确定论幻想</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch05.html" href="vol02_ch05.html"><span>5. 傅里叶分析：把世界拆成音符——从热传导僵局到频域视角</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch06.html" href="vol02_ch06.html"><span>6. 虚数不是虚幻：把一维数轴拓展成二维旋转平面的欧拉公式</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch07.html" href="vol02_ch07.html"><span>7. 柯西积分定理与黎曼曲面：为什么复平面上的可导拥有不可思议的刚性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch08.html" href="vol02_ch08.html"><span>8. 最速降线与变分法：伯努利兄弟的世纪战书与最小作用量原理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch09.html" href="vol02_ch09.html"><span>9. 病态函数与勒贝格测度：竖切不行就横切，积分大厦的彻底重建</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch10.html" href="vol02_ch10.html"><span>10. 【幕间悖论】巴拿赫-塔斯基分球悖论：一颗豌豆能否拆成两颗太阳？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch11.html" href="vol02_ch11.html"><span>11. 泛函分析：把整条函数压缩成无限维希尔伯特空间里的一个点</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch12.html" href="vol02_ch12.html"><span>12. 【幕间学派】哥廷根分析王朝：狄利克雷、黎曼与希尔伯特如何接管量子物理语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch13.html" href="vol02_ch13.html"><span>13. 【跨界深潜·物理与工程】从弦振动、不确定性原理到通信信号：分析学帝国的现代脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第三卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol03_ch01.html" href="vol03_ch01.html"><span>1. 跳出行列式算术泥潭：矩阵是空间的拉伸、挤压、旋转与基变换</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch02.html" href="vol03_ch02.html"><span>2. 特征向量与奇异值分解：剧烈变换中的不动骨架与数据降维之核</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch03.html" href="vol03_ch03.html"><span>3. 【幕间悖论】高维空间的橘子皮陷阱：为什么高维球体几乎只剩表皮？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch04.html" href="vol03_ch04.html"><span>4. 第五公设两千年悬案：高斯、罗巴切夫斯基、鲍耶与非欧几何破茧</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch05.html" href="vol03_ch05.html"><span>5. 高斯的绝妙定理：为什么折一下披萨就不耷拉，而地球仪总画不平？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch06.html" href="vol03_ch06.html"><span>6. 黎曼 1854 年就职演讲：摆脱外部三维空间，从内部测量弯曲流形</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch07.html" href="vol03_ch07.html"><span>7. 【跨界深潜·物理】引力不是超距力，而是弯曲的时空：黎曼几何如何托起广义相对论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch08.html" href="vol03_ch08.html"><span>8. 橡皮泥几何学与欧拉示性数：咖啡杯与甜甜圈在拓扑眼里为何同源</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch09.html" href="vol03_ch09.html"><span>9. 基本群、庞加莱猜想与佩雷尔曼：从绳套测洞到拒领百万美元的孤绝证明</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch10.html" href="vol03_ch10.html"><span>10. 分形与自相似：曼德勃罗为何说“英国海岸线长度是伪问题”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch11.html" href="vol03_ch11.html"><span>11. 【跨界深潜·图形与 AI】四元数旋转、微分流形与数字视觉世界的空间底座</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第四卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol04_ch01.html" href="vol04_ch01.html"><span>1. 文艺复兴方程决斗：塔尔塔利亚、卡尔达诺与被实根逼出来的虚数</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch02.html" href="vol04_ch02.html"><span>2. 五次方程为何无解？阿贝尔的寒门悲歌与伽罗瓦决斗前夜的思想革命</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch03.html" href="vol04_ch03.html"><span>3. 告别算数字，拥抱运算结构：群、环、域如何提炼宇宙的对称性语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch04.html" href="vol04_ch04.html"><span>4. 埃米·诺特的桥梁：为什么自然界每一种连续对称性必对应一条守恒律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch05.html" href="vol04_ch05.html"><span>5. 【跨界深潜·物理】李群、规范场与基本粒子动物园：对称群如何预言新粒子</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch06.html" href="vol04_ch06.html"><span>6. 素数的孤寂与秩序：从欧几里得无穷证明到少年高斯的素数密度律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch07.html" href="vol04_ch07.html"><span>7. 素数的交响乐：欧拉乘积、黎曼 ζ 函数与零点上的素数密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch08.html" href="vol04_ch08.html"><span>8. 时钟算术与费马小定理：从最无用的纯数论到现代数字护城河</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch09.html" href="vol04_ch09.html"><span>9. 【跨界深潜·信息安全】质因数分解与椭圆曲线：纯数学如何守卫每一次网络通信</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch10.html" href="vol04_ch10.html"><span>10. 用代数给高维空间拍 X 光片：同调群、贝蒂数与看不见的空洞</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch11.html" href="vol04_ch11.html"><span>11. 格罗滕迪克与“上涨的潮水”：概形如何重构代数几何大厦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch12.html" href="vol04_ch12.html"><span>12. 七年阁楼密战：怀尔斯如何以模形式与椭圆曲线终结费马大定理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch13.html" href="vol04_ch13.html"><span>13. 【幕间学派】布尔巴基秘密结社：咖啡馆公理化狂飙与“过度抽象杀死直觉”大争论</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第五卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol05_ch01.html" href="vol05_ch01.html"><span>1. 赌桌上的通信：帕斯卡、费马与分赌注难题如何给偶然性立法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch02.html" href="vol05_ch02.html"><span>2. 概率论的公理化：莫斯科学派的柯尔莫哥洛夫如何把偶然变成测度</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch03.html" href="vol05_ch03.html"><span>3. 大数定律与中心极限定理：无数杂乱随机叠加为何必然涌现钟形曲线</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch04.html" href="vol05_ch04.html"><span>4. 贝叶斯逆概率：随新证据到来动态更新主观信念的理性算法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch05.html" href="vol05_ch05.html"><span>5. 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch06.html" href="vol05_ch06.html"><span>6. 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch07.html" href="vol05_ch07.html"><span>7. 无记忆的马尔可夫链与花粉狂舞：爱因斯坦、维纳与布朗运动</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch08.html" href="vol05_ch08.html"><span>8. 锯齿噪声的微积分：伊藤清如何在“处处不可微”世界立起伊藤引理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch09.html" href="vol05_ch09.html"><span>9. 【跨界深潜·金融与经济】从复利 e、马科维茨组合到期权定价与肥尾崩盘</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch10.html" href="vol05_ch10.html"><span>10. 博弈论与机制设计：冯·诺依曼、纳什均衡、囚徒困境与激励相容</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch11.html" href="vol05_ch11.html"><span>11. 香农信息熵与汉明纠错码：把“信息”变为物理量并划定通信硬极限</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol" open><summary>第六卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol06_ch01.html" href="vol06_ch01.html"><span>1. 柯尼斯堡七桥：欧拉如何撕掉距离尺子，发明只认连接关系的图论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch02.html" href="vol06_ch02.html"><span>2. 拉姆齐定理与埃尔德什：为什么完全的无序在足够大的系统里绝对不可能</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch03.html" href="vol06_ch03.html"><span>3. 小世界与无标度网络：六度分隔、PageRank 矩阵与系统韧性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch04.html" href="vol06_ch04.html"><span>4. 战时物流与单纯形法：康托罗维奇、丹齐格与高维多面体寻优</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link active" data-chapter-slug="vol06_ch05.html" href="vol06_ch05.html"><span>5. 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch06.html" href="vol06_ch06.html"><span>6. 向近似妥协的智慧：有限元、FFT 与蒙特卡洛如何用算力破局无解方程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch07.html" href="vol06_ch07.html"><span>7. 什么是“可计算”？图灵机、丘奇演算与停机问题划出的第一道计算硬边界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch08.html" href="vol06_ch08.html"><span>8. 库克-莱文定理与 P vs NP：寻找解比验证解究竟难多少？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch09.html" href="vol06_ch09.html"><span>9. 【跨界深潜·AI 底层】深度学习的高维非凸谜题：交叉熵、损失地形与反向传播</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch10.html" href="vol06_ch10.html"><span>10. 【跨界深潜·大模型】注意力机制的几何本质：向量空间投影与压缩规律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch11.html" href="vol06_ch11.html"><span>11. 计算边界的未来：量子加速想象与物理算力的终极天花板</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第七卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol07_ch01.html" href="vol07_ch01.html"><span>1. 康托尔的天堂与孤战：对角线法如何证明“无穷大竟然分大小”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch02.html" href="vol07_ch02.html"><span>2. 第三次数学危机：罗素的一封信如何炸毁弗雷格毕生建造的逻辑地基</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch03.html" href="vol07_ch03.html"><span>3. 哲学三派百年大决裂：逻辑主义、形式主义与直觉主义的生死交锋</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch04.html" href="vol07_ch04.html"><span>4. 一阶逻辑与希尔伯特纲领：把全部数学公理化为无矛盾符号系统的雄心</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch05.html" href="vol07_ch05.html"><span>5. 哥德尔不完备定理：用数论编码自我指涉，划定人类形式理性的永恒裂缝</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch06.html" href="vol07_ch06.html"><span>6. 连续统假设与力迫法：为何有些真理在现行公理中“既不能证真也不能证伪”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch07.html" href="vol07_ch07.html"><span>7. 范畴论：艾伦伯格与麦克莱恩抽空集合元素，只用“箭头”重构数学版图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch08.html" href="vol07_ch08.html"><span>8. 米田引理、拓扑斯与函子：上帝视角如何打通代数、逻辑与函数式编程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch09.html" href="vol07_ch09.html"><span>9. 【基础悖论总览】希尔伯特无限旅馆、语义悖论与“数学是发明还是发现”</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第八卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol08_ch01.html" href="vol08_ch01.html"><span>1. 【黄金学派】哥廷根的黄昏：纳粹狂潮一夜倾覆百年灯塔与普林斯顿新火种</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch02.html" href="vol08_ch02.html"><span>2. 【黄金学派】莫斯科学派的孤岛奇迹：简陋讨论班如何迸发跨时代创造力</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch03.html" href="vol08_ch03.html"><span>3. 【黄金学派】剑桥走廊与“1729”：哈代与拉马努金跨越文明的公式直觉</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch04.html" href="vol08_ch04.html"><span>4. 【符号之脉·下】符号如何重写人类大脑：从虚数 i、Σ 到爱因斯坦求和与交换图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch05.html" href="vol08_ch05.html"><span>5. 【跨界深潜·生命与社会】图灵斑图、SIR 传染病与演化博弈：数学如何长出生命纹路</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch06.html" href="vol08_ch06.html"><span>6. 千禧年七大难题（上）：黎曼猜想与 BSD 猜想——数论皇冠上的未解悬赏</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch07.html" href="vol08_ch07.html"><span>7. 千禧年七大难题（下）：杨-米尔斯质量间隙、霍奇猜想与湍流之谜</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch08.html" href="vol08_ch08.html"><span>8. 朗兰兹纲领：数学界的罗塞塔石碑——连接数论、群表示与几何的大统一梦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch09.html" href="vol08_ch09.html"><span>9. 人类看不完的证明算不算证明？四色定理、开普勒猜想与机器验证风暴</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch10.html" href="vol08_ch10.html"><span>10. Lean 形式化与 AI 数学家：当机器成为发现定理的共同作者</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch11.html" href="vol08_ch11.html"><span>11. 终章：回应维格纳之问——为何人类脑海里的抽象之脉，能精准锁定宇宙的脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+</aside>
+<main class="main-col">
+  <div class="article-wrap">
+    <div class="chapter-meta-bar">
+      <span class="meta-pill">第六卷</span>
+      <span>约 22,682 字</span>
+      <span>预计阅读 54 分钟</span>
+    </div>
+    <article class="article-body">
+<h1>第 5 章 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速</h1>
+<h2 id="sec-01">第一节：蒙眼下山与窄谷锯齿——从柯西的韶神星算稿到凸集几何</h2>
+
+<h3 id="sub-001">一、1847 年的巴黎算稿：柯西与一颗名叫韶神星的小行星</h3>
+
+<p>1847 年 10 月 18 日，巴黎科学院的例会桌上摆着两份紧挨着的会议纪要。</p>
+<p>前一份记在《会议纪要》（<em>Comptes Rendus</em>）第 25 卷第 531 至 536 页，计算对象是当年 7 月刚被天文学家发现的第 6 号小行星——<strong>韶神星（Hebe）</strong>。紧随其后的第 536 至 538 页，只有短短三页。落款是五十八岁的法国数学巨擘<strong>奥古斯丁-路易·柯西（1789—1857）</strong>。</p>
+<p>这篇短文的标题平平无奇：《解联立方程组的一般方法》。</p>
+<p>柯西当时被一件极其折磨人的苦差事缠住了。为了定出韶神星的轨道，天文学家手里攒了一堆带误差的观测记录。要把六个未知的轨道根数反推出来，必须解一组复杂的非线性方程组。老办法是先粗猜一个近似值，再线性化消元、反复回代。变量一多，计算表格铺满整张长桌，稍微算错一个小数，整张表就得推倒重来。</p>
+<p>柯西换了一个盯问题的角度。</p>
+<p>他不再死磕“怎么把每个方程同时解到零”，而是把所有方程的误差平方相加，造出一个总误差函数。只要这个总误差等于零，每个方程自然全部满足；如果还没归零，只要把总误差一点一点压低，解就一定在变准。</p>
+<p>于是，解方程变成了一场<strong>下山行动</strong>。</p>
+<p>你站在一座由总误差筑成的起伏山坡上。手边没有地形图，也算不起整片山脉的曲率，只能蹲下来摸一摸脚下哪个方向最陡。找到最陡的下降方向，迈出一步；站稳后再摸一次脚下，再迈一步。这个朴素到近乎本能的动作，就是今天统治机器学习与科学计算的<strong>最速下降法</strong>，也称<strong>梯度下降法</strong>。</p>
+<p>这段历史在后世教材里常被传变形。流行故事往往声称，柯西 1847 年是为了计算谷神星或智神星的轨道才发明梯度下降，甚至说他顺手证明了算法全局收敛。法国优化史学者克劳德·勒马雷沙尔在 2012 年发表于《数学文献》（<em>Documenta Mathematica</em>）的考据中纠正了这两层误传：谷神星和智神星属于 1801 至 1802 年卡尔·弗里德里希·高斯（1777—1855）早年处理的问题；1847 年 10 月紧挨着柯西短文的实算对象，正是新发现的<strong>韶神星</strong>。</p>
+<p>更关键的是，柯西在那短短三页纸里，只给出了“沿负梯度迈步使误差平方和单调下降”的直观构想，并随手写了一个近似步长公式。至于“在什么地形上保证一定走到山脚”“最多需要多少步才能达标”，他压根没有写出现代意义下的收敛率定理。他甚至只在小误差附近谈论每步下降的希望，算完天文算稿便转身忙别的研究去了。</p>
+<p>柯西当年的更新规则，用今天的语言写出来异常简洁：</p>
+$$x_{k+1} = x_k - \eta_k \nabla f(x_k)$$
+<p>这行式子只包含四个角色，个个都能在山坡上找到对应动作：</p>
+<ul>
+<li>$x_k$ 是你第 $k$ 步脚踩的<strong>当前位置</strong>，在高维问题里是一长串待调整的参数坐标；</li>
+<li>$\nabla f(x_k)$ 是目标函数 $f$ 在当前脚下的<strong>梯度向量</strong>，它总是指向最陡的上坡方向，所以前面必须挂一个负号，强行调转船头朝下坡走；</li>
+<li>$\eta_k$ 是你这一脚迈多大的<strong>步长</strong>（机器学习里常叫学习率），步子太小爬到天黑，步子太大一步跨过谷底撞到对面山壁；</li>
+<li>$x_{k+1}$ 就是迈完这一脚落稳的<strong>新位置</strong>，接着重来一遍同样的“摸坡—迈步”循环。</li>
+</ul>
+<p>这套规则实在太简单了。简单到几乎不用高深定理，谁都能在半小时里写出来。可也正因为它只盯住脚下那一小片泥土，一个潜伏了一百多年的棘手陷阱正等在前方。</p>
+<hr />
+<h3 id="sub-002">二、扭转视角：决定难易的不是直线，而是碗形</h3>
+
+<p>在揭开那个陷阱之前，我们得先问一个更底层的问题：蒙眼下山，凭什么相信自己最后走到的不是半山腰的小水坑，而是整片山脉真正的最低点？</p>
+<p>想象你被空投到一片连绵不绝的喀斯特峰林。山谷套着山谷，洼地挨着洼地。你顺着脚下最陡的坡一路往下滑，停在一个四周都往上翘的坑底。可隔壁山脊后面，可能藏着比你脚下深一千米的大峡谷。你完全被困在了<strong>局部极小点</strong>里，却毫无察觉。</p>
+<p>传统微积分教科书常把问题切成“线性”与“非线性”两半。直线方程好解，弯曲方程难解。然而到了二十世纪下半叶，优化学界彻底扭转了视角：真正把人类世界劈成天堂与地狱的，不是地形平不平、直不直，而是它<strong>能不能攒出一只光滑或带棱角的大碗</strong>。</p>
+<p>数学家给这种“大碗地形”起了一个干净的名字：<strong>凸函数</strong>。</p>
+<p>不妨先把公式搁在一旁，用一根拉紧的皮筋在脑海里做个动作测试。</p>
+<p>你先画一块可行区域，比如一片平地围成的小公园。如果在公园里任意挑两个游客，用一根笔直的绳子把他们连起来，整条绳子每一寸都还留在公园围墙里面，那这座公园就是一个<strong>凸集</strong>。圆盘是凸集，正方形是凸集，正三角形也是凸集；但月牙湖和甜甜圈不是，因为对岸两个人拉起的绳子会横跨到湖面外边去。</p>
+<p>现在把测试搬到三维地形上。你在山坡任意两处各插一根竹竿，竹竿顶端刚好贴着地面高度，然后把两根竿顶用一根拉直的钢丝连起来。如果无论你挑哪两处，这根钢丝<strong>永远悬在地面上方或恰好贴着地面</strong>，绝不钻进山肚子里，那这片地形就是<strong>凸函数</strong>。</p>
+<p>把这个“钢丝永远不钻地”的动作译成代数符号，只有一行：</p>
+$$f(\theta x + (1-\theta) y) \le \theta f(x) + (1-\theta) f(y), \quad \forall \theta \in [0, 1]$$
+<p>逐项拆开看，每个符号都是在替那根钢丝作证：</p>
+<ul>
+<li>$x$ 和 $y$ 是可行域里任意挑选的两个脚落点；</li>
+<li>$\theta$ 是一个介于 $0$ 和 $1$ 之间的<strong>比例滑块</strong>，滑块滑动时，$\theta x + (1-\theta) y$ 扫出地面上连接 $x$ 与 $y$ 的那条直线段；</li>
+<li>左侧 $f(\theta x + (1-\theta) y)$ 是站在线段某个位置时，脚底下<strong>真实地形的高度</strong>；</li>
+<li>右侧 $\theta f(x) + (1-\theta) f(y)$ 是头顶那根笔直钢丝在正上方对应的<strong>直线高度</strong>；</li>
+<li>不等号 $\le$ 宣判了一条铁律：真实的地面，永远不许拱到钢丝上面去。</li>
+</ul>
+<p>如果你顺手拿一把水平大刀，在任意海拔高度 $c$ 处横向切一刀，把所有海拔不超过 $c$ 的地面全部涂成蓝色，得到的集合叫做<strong>下水平集</strong>。凸函数切出来的每一个下水平集，必然都是一块完美的凸集——就像往一只大碗里倒水，无论水位高低，水面永远是一块实心、没有凹槽的水斑。</p>
+<p>就是这根不钻地的钢丝，白送了优化界一条黄金定理：<strong>在凸集上极小化凸函数，任何局部极小点必定是全局极小点。</strong></p>
+<p>证明短得像一句常识。假设你蹲在一个小坑 $x$ 里，以为自己站在局部最低点，可远处还有另一个更深的大坑 $y$，满足 $f(y) &lt; f(x)$。现在我们在你和 $y$ 之间拉一根钢丝。你只要朝 $y$ 的方向迈出哪怕一毫米，也就是取一个很小的正数 $\theta$（记位置为 $(1-\theta)x + \theta y$），脚下的真实地形高度一定不超过头顶钢丝的高度。而钢丝一头高、一头低，只要离开 $x$ 一毫米，钢丝高度就立刻低于 $f(x)$。</p>
+<p>矛盾立刻显形：你的身边根本不存在“四周都比我高”的避风港。</p>
+<p>换句话说，大碗里根本长不出骗人的半山腰小水坑。只要你的下山步子没有疯掉，无论从山顶哪一角起步，终点都指向同一个全球最低海拔。不过这里得补上一句<strong>诚实边界</strong>：凸性只保证最低<strong>海拔</strong>唯一，并不保证最低<strong>位置</strong>只有一个。如果碗底是一段平坦的槽（比如不严格的凸函数 $f(x,y) = x^2$，整条 $y$ 轴海拔都是 $0$），那么那整条平底槽上的每一个点都是全局最优解；想要唯一落脚点，还得请出<strong>严格凸</strong>甚至<strong>强凸</strong>地形，让碗底在各个方向都向上翘出弧度。</p>
+<hr />
+<h3 id="sub-003">三、泰勒的放大镜与窄谷诅咒：为什么脚下最陡偏偏走得最慢</h3>
+
+<p>大碗消除了迷路风险，却没有消除蜗牛般的爬行速度。</p>
+<p>柯西的“摸脚下最陡处”看起来聪明绝顶，其实有个致命的近视眼毛病：它默认山谷是个圆滚滚的茶碗。要是把茶碗踩扁，压成一条两边峭壁耸立、谷底却平坦无比的狭长峡谷，盲眼下山者立刻就会陷入一场荒唐的喜剧。</p>
+<p>把视角拉近到谷底附近。我们在第 2 卷第 2 章已经看过<strong>二阶泰勒展开</strong>：任何光滑函数贴近某一点放大，都长得像一座二次曲面。决定这座曲面弯得多狠的，是二阶导数拼成的<strong>海森矩阵</strong>。在这里我们无需重推泰勒余项，只需盯住海森矩阵的两个极端特征值：</p>
+<ul>
+<li>最小特征值 $\mu &gt; 0$（强凸参数），衡量整只碗<strong>最平缓</strong>那个方向的弯曲度；</li>
+<li>最大特征值 $L \ge \mu$（光滑参数），衡量整只碗<strong>最陡峭</strong>那个方向的弯曲度。</li>
+</ul>
+<p>两者一除，跳出全章最重要的一把标尺——<strong>条件数</strong>：</p>
+$$\kappa = \frac{L}{\mu}$$
+<p>条件数 $\kappa$ 翻译成生活语言，就是这只山谷被拉得有多扁。$\kappa = 1$ 时，它是一只浑圆的瓷碗，等高线是一圈圈正圆。站在碗壁任何一点摸到的最陡方向，都笔直对准碗心，一步就能滑到底。一旦 $\kappa = 25$ 或 $\kappa = 100$，瓷碗就被拉伸成一条狭长的雪槽，南北两侧是陡峭岩壁，东西方向却几乎平得像公路。</p>
+<p>你站在一只窄椭圆的等高线上时，脚下最陡的负梯度方向，<strong>永远垂直于这条等高线</strong>。圆碗的等高线是正圆，垂线刚好射向碗心；一旦把碗压成扁平狭谷，等高线被拉长成细梭子，垂线就会偏得离谱，几乎横着指向对面悬崖，只往终点歪了一丁点儿角度。</p>
+<p>想象一位蒙着眼睛的滑雪者，被扔在雪槽北坡半腰。</p>
+<p>他蹲下身摸坡度。由于北坡比东向谷底陡二十多倍，最陡方向几乎正对着南坡峭壁，只有一丁点儿分量指向东方的真正终点。于是他信心满满地滑了下去——结果“砰”地一声，横向猛冲过谷底，撞上南坡半腰！站稳再摸，南坡又把他斜着甩回北坡。</p>
+<p>来回撞墙，每撞一次，只往谷底终点蹭了可怜的一小截。这就是令几代数值工程师咬牙切齿的<strong>锯齿振荡</strong>。</p>
+<p>步长调小一点不行吗？调小确实不撞墙了，可沿谷底缓坡方向推进的步伐也跟着按比例缩水，原本走一百步，现在得挪一千步。步长调大一点呢？一旦越过临界值 $2/L$，你在陡峭方向上每滑一步不仅停不下来，还会冲上比出发点更高的对面悬崖，误差指数爆炸，瞬间飞出山谷。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记】</strong> 固定步长梯度下降的收敛速率与临界边界</span></div><div class="callout-body"><p>对一个 $\mu$-强凸、$L$-光滑的二次函数 $f(x) = \frac{1}{2}(x-x^*)^\top A (x-x^*)$，海森矩阵 $A$ 的特征值全部落在区间 $[\mu, L]$ 内。采用固定步长 $\eta$ 时，第 $k$ 步误差满足递推：</p>
+$$x_{k+1} - x^* = (I - \eta A)(x_k - x^*)$$
+<p>在每个特征方向 $\lambda_i \in [\mu, L]$ 上，误差每步乘以因子 $1 - \eta \lambda_i$。决定全局快慢的，是最顽固那个方向对应的最大绝对因子 $\rho(\eta) = \max\{|1 - \eta \mu|, |1 - \eta L|\}$。</p>
+<ul>
+<li><strong>发散红线</strong>：只要 $\eta &gt; 2/L$，最陡方向上的 $|1 - \eta L| &gt; 1$，误差逐轮放大，算法彻底爆炸；</li>
+<li><strong>保守安全步长</strong> $\eta = 1/L$：陡坡方向一步清零（$1 - 1 = 0$），缓坡方向却只缩成 $1 - \mu/L = 1 - 1/\kappa$。条件数 $\kappa$ 一大，目标值误差缩到指定精度大约需要 $O(\kappa \log(1/\varepsilon))$ 步；</li>
+<li><strong>理论最优固定步长</strong> $\eta^* = 2/(L+\mu)$：把两端误差因子调成绝对值相等、正负相反，即 $1 - \eta^*\mu = -(1 - \eta^* L)$，此时收缩因子压到固定步长极限：</li>
+</ul>
+$$\rho^* = \frac{L - \mu}{L + \mu} = \frac{\kappa - 1}{\kappa + 1}$$
+<p>请记住这个分式 $(\kappa - 1)/(\kappa + 1)$。第三节里，波利亚克和涅斯捷罗夫正是冲着这个平方根外的 $\kappa$ 开刀，把它硬生生拧成了 $\sqrt{\kappa}$。</p></div></aside>
+<p>不妨把 $\kappa = 100$ 代进公式看清这种迟滞程度。此时 $(\kappa - 1)/(\kappa + 1) = 99/101 \approx 0.9802$，误差每一步只收缩不到百分之二；面对现实机器学习里动辄 $\kappa = 10^4$ 的病态问题，无记忆下山几乎寸步难行。</p>
+<hr />
+<h3 id="sub-004">四、病态山谷实测：六十九步锯齿与三面板全景导览</h3>
+
+<p>单谈几何总缺一点触感，直接拿一把精确算尺，把这条病态狭谷剖开来看。</p>
+<p>取一个最干净的二维强凸碗：</p>
+$$f(x, y) = \frac{1}{2}(x^2 + 25 y^2)$$
+<p>逐项拆解它的地形参数：</p>
+<ul>
+<li>$x^2$ 项的系数是 $1$，代表东西方向谷底极其平缓，最小曲率 $\mu = 1$；</li>
+<li>$25 y^2$ 项的系数是 $25$，代表南北两侧岩壁陡得吓人，最大曲率 $L = 25$；</li>
+<li>两者比值给出条件数 $\kappa = L / \mu = 25$，虽然远不如大型工程问题夸张，但已经足够把盲眼下山者的窘态暴露无遗；</li>
+<li>唯一全局最低点稳稳躺在原点 $(0, 0)$，最低海拔 $f^* = 0$。</li>
+</ul>
+<p>下面这张三面板主图，汇聚了本章最重要的三次精确数值实测。请先盯住最左侧的 <strong>A 面板</strong>（B 面板与 C 面板将分别在第三节与第五节逐一解剖）。</p>
+<figure class="book-figure"><img src="assets/vol06_ch05_convex_gradient_nesterov.webp" alt="凸优化的核心几何与加速引擎：病态山谷、动量波纹与稀疏尖角" loading="lazy" decoding="async" /><figcaption>凸优化的核心几何与加速引擎：病态山谷、动量波纹与稀疏尖角</figcaption></figure>
+<p>在 A 面板里，我们把三个算法都放在同一个右上角黑点起点 $x_0 = (2.40, 0.24)$。算一下初始海拔：$\frac{1}{2}(2.40^2 + 25 \times 0.24^2) = \frac{1}{2}(5.76 + 1.44) = 3.6000$，恰好落在最外圈标着 <code>3.60</code> 的淡蓝椭圆等高线上；里面标注着 <code>1.35</code> 与 <code>0.32</code> 的一圈圈浅蓝实心环，正是第二节讲过的<strong>下水平集</strong>切片。达标判据定为函数值压到 $f(x_k) &lt; 10^{-4}$——也就是距离最低点“几乎贴地”。</p>
+<p>先看红色圆点连成的普通梯度下降轨迹。这里我们给了它一个略微激进的固定步长 $\eta = 1.8 / L = 0.0720$，好让你看清锯齿的本来面目。第一脚下去，它几乎竖直往下猛扎穿过 $x$ 轴，把南北误差从 $+0.24$ 甩到另一侧；第二脚又被斜着甩回北坡；第三脚、第四脚……整条红线像一枚发疯的乒乓球，在越来越窄的椭圆等高线里左右弹跳，直到走满整整 <strong>69 步</strong>，函数值才勉强跌破红线，停在 $9.572 \times 10^{-5}$。</p>
+<p>也许你会替柯西喊冤：“你没用理论最优固定步长啊！”换上最优固定步长 $\eta^* = 2 / (L + \mu) = 0.07692$ 再跑一遍，结果依然令人泄气：需要 <strong>66 步</strong>。仅仅比激进对照省下了三步。锯齿的根源根本不在步长选得粗心，而在<strong>一阶无记忆下山法天生没有办法分辨“横穿峭壁的摆动”和“顺着谷底的推进”</strong>。</p>
+<p>然而，顺着图例往下看，另外两条线的表现却拉开了悬殊反差：</p>
+<ul>
+<li>绿色三角代表的<strong>涅斯捷罗夫加速法</strong>，只在初段折返一次，随即稳稳吸在 $x$ 轴上顺滑贴地前行，<strong>32 步</strong>达标（落点函数值 $9.900 \times 10^{-5}$）；</li>
+<li>蓝色方块代表的<strong>波利亚克重球法</strong>更加狂野：前两步居然在南北方向上大幅度摇摆，一路冲上 $y \approx +0.46$、又跌到 $y \approx -0.43$，看起来比普通梯度下降还要冒失，可紧接着摆幅瞬间塌缩，只用了区区 <strong>20 步</strong>就精准扎进原点附近（$9.207 \times 10^{-5}$）！</li>
+</ul>
+<p>同样只摸一阶坡度、同样没去求海森矩阵的逆，凭什么加了一点“记忆”，就能把六十九步砍到二十步？这个悬念我们暂且摁住，留给第三节彻底剖开。</p>
+<p>在此之前，现实世界还竖起了一道比病态山谷更棘手的高墙。柯西 1847 年追逐韶神星时，参数可以随意往全空间跑，没有围栏挡路。可真实工程里处处都是死规矩：预算不能超支、应力不能破表、库存不能为负、概率总和必须等于一。当你顺着最陡坡度一路下山，却迎面撞上一堵不可逾越的混凝土围墙时，脚下的“梯度为零”彻底作废了。</p>
+<p>谁来判断你是否已经贴墙站到了真正的全局最优处？回答这个问题的，是一份锁在芝加哥大学档案抽屉里三十多年的硕士论文，以及一段横跨半个世纪的命名公案。</p>
+<h2 id="sec-02">第二节：卡鲁什的抽屉与洛克菲勒分水岭——KKT、强对偶与凸优化边界</h2>
+
+<h3 id="sub-005">一、走出平顶多面体：洛克菲勒的“伟大分水岭”</h3>
+
+<p>上一章（第 6 卷第 4 章）里，我们已经在平顶的凸多面体世界里转了一圈。在那里，目标函数是一块倾斜的平坦木板，约束是一组平直的玻璃切面。无论你要求多复杂的资源配比，只要把问题写成线性规划，最省钱或最赚钱的方案总躲在某颗尖角顶点上。</p>
+<p>可是真实世界很少如此笔直。电池损耗跟电流平方成正比，投资组合的风险跟方差挂钩，火箭姿态与统计误差也都带着圆润的弧面。好消息是，线性规划其实只是凸优化这座大厦里最平坦、最好打扫的一间屋子。目标函数与约束全部换成仿射函数时，一般凸优化就退化成线性规划。一旦允许屋子的地板弯成一只大碗、围墙弯成圆拱门，我们便跨出了多面体，踏进了更辽阔的凸优化疆域。</p>
+<p>1993 年，美国数学家<strong>R·蒂雷尔·洛克菲勒（1935—至今）</strong>在权威期刊《SIAM 评论》（<em>SIAM Review</em>）第 35 卷第 2 期发表了一篇影响深远的综述《拉格朗日乘子与最优性》。他在文中写下了优化史上流传最广的一句判词：</p>
+<blockquote>
+<p>“事实上，优化里的伟大分水岭，不是线性与非线性，而是凸与非凸。”</p>
+</blockquote>
+<p>这句话像一盆冷水，浇醒了无数沉迷于公式分类的学生。过去大家习惯以为，只要遇到弯曲的函数，计算难度就会立刻崩盘；其实并非如此。只要那只弯曲的碗和弯曲的围栏仍然满足凸性，我们手里依然握着强有力的全局判据、对偶工具和多项式时间求解武器；反过来，哪怕一个看起来极朴素的非凸问题，一旦长满密密麻麻的假山谷，求解成本就会瞬间滑向深渊。</p>
+<p>现在问题来了。假设你的地板是一只光滑凸碗，四周却立着几堵弯曲的混凝土围墙，告诉你只能停在围墙围出的安全区里。你照着第一节柯西的办法顺坡往下走，咚地一声撞在南墙上。此时脚下的坡度并不为零，继续往南走还能降得更低，只是墙体把你死死顶住了。</p>
+<p>我们急需一套新裁判法则：贴着墙面站稳的那一刻，怎么判定你已经到了整个安全区里的最低点？</p>
+<hr />
+<h3 id="sub-006">二、一份被埋没的硕士论文：从卡鲁什到库恩与塔克</h3>
+
+<p>如果今天翻开任何一本机器学习或工程优化教材，这套贴墙判据都顶着一个如雷贯耳的三字母缩写：<strong>KKT 条件</strong>。</p>
+<p>流行讲法往往图省事，把它直接归功于 1951 年那篇经典论文的两位作者——<strong>哈罗德·W·库恩（1925—2014）</strong>与<strong>阿尔伯特·W·塔克（1905—1995）</strong>，甚至误传“先有库恩—塔克条件，后世学者顺手补上一个约翰的名字”。事实恰恰上演了一出令人唏嘘的史实反转。</p>
+<p>早在 1939 年 12 月，芝加哥大学一位年仅二十二岁的硕士生<strong>威廉·卡鲁什（1917—1997）</strong>，在他的毕业论文《带不等式边条件的多元函数极小值》里，就已经完整推导出了不等式约束下的一阶最优性条件。那年欧洲战火刚刚燃起，这份论文从未公开发表，被静静收进大学图书馆的档案抽屉里。这一睡，就是三十七年。</p>
+<p>1948 年，德国裔美国数学家<strong>弗里茨·约翰（1910—1994）</strong>在献给理查德·库朗（1888—1972）的纪念文集中，发表了一条更加谨慎的必要条件。他没有提前要求围墙长相规整，而是在目标函数梯度前面也悄悄塞进一个非负乘子，允许在围墙发生尖刺打架的极端情形下把目标乘子置零。这套条件今天单称<strong>约翰条件</strong>，它不需要任何额外几何前提，却可能退化成一句“墙体自己卡死自己”的废话。</p>
+<p>1950 年 11 月 7 日，考尔斯经济学研究委员会印出一份编号 403 的油印讨论稿，标题叫《重访拉格朗日乘子》。作者是年仅二十九岁的美国数学家<strong>M·斯莱特（Morton Slater，1921—2002）</strong>。他在稿件里并没有急着重写整套优化理论，而是像侦探一样盯住了退化奇点产生的原因。他指出：在凸优化里，只要安全区内部至少还留着一个“谁都没贴墙”的喘息内点，那把退化的尖刺锁就一定会被掰开。这条温和却管用的资格条件，就是此后学界必查的<strong>斯莱特条件</strong>。</p>
+<p>紧接着在 1951 年，普林斯顿的库恩和塔克在第二届伯克利数理统计与概率研讨会文集中，正式发表了《非线性规划》一文。在完全不知道卡鲁什那份泛黄论文的前提下，他们独立重新发现了带不等式约束的一阶最优性条件，并把它与鞍点对偶理论严密焊接起来。</p>
+<p>一时间，学界都叫它“库恩—塔克条件”。</p>
+<p>真正让人起敬的一幕发生在 1976 年。那年库恩受邀撰写非线性规划历史综述（载于 <em>SIAM-AMS Proceedings</em> 第 9 卷）。他在查阅旧档时发现，1939 年的卡鲁什早就写完了核心定理，于是库恩没有遮掩，而是在综述里公开追溯、主动让贤。从那以后，学界一致在缩写最前面添上了一个大写的 <strong>K</strong>——<strong>卡鲁什—库恩—塔克条件（KKT）</strong>。一个被埋没近四十年的年轻人，终于借对手的坦诚赢回了自己的姓名。</p>
+<hr />
+<h3 id="sub-007">三、贴墙站稳的四条铁律：KKT、拉格朗日对偶与斯莱特缝隙</h3>
+
+<p>现在忘掉所有缩写，想象你手里托着一颗光滑的小钢珠，放进一只围着几块透明玻璃挡板的碗里。</p>
+<p>玻璃挡板只能<strong>单向往回顶</strong>——钢珠想穿墙而过时，玻璃板会给它一个垂直于墙面、指向安全区内部的推力；但如果钢珠已经自己退到场地中央、压根没碰着玻璃，那玻璃板就不可能像强力胶一样伸出手把它往墙上拉。</p>
+<p>把小钢珠“彻底静止、再也滚不动”的物理状态拆成动作语言，不多不少，恰好是四条铁律：</p>
+<ol>
+<li><strong>老实待在场地里（原始可行性）</strong>：钢珠必须留在所有玻璃围墙以内，不能穿墙作弊，也就是每条不等式约束 $g_i(x^*) \le 0$ 全部满足，每条等式约束 $h_j(x^*) = 0$ 也严格贴合；</li>
+<li><strong>墙只能推、不能拉（对偶可行性）</strong>：每块玻璃挡板施加的法向顶力系数 $\lambda_i$ 必须非负（$\lambda_i \ge 0$），表示顶力只允许指向场地内部，绝不许反过来吸住钢珠；</li>
+<li><strong>不碰墙就零受力（互补松弛）</strong>：如果钢珠距离某块玻璃还有缝隙（$g_i(x^*) &lt; 0$），这块玻璃就必须完全松弛、推力为零（$\lambda_i = 0$）；反过来，如果某块玻璃真的出了力（$\lambda_i &gt; 0$），钢珠就必然死死贴在它上面（$g_i(x^*) = 0$）；</li>
+<li><strong>重力与推力刚好抵消（平稳性）</strong>：钢珠想滑向最陡下坡的冲动（负梯度），必须被所有贴着的玻璃挡板提供的合力严丝合缝地顶平。</li>
+</ol>
+<p>写成一个紧凑方程，第 4 条就是：</p>
+$$\nabla f(x^*) + \sum_{i=1}^{m} \lambda_i^* \nabla g_i(x^*) + \sum_{j=1}^{p} \nu_j^* \nabla h_j(x^*) = 0$$
+<p>我们逐项看清这套力平衡机器里的每个零件：</p>
+<ul>
+<li>$x^*$ 是小钢珠最终停稳的候选最优点；</li>
+<li>$\nabla f(x^*)$ 是目标函数地形在该点的最陡<strong>上坡</strong>梯度，它的反方向 $-\nabla f(x^*)$ 就是吸引钢珠往下滑的“坡度拉力”；</li>
+<li>$\nabla g_i(x^*)$ 垂直于第 $i$ 面不等式围墙并朝向场地<strong>外部</strong>，乘上非负推力 $\lambda_i^* \ge 0$ 后，恰恰抵消了坡度往墙外钻的分量；</li>
+<li>$\nabla h_j(x^*)$ 垂直于第 $j$ 条等式滑槽轨道。因为钢珠既不能穿向左边也不能穿向右边，滑槽两面都能顶住它，所以等式乘子 $\nu_j^*$ 可正可负，没有符号限制。</li>
+</ul>
+<p>拿一道小题目亲自算一遍，四条铁律立刻就活起来了。</p>
+<p>设你想把二维目标 $f(x, y) = (x - 3)^2 + (y - 2)^2$ 压到最小——几何上就是寻找距离靶心 $(3, 2)$ 最近的点。围墙有三条：斜墙 $x + y - 3 \le 0$，以及两条坐标轴底线 $-x \le 0$、$-y \le 0$（也就是第一象限里的直角三角形）。</p>
+<ol>
+<li>先去掉围墙看一看，靶心 $(3, 2)$ 本身满足 $3 + 2 = 5 &gt; 3$，已经翻到了斜墙外头。小钢珠肯定滚过去死死顶在斜墙上；</li>
+<li>靶心 $(3, 2)$ 往斜墙 $x + y = 3$ 作垂线，垂足恰好落在 $(x^*, y^*) = (2, 1)$。检查原始可行性：$2 + 1 = 3 \le 3$，且 $2 &gt; 0$、$1 &gt; 0$，稳稳待在三角形边界上；</li>
+<li>检查互补松弛：两条坐标轴围墙（$x = 0$ 与 $y = 0$）压根没碰着钢珠，留有充裕缝隙，所以它们的推力乘子必须双双清零（$\lambda_2^* = 0$，$\lambda_3^* = 0$）；</li>
+<li>检查平稳性：在 $(2, 1)$ 处，目标梯度 $\nabla f(2, 1) = (-2, -2)$ 指向右上方的靶心，而斜墙的外法向量 $\nabla g_1 = (1, 1)$ 朝外。令 $(-2, -2) + \lambda_1^* (1, 1) = (0, 0)$，一秒算出 $\lambda_1^* = 2 &gt; 0$！</li>
+</ol>
+<p>这个数字 $2$ 还藏着一个极其接地气的经济学直觉。呼应第 6 卷第 4 章线性规划里的“影子价格”，它恰好衡量了一面墙的边际价值：如果你把斜墙往外挪宽极其微小的 $\delta$ 单位（变成 $x + y \le 3 + \delta$），你能赚到的最低海拔降幅约为 $2\delta$。如果墙根根本没贴住钢珠（比如另外两条轴线），把那面墙往外推十米也帮不上半点忙，它的边际价值自然是零！</p>
+<p>顺着这台受力模型，我们再往深处走一步，就会撞见现代优化里最迷人的镜像概念：<strong>拉格朗日对偶</strong>。</p>
+<p>刚才你是在“场地内部找最低点”，这叫<strong>原始问题</strong>，真实最低海拔记作 $p^*$。现在换个裁判思路：把所有围墙拆掉，允许钢珠随便跑出界外，但每越界一寸，就按单价 $\lambda_i \ge 0$ 罚一笔款；每偏离等式轨道一寸，就按可变单价 $\nu_j$ 算一笔账。我们把“原地形高度 + 所有越界罚款”捆绑在一起，叫做<strong>拉格朗日函数</strong>：</p>
+$$L(x, \lambda, \nu) = f(x) + \sum_{i=1}^{m} \lambda_i g_i(x) + \sum_{j=1}^{p} \nu_j h_j(x)$$
+<p>先替罚款系数看看账本：</p>
+<ul>
+<li>只要你选的落脚点 $x$ 老老实实待在安全区里，每条不等式都满足 $g_i(x) \le 0$，又因为 $\lambda_i \ge 0$，罚款项 $\lambda_i g_i(x)$ 永远小于或等于零；每条等式项 $\nu_j h_j(x)$ 直接等于零；</li>
+<li>于是，对于任何合法位置，加了罚项的总账一定不会高于真实海拔 $f(x)$；</li>
+<li>那么，哪怕把整个空间翻个底朝天、去挑总账的最低点，得到的那个<strong>对偶函数值</strong> $q(\lambda, \nu) = \inf_x L(x, \lambda, \nu)$，也必然稳稳压在真实答案 $p^*$ 的下方。</li>
+</ul>
+<p>这个恒成立的保底结论 $d^* = \sup_{\lambda \ge 0, \nu} q(\lambda, \nu) \le p^*$ 叫做<strong>弱对偶</strong>。奇妙的是，弱对偶连凸性都不需要，对天下任何优化问题全都灵验——它就像给你算出来的候选答案发了一份下界防伪证书。</p>
+<p>真正关键的问题随之而来：<strong>这两个数什么时候严丝合缝相等（$d^* = p^*$），一点缝隙都不留？</strong></p>
+<p>这就是<strong>强对偶</strong>。在一般非凸问题里，两者之间常常横着一道收不回去的鸿沟，叫做<strong>对偶间隙</strong>。而在凸优化里，只要满足 1950 年斯莱特找到的那条朴素条件——存在哪怕一个<strong>严格内点</strong> $\tilde{x}$，满足所有仿射等式，并且让每条非线性不等式都留出一线喘息缝隙（$g_i(\tilde{x}) &lt; 0$）——这道鸿沟就会彻底合拢，强对偶必然成立。并且此时，KKT 四条铁律不再只是“可能最优的必要条件”，而是升级为<strong>全局最优的充要铁判</strong>。</p>
+<p>再回头核验一下刚才的直角三角形小算例。三角形中心点 $(0.5, 0.5)$ 严格落在三条墙的内部（$0.5 + 0.5 = 1 &lt; 3$、$0.5 &gt; 0$、$0.5 &gt; 0$），斯莱特条件稳稳过关。原始最优值在 $(2, 1)$ 处算得 $p^* = (2-3)^2 + (1-2)^2 = 2$。反过来，把 $\lambda_1 = 2$、$\lambda_2 = \lambda_3 = 0$ 代进拉格朗日函数：</p>
+$$L(x, y, 2, 0, 0) = (x - 3)^2 + (y - 2)^2 + 2(x + y - 3) = (x - 2)^2 + (y - 1)^2 + 2$$
+<p>看右边配完方的结果！无论你把 $(x, y)$ 扔到全平面哪个角落，它能取到的最小值永远稳稳落在 $2$，一分不多一分不少。$d^* = 2 = p^*$，对偶间隙严丝合缝归零。这就是强对偶发出的防伪铁证：再也没有任何人能在三角形里找出一个比 $2$ 更低的点。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记】</strong> 法锥语言下的 KKT 与无斯莱特反例</span></div><div class="callout-body"><p>当把所有不等式与等式约束打包成可行凸集 $C$ 时，KKT 的梯度平衡与互补松弛条件在几何上凝缩成极其优美的一行<strong>法锥包含</strong>：</p>
+$$-\nabla f(x^*) \in N_C(x^*)$$
+<p>这里法锥 $N_C(x^*) = \{v : v^\top (x - x^*) \le 0,\ \forall x \in C\}$，正是所有“站在 $x^*$ 往回望向场地内任意一点都呈钝角或直角”的方向集合。只要负梯度落在这个法锥里，朝着场地内部任何一个允许方向迈步，函数值都不会再下降。</p>
+<p>切记一条<strong>诚实边界</strong>：即使问题本身是严格凸的，如果缺少斯莱特内点条件，KKT 乘子仍可能直接失效。看一个经典一维反例：最小化 $f(x) = x$，约束为 $g(x) = x^2 \le 0$。两者都是完美的凸函数，唯一可行点就是 $x^* = 0$，它显然是全局最优解。然而在 $x^* = 0$ 处，$\nabla f(0) = 1$，而 $\nabla g(0) = 2 \cdot 0 = 0$。无论你给乘子 $\lambda$ 填多大的正数，$1 + \lambda \cdot 0$ 永远等于 $1$，绝不可能归零！原因恰恰在于集合 $\{x : x^2 \le 0\}$ 被挤成了单个孤点，不存在满足 $x^2 &lt; 0$ 的严格内点。</p></div></aside>
+<hr />
+<h3 id="sub-008">四、尖角上的斜率：洛克菲勒与次微分的现代语法</h3>
+
+<p>讲到这里，似乎一切都已经圆融无缺。可还有一类最棘手的地形，连经典微积分的导数符号都直接卡壳——<strong>带折角的凸函数</strong>。</p>
+<p>最简单的例子就是绝对值函数 $f(x) = |x|$。它长得像字母 V，你拿根钢丝任意搭在两边斜面上，钢丝永远悬在地面上方，是标准的凸函数。然而一旦滚珠滑到谷底 $x = 0$ 这个尖角，左边斜率是 $-1$，右边斜率是 $+1$，经典的切线彻底消失了。柯西写下的梯度 $\nabla f(0)$ 根本不存在。</p>
+<p>1970 年，R·蒂雷尔·洛克菲勒在普林斯顿大学出版社推出了奠基巨著《凸分析》。他没有把带尖角的函数当成令人讨厌的怪胎踢出门外，而是用一套全新的几何语法把导数、边界与对偶全部熔于一炉。</p>
+<p>在经典分析里，光滑函数在某一点的切线只有一根；洛克菲勒换了个动作：别强求“切过去”，改成“从底下托住”。你拿一把笔直的木尺，死死抵在尖角原点 $(0, 0)$ 上，只要整把木尺从左到右都乖乖垫在 V 字图形的<strong>下方</strong>，不刺破它，那这把木尺的斜率就都算合法的“托底斜率”。</p>
+<p>在 V 字尖角处，木尺可以水平平躺（斜率 $0$），也可以稍微向左歪（斜率 $-0.5$），还可以向右歪到刚好贴住右壁（斜率 $+1$），或者向左歪到刚好贴住左壁（斜率 $-1$）。于是，原本在尖角处“不存在”的单一导数，舒展成了一整段合法斜率的集合——<strong>次微分</strong>：</p>
+$$\partial |x| = \begin{cases} \{-1\}, &amp; x &lt; 0 \\ [-1, 1], &amp; x = 0 \\ \{+1\}, &amp; x &gt; 0 \end{cases}$$
+<p>仔细体会这行分段定义里藏着的物理魔力：</p>
+<ul>
+<li>当位置 $x$ 还在左坡（$x &lt; 0$），木尺被斜坡卡死，只能取斜率 $-1$；</li>
+<li>当位置 $x$ 还在右坡（$x &gt; 0$），木尺也只剩唯一选择 $+1$；</li>
+<li>一旦精确踩中尖角 $x = 0$，木尺瞬间获得了巨大的自由度，可以在区间 $[-1, 1]$ 里任意摇摆，<strong>恰好吞下了水平斜率 $0$</strong>。</li>
+</ul>
+<p>洛克菲勒顺手把费马那条古老的“导数为零”升级成了广义最优铁律：$0 \in \partial f(x^*)$。也就是说，只要你能找到哪怕一把水平放置、稳稳托住整只碗底的木尺，脚下的点就已经是全局最低点。</p>
+<p>更进一步，如果把刚才那套“用斜面木尺从底下托住曲线”的动作推向极致，洛克菲勒还把拉格朗日对偶和古老的勒让德变换（第 2 卷第 8 章分析力学里的工具）铸成了同一座雕塑——<strong>芬切尔共轭函数</strong>：</p>
+$$f^*(s) = \sup_{x} \big( s^\top x - f(x) \big)$$
+<p>把这三个符号翻译成几何动作，画面美得出奇：</p>
+<ul>
+<li>$s$ 是你手里拿的那把倾斜木尺的<strong>固定斜率向量</strong>；</li>
+<li>你把这把倾斜木尺从地板底下无限远处一路往上顶，直到刚好<strong>贴住</strong>凸碗 $f(x)$ 的肚皮；</li>
+<li>$f^*(s)$ 记录的，正是这把木尺贴紧碗底那一瞬间，它在纵轴上的<strong>负截距</strong>（也就是直线 $s^\top x - f^*(s)$ 刚好稳稳托住整只碗）。</li>
+</ul>
+<p>光滑世界里，我们习惯盯着“碗上每一点 $(x, f(x))$”看地形；洛克菲勒换了个上帝视角：整只凸碗完全等价于<strong>所有能从底下托住它的斜木尺集合</strong>！即便原函数满身折角、甚至局部取无穷大（比如直接把围墙写成一个“墙内高度为零、墙外高度为正无穷”的指示函数），共轭变换照样稳如泰山，把原本繁琐的不等式约束、次微分与强对偶通通收拢进同一套优雅的几何代数语言。</p>
+<p>这套看似抽象的“托底木尺”和共轭对偶语法，在 1970 年出版时，在不少工程师眼里还只是纯粹分析学家的象牙塔珍玩。谁也没想到，二十六年后统计学家正是靠着尖角上那段能自由摇摆的区间 $[-1, 1]$，把成千上万个无关噪音参数一键清零，在医学成像与大数据统计里劈开了一条捷径——那是第五节的重头戏。</p>
+<p>眼下，我们得先回到第一节末尾留下的那个悬念：在没有围墙、没有尖角、光滑得像丝绸一样的强凸山谷里，普通梯度下降被条件数 $\kappa$ 拖成了六十九步的蜗牛。人类究竟动了什么手脚，才把一颗滚珠变成贴地飞行的箭矢，硬生生触及了一阶优化的理论速度天花板？</p>
+<h2 id="sec-03">第三节：惯性重球与前瞻刹车——波利亚克、涅斯捷罗夫与加速的 ODE 真相</h2>
+
+<h3 id="sub-009">一、给下山者一颗铅球：波利亚克 1964 年的重球惯性</h3>
+
+<p>第一节末尾留下的画面让人印象深刻：在条件数 $\kappa = 25$ 的狭长山谷里，柯西的无记忆梯度下降足足弹跳了 <strong>69 步</strong>才压进目标精度；可另一条蓝色轨迹却只用了 <strong>20 步</strong>。</p>
+<p>发明这条蓝色轨迹的人，是苏联数学家<strong>鲍里斯·T·波利亚克（1935—2023）</strong>。他生于 1935 年 5 月 4 日，逝于 2023 年 2 月 3 日，毕生都在莫斯科控制科学研究所钻研优化与控制论。1964 年，他在《苏联计算数学与数学物理》杂志上发表了一篇看似极其朴素的论文：《加速迭代方法收敛的若干方法》。</p>
+<p>波利亚克干的事，说穿了就是给盲眼滑雪者绑上了一颗沉甸甸的铅球。</p>
+<p>想想普通梯度下降为什么总在狭谷里瞎忙活。它是一个患有严重失忆症的游客：每一步迈完，立刻把刚才走过的方向忘得一干二净。在北坡时它拼命往南滑，到了南坡又拼命往北滑，永远不知道自己刚刚才从对面撞过来。</p>
+<p>如果赋予这个游客<strong>惯性</strong>呢？你迈出新的一步时，不只听脚下这一瞬间的坡度指挥，还顺带记住上一脚滑过来的冲量。</p>
+<p>结果发生了神奇的对冲：</p>
+<ul>
+<li>在南北峭壁这种<strong>横向方向</strong>上，上一脚往南冲，这一脚梯度喊往北拉，正负两股力气一叠加，剧烈的左右摇摆彼此抵消了一大半；</li>
+<li>在东西谷底这种<strong>纵向方向</strong>上，上一脚往西溜，这一脚梯度继续喊往西溜，两股同向力气叠加起来，滑行速度越滚越快！</li>
+</ul>
+<p>波利亚克把这个“记账上一脚冲量”的物理模型起名为<strong>重球法（Heavy Ball）</strong>。它的更新公式只比柯西多了短短一项尾巴：</p>
+$$x_{k+1} = x_k - \alpha \nabla f(x_k) + \beta (x_k - x_{k-1})$$
+<p>逐项拆开看，公式里站着两股争夺方向盘的力量：</p>
+<ul>
+<li>$x_k - x_{k-1}$ 是刚刚完成的<strong>历史位移</strong>，扮演质点身上携带的惯性速度；</li>
+<li>$\beta \in [0, 1)$ 是<strong>动量阻尼系数</strong>（类似空气摩擦的折扣），决定上一秒的速度还保留几成留给下一秒；</li>
+<li>$-\alpha \nabla f(x_k)$ 依然是脚下这一刻的<strong>坡度推力</strong>，权重 $\alpha &gt; 0$ 控制步长；</li>
+<li>两项相加，让重球既听从当前地形召唤，又不忘沿谷底积累下来的长期势头。</li>
+</ul>
+<p>回到第一节三面板主图的 <strong>A 面板</strong>（$\mu = 1,\ L = 25,\ \kappa = 25$）。波利亚克为强凸二次碗算出了两组黄金常数：步长 $\alpha = 4/(\sqrt{L}+\sqrt{\mu})^2 = 0.11111$，动量 $\beta = ((\sqrt{L}-\sqrt{\mu})/(\sqrt{L}+\sqrt{\mu}))^2 = 0.44444$。</p>
+<p>盯着蓝色方块轨迹从起点 $(2.40, 0.24)$ 出发。因为惯性偏大，它开局显得异常鲁莽：起手便俯冲到 $y_1 \approx -0.427$，紧接着借反弹和惯性冲上 $y_2 \approx +0.462$，几乎触及图框上缘。普通工程师看到这里多半会立刻掐断程序，可从第 3 步起，南北方向的摆幅急剧塌缩，东西方向则已蓄满动能。第 <strong>20 步</strong>一落脚，目标值骤降至 $9.207 \times 10^{-5}$，干净利落冲过终点线。</p>
+<p>在数学上，波利亚克证明了一项改写格局的加速：对于强凸二次函数，重球法每一步的渐近收缩因子不再是普通梯度下降的 $(\kappa - 1)/(\kappa + 1)$，而是直接被套上了一层平方根：</p>
+$$\rho_{\text{HB}} = \frac{\sqrt{\kappa} - 1}{\sqrt{\kappa} + 1}$$
+<p>把 $\kappa = 100$ 代进去体会一下差距。普通梯度下降的收缩因子是 $99/101 \approx 0.9802$，每步只削掉不到百分之二的误差；波利亚克重球法把 $\kappa$ 开根号变成 $10$，收缩因子骤降为 $9/11 \approx 0.8182$，每步削掉将近百分之十八。迭代步数从与 $\kappa$ 成正比，直接压缩成与 $\sqrt{\kappa}$ 成正比。条件数是一万时，这意味着足足省下上百倍计算时间。</p>
+<blockquote>
+<p>这里必须踩住一脚刹车：一条极其常见的学术误传认为，波利亚克重球法对<strong>所有</strong>光滑强凸函数都比梯度下降更快，并且一定全局收敛。</p>
+</blockquote>
+<p><strong>这是错的。</strong></p>
+<p>波利亚克的经典全局加速定理，严格只覆盖<strong>强凸二次函数</strong>；对于一般光滑强凸函数，它只在离极小点足够近的局部邻域里管用。2016 年，洛朗·莱萨德、本杰明·雷希特与安德鲁·帕卡德三位学者在《SIAM 优化期刊》第 26 卷第 1 期发表了一篇影响深远的论文，借用控制论里的<strong>积分二次约束（IQC）</strong>工具做稳定性体检，竟亲手构造出一条光滑强凸却<strong>非二次</strong>的一维分段反例函数！在这条反例上，使用所谓“最优二次参数”的重球法根本无法抵达最低点，反而永远陷入周期性的来回振荡。</p>
+<p>物理直觉有时会把人带到悬崖边。真正能给<strong>一切</strong>光滑凸函数签发全局加速保票的人，还要再等十九年。</p>
+<hr />
+<h3 id="sub-010">二、天花板在哪里：尤金—涅米罗夫斯基下界与涅斯捷罗夫的“前瞻一步”</h3>
+
+<p>1979 年，苏联数学家<strong>大卫·B·尤金（1919—2006）</strong>与<strong>阿尔卡季·涅米罗夫斯基（1947—至今）</strong>合著出版了一本俄文专著《优化问题复杂度与方法效率》（1983 年由威利出版社推出英译本）。</p>
+<p>这两位学者没有急着再发明一个新算法，而是反过来问了一个极具挑衅性的理论问题：假设你面前立着一只黑箱子。你每问一次某个位置 $x$，黑箱只肯吐给你函数值 $f(x)$ 和一阶梯度 $\nabla f(x)$。不管你有多聪明、允许你把历史上所有看过的点随意加减乘除拼装成新点，走满 $k$ 步之后，在最坏的光滑凸地形上，你的误差最多能压到多小？</p>
+<p>他们给出了冷冰冰的<strong>信息复杂度下界</strong>：</p>
+<ul>
+<li>在一般 $L$-光滑凸函数上，任何一阶黑箱算法的最坏误差都不可能突破 $O(1/k^2)$ 这道铁壁（而柯西梯度下降只有 $O(1/k)$，慢了整整一个量级）；</li>
+<li>在 $\mu$-强凸且 $L$-光滑的函数上，任何一阶黑箱算法的最坏收缩因子都不可能打败 $((\sqrt{\kappa}-1)/(\sqrt{\kappa}+1))^{2k}$。</li>
+</ul>
+<p>这一下，苏联优化学派盯死了一个目标：$O(1/k)$ 与 $O(1/k^2)$ 之间空着一条巨大的裂缝。有没有办法造出一套普适算法，严格踩在理论上最快的极限天花板上？</p>
+<p>1983 年，年仅二十七岁的<strong>尤里·涅斯捷罗夫（1956—至今）</strong>在《苏联数学报告》第 27 卷第 2 期抛出一篇只有短短四页的论文，彻底震动了整个优化界。他造出的算法，今天被称为<strong>涅斯捷罗夫加速梯度法（NAG）</strong>。</p>
+<p>流行科普很爱把涅斯捷罗夫 1983 年的发明描绘成“盯着物理学弹簧阻尼球灵光一闪”。这其实是一桩张冠李戴的误传。涅斯捷罗夫当年并非靠物理力学灵感推导出来。他手里真正的武器是高度抽象的<strong>估计序列（Estimate Sequences）</strong>——源自苏联复杂度学派，在每一步并行维护一只不断收紧的简单二次包络碗，强行证明算法迭代点永远紧贴这只碗的底端。那幅脍炙人口的“物理阻尼弹簧”图像，要等到三十一年后的 2014 年才由连续微分方程理论正式揭晓。</p>
+<p>不过，一旦把他的四页证明翻译成山坡动作，背后的机关却异常精妙。</p>
+<p>回想波利亚克重球法怎么迈步：它站在原地 $x_k$，摸一把脚下梯度，同时甩出历史惯性，一口气飞出去。这就像蒙着眼冲刺的滑雪者，只有等自己已经一头撞进南坡峭壁，才后知后觉发现坡度变陡了。</p>
+<p>涅斯捷罗夫只改了一个微小顺序：<strong>先顺着惯性盲滑一步到前方预判点 $y_k$，再蹲下来摸 $y_k$ 处的坡度！</strong></p>
+<p>把这招“前瞻摸坡”写成两行公式，结构异常简洁：</p>
+$$y_k = x_k + \beta_k (x_k - x_{k-1})$$
+$$x_{k+1} = y_k - \alpha \nabla f(y_k)$$
+<p>逐项拆解每一步动作：</p>
+<ul>
+<li>$x_k - x_{k-1}$ 仍是上一脚积攒下来的滑行冲量；</li>
+<li>$\beta_k$ 是当前步的动量外推系数。在强凸常动量版里，它固定为 $(\sqrt{\kappa}-1)/(\sqrt{\kappa}+1)$；而在 1983 年无需预知 $\mu$ 的一般光滑凸版里，涅斯捷罗夫设计了一组精巧递推：先取 $t_0 = 1$，每步按 $t_{k+1} = \big(1 + \sqrt{1 + 4t_k^2}\big)/2$ 增长，再令 $\beta_k = (t_k - 1)/t_{k+1}$。算几项就能看出门道：$\beta_0 = 0$，随后逐步爬升至约 $0.28$、$0.43$、$0.53$、$0.60$……当步数 $k$ 很大时，$t_k$ 几乎以 $k/2$ 的节奏线性长大，于是 $\beta_k \approx (k/2 - 1)/(k/2 + 1/2)$ 恰好逼近 <strong>$1 - 3/k$</strong>！请悄悄记住这个数字 $3$，马上就会在微分方程里与它重逢；</li>
+<li>第一行的 $y_k$ 叫<strong>前瞻试探点</strong>。你根本没先看脚下，而是闭着眼先顺着惯性往前溜了一小段，提前探进下一片地形；</li>
+<li>第二行的 $-\alpha \nabla f(y_k)$ 就是你的<strong>前瞻刹车</strong>！如果你顺着惯性滑得太猛、已经偷偷爬上对面坡面，前方 $y_k$ 处的上坡梯度立刻掉头往回拉，在你真正摔出去之前提前踩下一脚点刹！</li>
+</ul>
+<p>回到 <strong>A 面板</strong>看看那条绿色三角轨迹。在 $\kappa = 25$ 的病态山谷里，强凸常动量涅斯捷罗夫法（参数 $\alpha = 1/L = 0.04000,\ \beta = 4/6 = 0.66667$）不像重球法那样在头两步大起大落，而是稳稳一拐就贴住了 $x$ 轴，像一颗涂了润滑油的冰球滑进原点，整整 <strong>32 步</strong>达标（落点函数值 $9.900 \times 10^{-5}$），比普通梯度下降的 69 步快了一倍有余，同时对<strong>所有</strong>光滑凸函数都签下了牢不可破的全局加速保证。</p>
+<hr />
+<h3 id="sub-011">三、波纹不是故障：从 B 面板实测曲线看懂非单调回弹</h3>
+
+<p>然而，要是你真正把 1983 年原汁原味的涅斯捷罗夫加速法写进程序跑一遍，很快就会惊呼：“坏了，代码是不是有 bug？为什么目标函数值越走越高了？”</p>
+<p>很多人把“加速梯度法每一步都应该让 $f(x_k)$ 稳步下降”当成天经地义的常识。这恰恰又是一条需要当场拆穿的误传：<strong>涅斯捷罗夫 1983 年加速法最鲜明的胎记，恰恰是非单调的上下回弹——学界亲切地称之为“涅斯捷罗夫波纹”。</strong></p>
+<p>请把目光移回第一节三面板主图的正中央，放大细看 <strong>B 面板</strong>。</p>
+<p>这一次我们把山谷压得更扁，取 $L = 100,\ \mu = 1,\ \kappa = 100$，从起点 $x_0 = (2.50, 0.25)$（初始误差 $f(x_0) = 6.2500$）出发，一口气竞速 150 步。纵轴特意切换成对数坐标，好让横跨二十多个数量级的差距同屏对决。</p>
+<p>盯住那条墨绿色实线（<code>NAG 1983</code>）。前三十几步里，它甩开红色梯度下降一路俯冲；可刚过第 37 步，奇怪的事发生了——曲线忽然掉头往上拱起！一直爬升成一道圆滚滚的山包，到 $k = 50$ 左右才勉强越过峰顶，随后又俯冲出一条极深的尖锐 V 形深谷，紧接着再弹起、再俯冲……整整 150 步里，它一共出现了 <strong>53 个函数值反向回升的上升步</strong>，第一次明显回弹就发生在 <strong>$k = 38$</strong>！</p>
+<p>为什么会出现这种反直觉的波纹？想象你滑进一只碗底，因为手里攥着一路积攒的巨大惯性，哪怕前瞻刹车已经踩到底，冲量还是推着你冲过了碗心，一路溜上对面半山腰——此时高度当然短暂回升了。等冲量彻底耗尽，你再借着对面山坡的势能掉头杀回来，一次比一次更贴近碗底。如果强行禁止算法“短暂爬坡”，那就等于每一步都把动能放光，你马上就退回柯西的蜗牛世界了。</p>
+<p>下面这张实测对照表，把 B 面板五条曲线在三个关键步数节点上的精确误差值全部摆上桌面：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: right;">迭代步数 $k$</th>
+<th style="text-align: right;">GD（$\eta = 1/L$）</th>
+<th style="text-align: right;">NAG-1983</th>
+<th style="text-align: right;">NAG-SC（强凸常动量）</th>
+<th style="text-align: right;">NAG+自适应重启（2015）</th>
+<th style="text-align: right;">Polyak HB（最优二次）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">$1.1439$</td>
+<td style="text-align: right;">$3.5706\times 10^{-2}$</td>
+<td style="text-align: right;">$2.9882\times 10^{-3}$</td>
+<td style="text-align: right;">$2.6745\times 10^{-5}$</td>
+<td style="text-align: right;">$5.1494\times 10^{-5}$</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">$4.1869\times 10^{-1}$</td>
+<td style="text-align: right;">$1.2840\times 10^{-7}$</td>
+<td style="text-align: right;">$2.6677\times 10^{-7}$</td>
+<td style="text-align: right;">$6.4236\times 10^{-11}$</td>
+<td style="text-align: right;">$3.9229\times 10^{-13}$</td>
+</tr>
+<tr>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">$1.5325\times 10^{-1}$</td>
+<td style="text-align: right;">$5.1830\times 10^{-4}$</td>
+<td style="text-align: right;">$1.4991\times 10^{-11}$</td>
+<td style="text-align: right;">$2.0790\times 10^{-19}$</td>
+<td style="text-align: right;">$1.6945\times 10^{-21}$</td>
+</tr>
+</tbody>
+</table></div>
+<p>这组数字里的反差实在悬殊：</p>
+<ul>
+<li>红色 <code>GD</code> 走了整整 150 步，误差居然还赖在 $0.15325$ 晃悠，在图上几乎横着躺平；</li>
+<li>墨绿 <code>NAG-1983</code> 虽然在第 100 步深谷处一度触及 $1.2840\times 10^{-7}$，但随后因为惯性过冲又晃荡上来，第 150 步反而停在 $5.1830\times 10^{-4}$——这正是没有利用强凸参数 $\mu$、也没及时卸掉多余动量的典型波纹代价；</li>
+<li>青绿 <code>NAG-SC</code> 加上强凸常数后，第 150 步稳稳沉到 $1.4991\times 10^{-11}$；</li>
+<li>紫色虚线 <code>NAG+自适应重启</code> 与蓝色实线 <code>Polyak HB</code>（$\alpha = 0.033058,\ \beta = 0.669421$）更是夸张到突破图表底缘——图中纵轴底线停在 $10^{-13}$，这两条曲线分别在第 122 步和第 105 步左右就直接<strong>扎穿图底、坠入视窗下方</strong>。到了第 150 步，它们的真实误差已经低至 $2.0790\times 10^{-19}$ 与 $1.6945\times 10^{-21}$，比普通梯度下降整整领先了十八到二十个数量级！</li>
+</ul>
+<hr />
+<h3 id="sub-012">四、抹平波纹的连续视角：二阶阻尼方程与自适应重启</h3>
+
+<p>既然波纹来自惯性过冲，人类自然追问两件事：第一，涅斯捷罗夫那串神秘的递推系数 $\beta_k$ 背后，到底藏着什么连续世界里的自然法则？第二，能不能在不提前知道强凸参数 $\mu$ 的前提下，顺手把那些烦人的波纹彻底熨平？</p>
+<p>顺带一提，波利亚克在优化领域的遗产远不止重球法——他还发展过著名的梯度控制条件（后世并称 <strong>Polyak-Łojasiewicz 条件</strong>），揭示出某些非凸地形即使没有全局碗形，只要梯度处处够陡，普通梯度下降也能照样指数级滑到底。这一思路半个世纪后还为理解过参数化神经网络训练打开了一扇侧窗。</p>
+<p>回到 2014 年（正式期刊版发表于 2016 年《机器学习研究期刊》第 17 卷第 153 篇），<strong>苏炜杰</strong>、<strong>斯蒂芬·P·博伊德（1958—至今）</strong>与<strong>埃马纽埃尔·J·坎德斯（1970—至今）</strong>做了一项极其漂亮的实验。他们把步长 $\alpha$ 无穷缩小，让离散的跳步化作一条连续流淌的时间轨迹 $X(t)$，把刚才递推式里浮现的 $\beta_k \approx 1 - 3/k$ 带进极限，居然精准捞出了一行优雅的二阶常微分方程：</p>
+$$\ddot{X}(t) + \frac{3}{t} \dot{X}(t) + \nabla f(X(t)) = 0$$
+<p>把这行运动方程拆回牛顿力学的零件箱，每一项都能用手摸到：</p>
+<ul>
+<li>$\ddot{X}(t)$ 是质点此刻的<strong>加速度</strong>（相当于质量为 1 的滚球受力）；</li>
+<li>$\nabla f(X(t))$ 是地形施加的<strong>重力坡度力</strong>，前面相当于移到了等号右边带着负号，拼命拉滚球往碗底滚；</li>
+<li>最妙的是中间那项 $\frac{3}{t}\dot{X}(t)$——它是一枚<strong>阻尼系数会随时间慢慢衰减的摩擦力</strong>！</li>
+</ul>
+<p>刚开始滑行（$t$ 很小）时，摩擦力 $3/t$ 极大，牢牢摁住滚球不许乱飞；随着时间推移（$t$ 变大），摩擦力逐渐退场，让滚球保持充足动能滑过平缓地带，把 $f(X(t)) - f^*$ 压到精准的 $O(1/t^2)$！</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记】</strong> 为什么阻尼系数恰好是神秘的 $3/t$？以及 HB 与 NAG 的谱半径细微反差</span></div><div class="callout-body"><p>在二阶方程 $\ddot{X} + \frac{r}{t}\dot{X} + \nabla f(X) = 0$ 中，苏炜杰、博伊德与坎德斯构造了一个李雅普诺夫能量函数：</p>
+$$\mathcal{E}(t) = t^2 \big(f(X(t)) - f^*\big) + 2 \left\| X(t) - x^* + \frac{t}{2}\dot{X}(t) \right\|^2$$
+<p>对时间求导并代回方程 $\ddot{X} + \frac{3}{t}\dot{X} + \nabla f(X) = 0$ 后，所有包含速度交叉项的麻烦尾巴正好一笔勾销，仅剩下 $\dot{\mathcal{E}}(t) = 2t \big[ f(X(t)) - f^* - \nabla f(X(t))^\top (X(t) - x^*) \big]$。由凸函数的“切面托底”性质，方括号里的数值永远小于或等于零！于是总能量 $\mathcal{E}(t)$ 单调不增，立竿见影锁死 $f(X(t)) - f^* \le \mathcal{E}(0)/t^2$。在更一般的 $\frac{r}{t}\dot{X}$ 家族中，一旦 $r &lt; 3$，摩擦太弱，滚球过度欠阻尼摆动，$O(1/t^2)$ 保证便会崩塌；只有迈过临界线 $r = 3$（对应离散递推里的 $1 - 3/k$），加速证明才能稳稳闭合。</p>
+<p>同时，这也解开了 B 面板的一个有趣反差：为什么在纯二次碗里，<code>Polyak HB</code> 最终（$1.6945\times 10^{-21}$）竟比强凸常动量 <code>NAG-SC</code>（$1.4991\times 10^{-11}$）还快？因为精确谱分析表明，纯二次函数上最优 HB 的收缩因子是 $(\sqrt{\kappa}-1)/(\sqrt{\kappa}+1) \approx 1 - 2/\sqrt{\kappa}$，而标准常动量 NAG 的收缩因子约为 $1 - 1/\sqrt{\kappa}$，指数底数略逊半筹。但请牢记诚实边界：HB 的这半步优势只对二次碗严格成立，一旦跨入非二次光滑强凸世界，HB 便暴露出 2016 年反例中的振荡隐患，而 NAG 仍握着全局安全网。</p></div></aside>
+<p>有了“滚球冲过碗底再往回晃”的物理画面，2015 年<strong>布伦丹·奥多诺休</strong>与坎德斯在《计算数学基础》第 15 卷第 3 期想出的解决妙招，出奇地简明——<strong>自适应重启（Adaptive Restart）</strong>。</p>
+<p>它的核心规则只有一句话：<strong>只要感觉到自己已经冲过头、开始逆着坡度往回爬了，立刻把积攒的动量速度清零，原地重新出发！</strong></p>
+<p>判定“开始往回爬”只需要检查一个内积符号：</p>
+$$\nabla f(x_k)^\top (x_k - x_{k-1}) &gt; 0$$
+<p>如果当前脚下的上坡方向 $\nabla f(x_k)$ 跟刚才滑行的方向 $x_k - x_{k-1}$ 夹角小于九十度（点积为正），说明你此刻正在<strong>顶着上坡倒着冲</strong>——动能正在把你推离谷底！这时果断丢掉所有历史速度，重置动量系数回到起跑状态重新积蓄动能。</p>
+<p>回看 B 面板里的紫色虚线（<code>NAG+自适应重启</code>）。最神奇的是，它根本不需要事先偷看山谷的条件数 $\kappa$ 或强凸参数 $\mu$！在实测运行中，它在第 <strong>37、74、111、148</strong> 步四次敏锐嗅到过冲信号、果断清零重启——恰好踩在墨绿曲线每次即将抬头回弹的咽喉瞬间。就靠这么一行几乎零成本的刹车判断，误差在第 150 步从 $5.1830 \times 10^{-4}$ 断崖式直坠至 <strong>$2.0790 \times 10^{-19}$</strong>，整整狠压了十五个数量级。</p>
+<p>一阶动量引擎至此似乎已经登峰造极。然而，工程世界很快迎来了两种截然不同的极端挤压：一头是要求算到小数点后十位的精密航空与控制设计，一阶法即便加了加速也觉得拖沓；另一头是动辄装有十亿条样本的大数据洪流，连精确算一次<strong>普通梯度</strong>都可能把内存撑爆、耗掉一整天。</p>
+<p>凸优化必须同时长出两只迥然不同的翅膀——一只迈向高精二阶曲率的深水区，另一只扎进充满随机噪声的茫茫数据海。</p>
+<h2 id="sec-04">第四节：从中心路径到噪声盲走——自协和内点法与罗宾斯—门罗随机下降</h2>
+
+<h3 id="sub-013">一、第二条高速公路：自协和障壁与一般凸内点法</h3>
+
+<p>前面三节我们一直盯着“一阶世界”打转：无论柯西、波利亚克还是涅斯捷罗夫，每走一步都只允许摸脚下斜率，绝不碰二阶曲率。这么做固然省力，可遇到精度要求极高的工程任务时，一阶法依然显得啰嗦。假设航天器要规划着陆燃料轨迹，或者电路芯片要优化几百个电阻电容尺寸，要求答案精确到小数点后八位。就算有动量加速，条件数一大，你往往还得老老实实迭代上千甚至上万步。</p>
+<p>难道没有一种办法，几十步之内就直接扎进高精度谷心吗？</p>
+<p>有——代价是你得愿意多看一眼地形的弯曲度，也就是二阶海森矩阵。你在第 6 卷第 4 章已经见过<strong>纳伦德拉·卡玛卡（约 1956—至今）</strong>1984 年引发轰动的内点法：他不再像单纯形法那样贴着多面体尖角慢慢挪动，而是直接在可行域内部筑起对数高墙，沿着一条圆滑的“中心路径”用牛顿法穿腹直取最优点。</p>
+<p>不过，1984 年的突破主要围绕线性规划展开。问题随之而来：当可行域不再是平直的多面体，而是圆滚滚的二阶锥，甚至是一堆要求“所有特征值非负”的高维矩阵集合——也就是<strong>半定规划（SDP）</strong>——还能照样造出一条稳稳护航的内点高速公路吗？</p>
+<p>卡住了整整十年。关键死结在于，普通障碍函数贴近弯曲围墙时，二阶导数和三阶导数可能猛然失控暴涨。牛顿法靠局部二次碗来预测下一脚往哪踩；如果曲率变化比二次碗翻脸还快，牛顿步就会一头撞穿玻璃墙，整个中心路径瞬间崩盘。</p>
+<p>1994 年，两位俄罗斯数学家联手敲碎了这把铁锁。他们正是你在上一节见过的<strong>尤里·涅斯捷罗夫（1956—至今）</strong>与<strong>阿尔卡季·涅米罗夫斯基（1947—至今）</strong>。两人在 SIAM 出版社推出了厚重专著《凸规划中的内点多项式算法》，引入了一个听起来极其拗口、核心直觉却干净透顶的概念：<strong>自协和障壁函数（Self-concordant barrier）</strong>。</p>
+<p>别被术语吓退，它说的是给围墙内部的“防撞气囊”加装了一条安全规范。牛顿法每往前跨一步，地形曲率（二阶导数）都在悄悄改变；变化得有多剧烈，由三阶导数决定。涅斯捷罗夫与涅米罗夫斯基问：只要要求三阶导数的绝对值，永远被二阶导数的 $3/2$ 次方稳稳管住，会发生什么？</p>
+$$\big| f'''(x) \big| \le 2 \big( f''(x) \big)^{3/2}$$
+<p>逐项摸清这行不等式的防护意图：</p>
+<ul>
+<li>左侧 $|f'''(x)|$ 衡量脚下碗面弯曲度<strong>突然变脸有多狠</strong>；</li>
+<li>右侧 $f''(x)$ 衡量当前局部碗面<strong>本身弯得有多深</strong>，抬到 $3/2$ 次方，正好消掉了你随手拉伸或压缩坐标轴尺度的影响——哪怕你把米尺换成厘米尺、把美元换成日元，不等式两边按完全相同的比例放大缩小，结论纹丝不动！</li>
+<li>常数 $2$ 则替安全距离画好了红线。只要一只障壁函数满足这个自协和条件，牛顿法的二次预测就永远不会失真到撞墙；沿中心路径每走区区几步，就能把精度翻倍、再翻倍，几十步之内便能拿到十位以上的有效数字！</li>
+</ul>
+<p>拿线性规划里最经典的<strong>对数障壁函数</strong> $f(x) = -\log x$（定义域 $x &gt; 0$，墙面设在 $x = 0$）亲手验算一次，那个神秘数字 $2$ 立刻水落石出。逐阶求导：</p>
+$$f'(x) = -\frac{1}{x}, \qquad f''(x) = \frac{1}{x^2}, \qquad f'''(x) = -\frac{2}{x^3}$$
+<p>把后两项塞进不等式比一比：左侧 $|f'''(x)| = 2 / x^3$；右侧 $2 (f''(x))^{3/2} = 2 (1/x^2)^{3/2} = 2 / x^3$！两边竟然<strong>一分不差、严丝合缝地卡在等号上</strong>。哪怕你贴近墙面 $x = 10^{-8}$，曲率虽然狂飙到 $10^{16}$，但三阶变脸速度依然被锁死在 $2 (f'')^{3/2}$ 的笼子里！正是这个自带尺度免疫的“防撞规范”，让涅斯捷罗夫与涅米罗夫斯基彻底打通了一般凸锥的理论大门。</p>
+<p>一夕之间，线性规划内点法的围栏彻底拆掉了。二阶锥规划、几何规划、半定规划乃至所有拥有自协和障壁的一般凸规划，全部被装进同一台多项式时间的二阶求解引擎里。直到今天，在控制论里的李雅普诺夫矩阵不等式、组合优化的半定松弛、通信波束成形与火箭动力下降着陆轨迹计算中，这台引擎依然是稳居幕后的王牌核心。</p>
+<hr />
+<h3 id="sub-014">二、建模民主化：博伊德与范登伯格怎样让凸优化走向工程界</h3>
+
+<p>自协和内点法造出了性能彪悍的超级跑车，但二十世纪末的普通工程师面对它时，还是忍不住皱紧眉头：我只是想调好一家电厂的发电调度，或者配出风险最小的基金篮子，难不成每次都得先啃完数百页泛函对偶理论、自己推导障壁函数和海森矩阵分解吗？</p>
+<p>2004 年，两部风格互补的经典教材几乎同时问世。一部是涅斯捷罗夫在克鲁沃学术出版社出版的《凸优化导论》，系统凝结了苏联与欧洲学派的一阶复杂度与加速精髓；另一部则彻底点燃了全球工程界的普及风暴——斯坦福大学教授<strong>斯蒂芬·P·博伊德（1958—至今）</strong>与加州大学洛杉矶分校教授<strong>利文·范登伯格（1964—至今）</strong>在剑桥大学出版社联手推出的《凸优化》。</p>
+<p>博伊德与范登伯格干了一件极具远见的“视角翻译”工作。</p>
+<p>过去人们总觉得，优化专家的核心本领是“发明更快的新算法”；他们却大声告诉全世界的电气工程师、统计学家、金融分析师与控制学者：<strong>一旦你能认出一个实际问题是凸的，求解工作差不多就已经结束了！</strong>真正稀缺且值钱的手艺，是把你桌上乱七八糟的实际需求，<strong>识别并改写</strong>成凸优化的标准积木。</p>
+<p>顺着这条思路，博伊德团队紧接着推动了<strong>规约凸规划（DCP）</strong>以及开源建模工具 <code>CVX</code> 与 <code>CVXPY</code> 的兴起。它们就像一套自带防呆卡扣的凸积木语言：你不用自己手算导数，也不用担心忘查海森矩阵正定性。只要遵守几条经过验证的“保凸拼装规则”——例如两个凸函数相加仍是凸的、凹函数的负值是凸的、几个凸函数取最大值仍是凸的——系统就能在几毫秒内自动检验表达式是否合法。紧接着，后台把整道题悄悄改写成标准锥规划，直接交给成熟的自协和内点求解器去干脏活。</p>
+<p>举个航天工程里的鲜活例子。可回收火箭垂直着陆时，需要一边控制推力方向、一边避开推力下限这种看似非凸的环状约束。工程师利用“无损凸化”技巧，把原来的圆环可行域悄悄松弛成一只光滑凸锥，再交给几行规约凸规划语句建模。机载计算机几十毫秒内便能算出最省燃料的精准落点轨迹——求解器还是同一个，变的只是工程师识别凸结构的那双眼睛。</p>
+<p>从这一刻起，凸优化从少数应用数学家的象牙塔秘术，变成了像微积分、线性代数和傅里叶变换一样普及的现代工程母语。</p>
+<p>可历史偏偏最爱开玩笑。就在内点法与建模语言刚刚高奏凯歌之时，二十一世纪第二个十年的互联网与数据浪潮迎面拍来，直接把二阶超级跑车困死在了高速公路入口。</p>
+<p>原因残酷而朴素：<strong>算力账和内存账同时爆了。</strong></p>
+<p>内点法需要算出完整的海森矩阵并做分解。假设一个模型有一百万个参数（在今天的大模型时代连入门都算不上），光存下这张百万乘百万的海森矩阵，就需要一万亿个浮点数——整整几太字节内存，单步分解的运算量更是高达参数维数的三次方！别说海森矩阵，哪怕像柯西 1847 年那样把几亿张图片、几百亿条点击记录全部扫一遍，老老实实算出一次精确的全梯度，一台机器都得闷头喘好几个钟头。</p>
+<p>世界被逼回了原点：我们算不起二阶曲率，甚至连完整的一阶梯度也算不起了。那还能下山吗？</p>
+<hr />
+<h3 id="sub-015">三、当全梯度算不动：1951 年的罗宾斯—门罗与盲厨尝汤</h3>
+
+<p>答案早在半个多世纪以前，就已经安静地躺在统计学的旧期刊里了。</p>
+<p>1951 年，哥伦比亚大学的<strong>赫伯特·罗宾斯（1915—2001）</strong>与<strong>萨顿·门罗（1919—1995）</strong>在《数理统计年鉴》第 22 卷第 3 期发表了一篇仅八页的短文：《一种随机逼近方法》。巧合的是，那恰恰也是库恩和塔克发表非线性规划论文的同一年。</p>
+<p>他们根本没想过 2010 年代以后的图形处理器集群和海量网页数据。他们当时思考的，是在带测量噪音的物理实验或生物剂量测试里，如何寻找某条单调曲线穿过目标值的根。比如制药师想知道多大的药量正好让半数实验动物产生疗效：每次注射一个剂量，观察结果总带有随机波动。如果为了消掉噪音，每次都要先做一万次重复实验求平均，再挪动哪怕一毫克剂量，实验室早就被拖垮了。</p>
+<p>罗宾斯和门罗扭转了想法：<strong>别等噪音全部消掉再挪步！每一次哪怕只做一次带噪音的测量，只要平均来看方向没歪，就立刻迈出一小步——但让你的脚步越缩越小。</strong></p>
+<p>用一幅厨房画面，你一秒钟就能看穿它的灵魂。</p>
+<p>想象一位蒙着眼的厨师，眼前摆着一口足有游泳池那么大的巨锅，里面熬着千万种食材。他想把汤调成最完美的咸度，可手里只有一只小小的汤勺。如果按全梯度下降的脾气，他得把整个游泳池的汤全部搅匀、逐勺尝完一万遍才敢往里洒一撮盐，天亮了客人都饿跑了。</p>
+<p>罗宾斯—门罗的盲厨换了招数：他闭着眼随便往锅里舀一小勺就尝。这勺汤也许正好飘着一粒没化开的盐块，咸得发苦，于是他误以为全锅都咸了，急忙舀一勺清水往里兑；下一勺也许刚好舀在清水边上，又淡得像水，于是他又洒一点盐。只要这口锅底下的平均味道没骗他，并且他每次加盐兑水的<strong>勺子越换越小</strong>，随机的手抖误差就会在千百次操作里正负抵消，整锅汤竟稳稳收敛到了完美咸度！</p>
+<p>这就是统治当代机器学习的<strong>随机梯度下降（SGD）</strong>的数学鼻祖。</p>
+<p>如果全量损失是 $n$ 个样本的平均值 $f(x) = \frac{1}{n}\sum_{i=1}^n f_i(x)$，SGD 每一步不再扫描所有 $n$ 个样本，而是随机抓出<strong>一个</strong>样本 $i_k$，直接拿带噪梯度 $\nabla f_{i_k}(x_k)$ 充当真梯度的替身：</p>
+$$x_{k+1} = x_k - a_k \nabla f_{i_k}(x_k)$$
+<p>逐项拆开看，最关键的玄机全压在那个下标变化的步长 $a_k$ 上：</p>
+<ul>
+<li>$x_k$ 是厨师此刻估出的咸度参数；</li>
+<li>$\nabla f_{i_k}(x_k)$ 是随机舀起的那一小勺汤给出的带噪指示，只要满足无偏性 $\mathbb{E}[\nabla f_{i_k}(x_k)] = \nabla f(x_k)$，它就指着大方向的真相，尽管每次都晃得厉害；</li>
+<li>$a_k &gt; 0$ 是第 $k$ 步这只勺子的大小。</li>
+</ul>
+<p>罗宾斯与门罗在 1951 年钉下了一条堪称神来之笔的<strong>步长铁律</strong>：</p>
+$$\sum_{k=1}^{\infty} a_k = \infty, \qquad \sum_{k=1}^{\infty} a_k^2 &lt; \infty$$
+<p>用最朴素的中文把这两条约束翻过来，句句都能戳中直觉：</p>
+<ul>
+<li><strong>第一条（总路程必须无穷长）</strong>：步子虽然在越缩越小，但绝不能缩得太急（比如每步砍一半 $a_k = 1/2^k$，加起来永远只有 $1$）。否则不管你从多远出发，还没走到锅心，手里就彻底没步子可迈了！</li>
+<li><strong>第二条（步长平方之和必须有限）</strong>：因为随机噪声的“抖动能量”（方差）跟步长的<strong>平方</strong> $a_k^2$ 成正比。把所有步长的平方加起来必须是有限值，就等于强迫噪声累计灌进来的总能量封顶，最终乖乖平息在原点四周！</li>
+</ul>
+<p>满足这两条铁律最经典的模板，就是调和级数族 $a_k = c / k$：调和级数 $\sum 1/k$ 发散到无穷，保证你能走遍天涯海角；平方级数 $\sum 1/k^2 = \pi^2/6$ 收敛成有限数，彻底摁住了手抖噪音。对比一下两个反面典型就一目了然：如果偷懒把步长衰减写得太狠，比如取 $a_k = 1/k^2$，虽然噪声彻底安静了，但一辈子走过的总路程撑死也只有 $\pi^2/6 \approx 1.645$；要是起点距真解有 $10$ 公里远，你永远停在半路上望谷兴叹。反过来，如果取 $a_k = 1/\sqrt{k}$，它依然满足发散条件，却让 $\sum a_k^2 = \sum 1/k$ 也跟着发散——不过现代非光滑与随机平均技术（如 <strong>Polyak–Ruppert 平均</strong>，正是第三节那位波利亚克晚年的又一绝招）证明，适当配合“先取大步子、最后把整条轨迹平均起来”的招数，依然能极其稳健地抵消震荡、拿到 $O(1/\sqrt{k})$ 最优期望界。</p>
+<p>至于死守<strong>固定步长</strong> $a_k \equiv \eta$，在远离谷底阶段，SGD 会借着廉价单样本飞速逼近终点；可一旦闯进谷底附近，真梯度已经几乎归零，单样本里的随机噪音却丝毫没减弱！于是你就会撞上一块冰冷的<strong>方差地板</strong>：算法再也停不下来，目标函数期望误差卡在正比于 $\eta \sigma^2$ 的平台之上，围绕全局最低点永无休止地转圈。工程上常用的“阶梯学习率退火”——先用大步长快速冲进谷底社区，再狠狠把步长砍成十分之一、百分之一，逐级压低方差地板——正是把罗宾斯—门罗的百年直觉翻译成了可调旋钮。</p>
+<p>于是现代工程里自然长出了一招折中手艺——<strong>小批量（Mini-batch）</strong>。每次不舀一勺、也不搅整锅，而是随机抽 $B$ 份样本（比如 32 或 256 份）凑成一个小平均。根据第 5 卷第 3 章的大数定律常识，梯度噪音的方差立刻按 $1/B$ 比例缩水，既压低了谷底晃动半径，又刚好喂饱了图形处理器并行乘加的胃口。</p>
+<hr />
+<h3 id="sub-016">四、精度、维度与内存的三角权衡</h3>
+
+<p>走完从 1847 年柯西到 1994 年自协和内点法、再到 1951 年罗宾斯—门罗随机逼近的三条演进脉络，我们终于可以把凸优化引擎室里的全部主力机器摊在同一张工作台上了。世上没有通吃一切的神器，只有精确匹配精度需求、维度规模与内存预算的选择。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记】</strong> 凸优化核心算法复杂度与内存全景对比表</span></div><div class="callout-body"><p>设参数维度为 $d$，样本数为 $n$，目标函数达到误差 $\varepsilon$。下表对比六类主力算法在不同凸性设定下的典型迭代次数阶、单步开销与内存占用（一阶算法假设梯度 $L$-光滑，强凸时条件数 $\kappa = L/\mu$，SGD 假设有界梯度方差 $\sigma^2$）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>一般光滑凸迭代阶</th>
+<th>光滑强凸迭代阶</th>
+<th>非光滑凸迭代阶</th>
+<th>单步算力开销</th>
+<th>额外内存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>柯西梯度下降（GD）</td>
+<td>$O(1/\varepsilon)$</td>
+<td>$O(\kappa \log(1/\varepsilon))$</td>
+<td>次梯度 $O(1/\varepsilon^2)$</td>
+<td>$O(nd)$</td>
+<td>$O(d)$</td>
+</tr>
+<tr>
+<td>波利亚克重球（HB）</td>
+<td>无普适全局保证</td>
+<td>二次碗 $O(\sqrt{\kappa}\log(1/\varepsilon))$</td>
+<td>不适用</td>
+<td>$O(nd)$</td>
+<td>$O(d)$</td>
+</tr>
+<tr>
+<td>涅斯捷罗夫加速（NAG）</td>
+<td>$O(1/\sqrt{\varepsilon})$</td>
+<td>$O(\sqrt{\kappa}\log(1/\varepsilon))$</td>
+<td>不适用（需近端/平滑）</td>
+<td>$O(nd)$</td>
+<td>$O(d)$</td>
+</tr>
+<tr>
+<td>NAG + 自适应重启</td>
+<td>理论不劣于加速阶</td>
+<td>实践逼近线性加速</td>
+<td>需配合近端算子</td>
+<td>$O(nd)$</td>
+<td>$O(d)$</td>
+</tr>
+<tr>
+<td>随机梯度下降（SGD）</td>
+<td>$O(\sigma^2/\varepsilon^2)$</td>
+<td>$O(\sigma^2/(\mu\varepsilon))$</td>
+<td>$O(1/\varepsilon^2)$</td>
+<td>$O(Bd)$</td>
+<td>$O(d)$</td>
+</tr>
+<tr>
+<td>自协和内点法（IPM）</td>
+<td>$O(\sqrt{\nu}\log(1/\varepsilon))$</td>
+<td>$O(\sqrt{\nu}\log(1/\varepsilon))$</td>
+<td>转化为锥规划同阶</td>
+<td>$O(d^3)$ 级分解</td>
+<td>$O(d^2)$</td>
+</tr>
+</tbody>
+</table></div>
+<p>（注：内点法中 $\nu$ 为障壁函数自协和参数，通常与约束规模同阶。当 $d$ 达数百万以上时，GD 与 SGD 的 $O(d)$ 内存完胜内点法的 $O(d^2)$；当要求精度 $\varepsilon = 10^{-10}$ 且维度 $d \le 10^4$ 时，内点法对 $\log(1/\varepsilon)$ 的极致不敏感则彻底碾压 SGD 残酷的 $O(1/\varepsilon)$ 与 $O(1/\varepsilon^2)$ 尾巴。）</p></div></aside>
+<p>这张表格也毫不留情地戳破了“有了凸优化就能躺赢”的幻想。当你同时面临“维度高到一亿”与“目标精度苛刻到十亿分之一”的双重夹击，或者当你撞上带尖角、不可微的稀疏约束时，单靠光滑碗底的滚动技巧还是不够。</p>
+<p>就在统计学家和信号工程师被高维噪音埋得喘不过气来的时刻，他们回过头，重新翻开了洛克菲勒留在 1970 年的那把“尖角次微分木尺”——结果在多面体菱形的几颗锐利尖角上，掏出了一场横扫医学影像与数据科学的稀疏革命。</p>
+<h2 id="sec-05">第五节：尖角上的魔法——LASSO 稀疏几何、压缩感知与通往非凸 AI 的前瞻门</h2>
+
+<h3 id="sub-017">一、从共线性到高维挑针：岭回归与 LASSO 的分岔</h3>
+
+<p>想象你是一名医学研究员，手里只有一百位病人的病历，却测出了两万项基因表达指标。你的任务是用这几万项指标预测某种癌症的复发风险。</p>
+<p>刚把数据塞进经典的最小二乘法，灾难立刻降临。未知参数比病历多出整整两百倍，方程组有无穷多个解都能把训练误差压成零；就算指标少于样本，只要某两个指标高度相关（统计学里叫<strong>多重共线性</strong>），比如同时测了“身高（米）”和“身高（厘米）”，回归矩阵就会变得像第一节那条病态狭谷一样畸形，解出来的系数一个高达 $+5000$、另一个跌到 $-4999$，新来一位病人，预测值直接飞出天际。</p>
+<p>1970 年，两位应用统计学家<strong>阿瑟·E·霍尔（1921—1994）</strong>与<strong>罗伯特·W·肯纳德（1923—2004）</strong>在《技术计量学》第 12 卷第 1 期给出了经典药方——<strong>岭回归（Ridge）</strong>。方法是在最小二乘的残差平方和后面，挂上一块按系数<strong>平方和</strong>计算的刹车砖：</p>
+$$\min_{w} \ \frac{1}{2}\|Xw - y\|_2^2 + \lambda \|w\|_2^2$$
+<p>这组式子就是我们常说的 <strong>$\ell_2$ 正则化</strong>。它的直观动作极其好懂：谁要是敢把某个系数吹得天花乱坠，平方项就会按平方放大的力度重重扣分。加上这只二次圆碗后，病态矩阵被硬生生拉胖了一圈，条件数大幅下降，系数稳稳收缩回原点附近。</p>
+<p>可岭回归留着一个让医生抓狂的毛病：<strong>它从来不肯把没用的基因系数彻底抹成零。</strong></p>
+<p>算出来的结果可能是：两万个基因里，每一个都有点分量——这个是 $0.0031$，那个是 $-0.0017$，全都挤在一起嗡嗡作响。你根本没法拿着一张两万项全非零的化验单去跟病人解释，到底是哪五六个关键基因在惹祸。</p>
+<p>1996 年，斯坦福统计学家<strong>罗伯特·蒂布希拉尼（1956—至今）</strong>在《皇家统计学会会刊 B 辑》第 58 卷第 1 期抛出一项看似毫不起眼的改动：把岭回归尾巴上那个平方，换成<strong>绝对值之和</strong>。他给新方法起了一个响亮的西部片绰号——<strong>LASSO</strong>（最小绝对收缩与选择算子）：</p>
+$$\min_{w} \ \frac{1}{2}\|Xw - y\|_2^2 + \lambda \|w\|_1$$
+<p>逐项拆解这两条公式的真正差异：</p>
+<ul>
+<li>左侧 $\frac{1}{2}\|Xw - y\|_2^2$ 是<strong>数据拟合误差</strong>，拼命拽着系数 $w$ 贴近观测样本 $y$，它的等高线是一圈圈倾斜的椭圆；</li>
+<li>右侧罚项 $\lambda \|w\|_1 = \lambda \sum_j |w_j|$ 叫 <strong>$\ell_1$ 惩罚</strong>，超参数 $\lambda &gt; 0$ 控制惩罚力度；</li>
+<li>奇妙的结果发生了：一旦把平方换成绝对值，成千上万个无关基因的系数居然不再是 $0.0031$ 这种拖泥带水的小数，而是<strong>干干净净、一丝不苟地变成了绝对的 $0$</strong>！</li>
+</ul>
+<p>这里必须当场戳破一个流传极广的概念误解。不少教材随口解释说：“$\ell_1$ 能把参数清零，是因为它的惩罚力度比 $\ell_2$ 更大。”</p>
+<p>算一笔小学算术就穿帮了！当系数 $|w_j| = 5$ 时，$\ell_2$ 惩罚是 $5^2 = 25$，而 $\ell_1$ 惩罚只有区区 $5$——在大系数区，$\ell_2$ 可比 $\ell_1$ 凶狠多了。哪怕你把 $\ell_1$ 调小十倍，它照样能把大量系数钉成绝对的零。</p>
+<p>真正施展魔法的，根本不是惩罚的大小，而是<strong>高维几何形状的尖角</strong>。</p>
+<hr />
+<h3 id="sub-018">二、气球撞上钻石尖角：C 面板实算里的稀疏真相</h3>
+
+<p>利用第二节学过的拉格朗日对偶，我们可以把带罚项的岭回归和 LASSO 等价改写成一道<strong>带围墙的约束问题</strong>：要求拟合误差尽量小，但参数必须老老实实待在 $\ell_2$ 圆盘（$\|w\|_2 \le 1$）或 $\ell_1$ 菱形（$\|w\|_1 \le 1$）里面。</p>
+<p>把画面想象成<strong>吹气球</strong>。</p>
+<p>先找到不加任何限制时的无约束最小二乘解 $w^*$，它位于围墙之外。残差平方和的等高线，就是以 $w^*$ 为中心一圈圈向外胀大的倾斜椭圆气球。气球越鼓越大，直到它的橡胶外皮<strong>第一次磕到</strong>围墙边界——撞上的那一粒接触点，就是唯一的最优解！</p>
+<p>请立刻翻回第一节三面板主图，盯住最右侧的 <strong>C 面板</strong>。这一回我们直接用真实正定二次矩阵把这场“气球撞墙记”算到小数点后六位：</p>
+<p>取倾斜二次矩阵 $Q = \begin{bmatrix} 0.90 &amp; 0.70 \\ 0.70 &amp; 1.40 \end{bmatrix}$（特征值分别为 $0.4067$ 与 $1.8933$，所以椭圆是斜着躺的），无约束最小二乘黑点稳稳放在 $w^* = (0.85, 1.55)$。算一下它的范数：$\|w^*\|_1 = 2.4000$，$\|w^*\|_2 = 1.7678$，两道围墙都没包住它。</p>
+<p>现在同时吹起虚线灰椭圆气球，盯紧两处落点：</p>
+<ul>
+<li><strong>蓝色圆盘（Ridge，$\|w\|_2 \le 1$）</strong>：它周身光滑圆润，没有任何凸出来的尖角。不断胀大的蓝色椭圆最终轻轻<strong>光滑相切</strong>在圆弧右上方的 $(0.540,\ 0.842)$（精确值 $0.539758,\ 0.841820$，残差 $\mathrm{RSS} = 0.548171$，对应标准约束 $\frac{1}{2}\|w\|_2^2 \le \frac{1}{2}$ 的对偶乘子 $\lambda = 1.435724$）。两个系数一个没少，全部非零；</li>
+<li><strong>红色菱形（LASSO，$\|w\|_1 \le 1$）</strong>：它有四个锐利尖角，<strong>恰恰全部扎在坐标轴上</strong>！不断胀大的红色椭圆几乎像被磁铁吸过去一样，率先“咚”地一声磕在了正顶端的锐利尖角 <strong>$(0.00,\ 1.00)$</strong>（$\mathrm{RSS} = 0.864125$）！横向坐标 $w_1$ 当场归零，实现了精确稀疏！</li>
+</ul>
+<p>验证一下第二节的法锥铁律，数字更是严丝合缝。在顶点 $(0, 1)$ 处，残差函数的梯度是 $\nabla J(0, 1) = (-1.1500,\ -1.3650)$，也就是说负梯度箭头 $(1.1500,\ 1.3650)$ 朝右上斜射。而菱形顶点 $(0, 1)$ 的外法锥，恰恰覆盖了整个斜率不超过 45 度的广阔扇形区域 $\{(u, v) : |u| \le v\}$！因为 $|{-1.1500}| &lt; 1.3650$，负梯度不仅落在法锥里面，还留出了充裕的余量——哪怕你稍微转动数据椭圆的角度，最优解依然牢牢钉死在尖角 $(0, 1)$ 上纹丝不动。</p>
+<p>推向两万维空间，高维 $\ell_1$ 超八面体的尖角与低维棱边像海胆刺一样密布在坐标轴平面上。倾斜的拟合椭圆稍微晃一晃，几乎总会率先磕中某条低维棱刺，把其余一万九千多个坐标同时削成绝对的零。</p>
+<p>当然，真要把 LASSO 算出来，光靠柯西梯度下降就撞墙了——菱形尖角上导数不存在！求解器请出了第二节里洛克菲勒打造的<strong>次微分</strong>与<strong>近端梯度法</strong>。每一步先照常沿光滑误差项迈出梯度一步到 $z$，紧接着再施展一道极轻巧的几何投影——<strong>软阈值算子</strong>：</p>
+$$S_{\tau}(z_j) = \mathrm{sign}(z_j) \max(|z_j| - \tau, 0)$$
+<p>逐项拆解这道只有一行的“修剪刀法”：</p>
+<ul>
+<li>$\tau = \alpha \lambda$ 是当前步长 $\alpha$ 与罚项强度 $\lambda$ 的乘积，充当一把<strong>静默剪刀阈值</strong>；</li>
+<li>如果某个坐标的绝对值落进了死区区间 $[-\tau, \tau]$，无论它是 $0.003$ 还是 $-0.008$，统统“咔嚓”一刀剪成绝对的 $0$；</li>
+<li>如果绝对值确实很大（$|z_j| &gt; \tau$），则保留它原本的正负号 $\mathrm{sign}(z_j)$，往零点方向公平收缩掉一小段距离 $\tau$。</li>
+</ul>
+<p>拿一串四个数字亲自过一遍这把剪刀。假设刚迈完光滑梯度步，得到临时向量 $z = (0.04,\ 1.20,\ -0.02,\ -0.85)$，设阈值 $\tau = 0.05$。逐格修剪：第一项 $|0.04| \le 0.05$，直接剪成 $0$；第二项 $1.20$ 超过阈值，减掉 $0.05$ 变成 $1.15$；第三项 $|-0.02| \le 0.05$，同样归零；第四项 $-0.85$ 朝零收缩 $0.05$，变为 $-0.80$。整串数字瞬间变成干净的 $(0,\ 1.15,\ 0,\ -0.80)$！微弱的噪音分量被一刀剪净，真正强壮的主信号则保留原号、稳稳缩小。</p>
+<p>这就是经典的迭代软阈值算法（ISTA）；而如果把第三节的<strong>涅斯捷罗夫前瞻动量</strong>嫁接进来，就诞生了横扫稀疏计算领域的快速版本 FISTA，把收敛阶一路从 $O(1/k)$ 推到最优的 $O(1/k^2)$。</p>
+<hr />
+<h3 id="sub-019">三、欠采样反直觉捷径：为什么凸松弛能绕开 NP 难的 $\ell_0$ 高墙</h3>
+
+<p>故事如果只停在“帮统计学家少选几个基因”，那还远不足以代表二十一世纪初最改写格局的应用数学突破。2006 年，LASSO 的那颗菱形尖角跨出统计系大门，在信号处理界引爆了一场海啸。</p>
+<p>传统的香农—奈奎斯特采样定理（你在第 2 卷第 5 章学过傅里叶频谱的世界）立下了一条严苛铁律：想完整还原一段信号，采样频率至少得是最高频率的两倍。做过核磁共振（MRI）的人都记得那种折磨：躺在狭窄的圆筒里一动不动听上三四十分钟砰砰巨响，本质上就是在凑齐傅里叶空间里的海量频谱采样点。</p>
+<p>然而，大自然里几乎所有图像和医学切片都是<strong>稀疏的</strong>——把一张核磁共振片子切进小波或梯度变换域，绝大部分系数其实接近于零，真正承载病灶与轮廓的信息只占很小一撮。</p>
+<p>那自然要问一句：既然真信息只有少数几个数字，干嘛还非得采集一百万次？能不能只测十万次，直接解一个<strong>欠定方程组</strong> $y = Ax$（方程远少于未知数），把“包含最少非零元素”的那条真信号挑出来？</p>
+<p>挑“非零个数最少”的向量，数学上记作 $\ell_0$ 最小化。灾难立刻降临：要想穷举两万个像素里哪两千个是非零的，组合数比全宇宙基本粒子总数还要大无数倍！一般情形下的 $\ell_0$ 问题，直接掉进了第 6 卷第 8 章即将面对的 <strong>NP 难</strong>荒原，人类算到太阳熄灭也找不到保证最优的解法。</p>
+<p>这里还有一层绝妙的几何原因，一眼就能看清为什么数学家偏偏选中了 $\ell_1$ 来顶替 $\ell_0$。把范围限制在区间 $[-1, 1]$ 上画出计数函数 $|w|^0$ 的图形：在原点 $w = 0$ 处高度是 $0$，只要离开原点哪怕一毫米，高度立刻垂直跳到 $1$，像一根竖直插在地板上的工字钉。现在拿第二节那把“托底钢丝”往图形下方紧贴上去——能贴在工字钉底下、又处处不破凸性规矩的<strong>最紧凸包络</strong>是什么？恰好是一条折在原点的 V 字折线：$|w|$！</p>
+<p>推广到高维，<strong>$\ell_1$ 范数正是 $\ell_0$ 计数函数在单位超立方体上最紧致的凸替代品</strong>。</p>
+<p>就在这条看似死绝的悬崖边，2006 年两篇代表作横空出世：</p>
+<ul>
+<li>斯坦福的<strong>大卫·L·多诺霍（1957—至今）</strong>于 2006 年 4 月在《IEEE 信息论汇刊》发表《压缩感知》，从高维凸几何切面出发证明了 $\ell_1$ 极小化的稀疏恢复威力；</li>
+<li>同年 2 月，同一本期刊第 52 卷第 2 期登出了<strong>埃马纽埃尔·J·坎德斯（1970—至今）</strong>、贾斯汀·龙伯格与<strong>陶哲轩（1975—至今）</strong>的奠基之作《稳健不确定性原理》。他们在论文里证明：哪怕只随机抽测极少量不完整的傅里叶频率，只要原信号足够稀疏，直接拿 <strong>$\ell_1$ 凸优化</strong>替下那座 NP 难的 $\ell_0$ 高墙，求出来的解居然和最理想的 $\ell_0$ 真信号<strong>百分之百一字不差地重合</strong>！</li>
+</ul>
+<p>这个反直觉的捷径名叫<strong>压缩感知（Compressed Sensing）</strong>。它最直观的应用就发生在医院里：如果扫描仪按老办法每隔一格匀称跳过频率点，重建出来的脑部切片就会重重叠加成一排虚假鬼影，根本没法诊断。可一旦改成<strong>随机欠采样</strong>——在频谱空间里不规则地挑出少量测量点——那排整齐的鬼影就会被打散成铺满全屏的微弱雪花噪点！此时再把 $\ell_1$ 菱形尖角求解器搬上场，雪花噪点被软阈值一刀剪净，真正强壮的器官轮廓原原本本浮现出来。在不牺牲诊断清晰度的前提下，医生大幅削减了核磁共振的频谱采样次数，把某些原本需要长时间屏气或静止的扫描压缩到短短几分钟。</p>
+<p>更妙的是，这条路径并没有停在医学影像。射电天文学家借类似的稀疏重构算法给极其遥远的星系去噪成像，雷达与光学相机则造出了仅靠单像素光敏探测器就能还原二维画面的原型系统。看似抽象的高维几何尖角，就这样实实在在地替现实世界省下了时间、辐射与昂贵的硬件传感器。</p>
+<p>不过，这里必须郑重挂上全章第二块<strong>诚实边界警示牌</strong>：</p>
+<p>$\ell_1$ 凸松弛并非随时随地都能精确还原真实稀疏信号。它严格依赖测量矩阵 $A$ 满足<strong>受限等距性（RIP）</strong>或足够低的列相干性——用大白话讲，就是不同特征列之间不能长得太像双胞胎，测量矩阵得像随机撒网一样尽量均匀地照顾到每个方向。一旦你给模型喂进两条几乎完全相同的重复特征，LASSO 就可能像抛硬币一样随便选一个、抹掉另一个，甚至选错真凶。此外，尽管凸松弛拯救了压缩感知这类带结构的稀疏难题，一般非凸组合优化依然牢牢锁在 NP 难的铜墙铁壁之后（那是第 6 卷第 8 章的战场）。</p>
+<hr />
+<h3 id="sub-020">四、走出凸碗前的最后两把钥匙与全景边界</h3>
+
+<p>回望柯西 1847 年追逐韶神星的那三页算稿，至今已经走过近一百八十年。下面这张演化脉络图，把本章散落在三个世纪里的关键齿轮一次扣紧：</p>
+<div class="mermaid-wrap"><pre class="mermaid" data-mermaid-src="flowchart LR
+    A[&quot;1847 柯西最速下降法&quot;] --&gt; B[&quot;1939-1951 KKT 与斯莱特条件&quot;]
+    B --&gt; C[&quot;1970 洛克菲勒凸分析体系&quot;]
+    C --&gt; D[&quot;1993 凸与非凸分水岭&quot;]
+    A --&gt; E[&quot;1964 波利亚克重球动量法&quot;]
+    E --&gt; F[&quot;1983 涅斯捷罗夫最优加速&quot;]
+    F --&gt; G[&quot;2014-2016 阻尼 ODE 与自适应重启&quot;]
+    A --&gt; H[&quot;1951 罗宾斯-门罗随机逼近&quot;]
+    H --&gt; I[&quot;2011 AdaGrad 与 2015 Adam 前瞻&quot;]
+    C --&gt; J[&quot;1994 自协和内点法与 2004 博伊德教材&quot;]
+    C --&gt; K[&quot;1996 LASSO 与 2006 压缩感知&quot;]">flowchart LR
+    A["1847 柯西最速下降法"] --&gt; B["1939-1951 KKT 与斯莱特条件"]
+    B --&gt; C["1970 洛克菲勒凸分析体系"]
+    C --&gt; D["1993 凸与非凸分水岭"]
+    A --&gt; E["1964 波利亚克重球动量法"]
+    E --&gt; F["1983 涅斯捷罗夫最优加速"]
+    F --&gt; G["2014-2016 阻尼 ODE 与自适应重启"]
+    A --&gt; H["1951 罗宾斯-门罗随机逼近"]
+    H --&gt; I["2011 AdaGrad 与 2015 Adam 前瞻"]
+    C --&gt; J["1994 自协和内点法与 2004 博伊德教材"]
+    C --&gt; K["1996 LASSO 与 2006 压缩感知"]</pre></div>
+<p>在跨出凸优化这只令人安心的大碗之前，还有两把关键钥匙值得提前收进口袋——它们正是通向当代深度学习世界的正门把手。</p>
+<p>第一节我们看过，病态狭谷之所以把普通梯度下降折磨成锯齿，是因为不同坐标方向的曲率相差悬殊；可如果全空间有一亿个参数、每个坐标的出现频率还天差地别（比如自然语言处理里，罕见词一万句话才露一次脸，常用词每句话出现三次），统一用一个全局步长 $\eta$ 简直是灾难。</p>
+<p>2011 年，<strong>约翰·杜奇</strong>、<strong>埃拉德·哈赞</strong>与<strong>约拉姆·辛格</strong>在《机器学习研究期刊》第 12 卷提出了 <strong>AdaGrad</strong>（自适应子梯度法）。它的点子朴素而锋利：给每一个参数坐标单独配一本记账本，累加它历史上所有梯度的平方和，然后用平方根反过来除掉该坐标的步长。写成单坐标更新式，直观得像一把自动减震器：</p>
+$$x_{k+1, j} = x_{k, j} - \frac{\eta}{\sqrt{G_{k, j} + \epsilon}} \, g_{k, j}$$
+<p>逐项摸清这四个零件的分工：</p>
+<ul>
+<li>$g_{k, j}$ 是第 $k$ 步在第 $j$ 个坐标上算出的梯度分量；</li>
+<li>$G_{k, j} = \sum_{t=1}^{k} g_{t, j}^2$ 是这个坐标从开局至今的<strong>历史梯度平方累加账本</strong>；</li>
+<li>$\epsilon &gt; 0$ 只是一个极小的防除零安全垫；</li>
+<li>分母 $\sqrt{G_{k, j} + \epsilon}$ 随着更新次数自动长高。经常出场的陡峭坐标，分母飞快涨大，步子自然越收越小，免得来回撞墙；很少露面的稀疏坐标，分母保持很小，一旦遇上信息就能大步流星地更新。三位作者依然站在<strong>在线凸优化</strong>的稳固土地上，严密证明了它的累积遗憾界。</li>
+</ul>
+<p>但 AdaGrad 留着一个明显短板：账本只增不减，跑得太久之后分母越攒越大，步长早晚会被勒死。三年后的 2014 年 12 月，<strong>迪德里克·P·金马</strong>与<strong>吉米·巴</strong>在预印本平台发布了一篇日后引用量突破十万级的论文（正式版发表于 ICLR 2015）：<strong>Adam</strong>（自适应矩估计）。它做了两处简洁的手术：第一，把“从开局无限累加的死账本”换成<strong>指数遗忘滑动平均</strong>，只记近期的梯度平方尺度；第二，把<strong>波利亚克式的动量一阶均值</strong>与这个<strong>逐坐标自适应二阶缩放</strong>合装在同一台引擎里，再补上开局几步的零偏修正。</p>
+<p>到这里，我们需要把整章的<strong>诚实边界</strong>清晰标定下来：</p>
+<ol>
+<li><strong>凸碗并不等于零成本求解</strong>：即便一个问题百分之百是凸的，一旦参数规模飙升至十亿级别，二阶内点法就因内存瓶颈彻底出局，计算仍要受制于一阶信息复杂度下界、采样随机方差与浮点数值精度——病态矩阵与舍入误差的底层搏斗，将紧接着交棒给第 6 卷第 6 章；</li>
+<li><strong>动量与稀疏皆有前提</strong>：不加重启的 1983 年涅斯捷罗夫法会出现剧烈的非单调波纹；经典波利亚克重球法在非二次光滑强凸世界里可能丧失收敛；而 $\ell_1$ 稀疏恢复的精准表现也严格受制于 RIP 与低相干条件；</li>
+<li><strong>凸碗之外的疆域已然开启</strong>：从 2010 年代起，研究者把随机梯度、动量与自适应步长一并带出了洛克菲勒划定的安全大碗，投入深度神经网络那片布满鞍点、狭窄峡谷与多重局部极小的非凸损失地形。那里不再有“局部极小即全局极小”的保证，也没有谁能轻易承诺唯一的全局最低点。</li>
+</ol>
+<p>回望 1847 年 10 月 18 日巴黎科学院的例会桌，柯西在韶神星轨道算稿旁附上的那三页纸，起初只是为了少填几张天文误差表格；1983 年涅斯捷罗夫在《苏联数学报告》发表的那篇短文，也出自高度抽象的复杂度包络构造。如今，每当核磁共振仪在几分钟内重构出一幅清晰的脑部切片，或是现代优化器在成千上万块算力芯片上牵引参数缓缓下山，人们执行的依然是同一套古老动作——摸清脚下坡度、记住前一步惯性、调节迈步尺度。只是当这枚源自十九世纪的指南针穿入第 6 卷第 6 章的浮点误差迷雾，再迈进第 6 卷第 9 章由反向传播与交叉熵铺开的亿维非凸群山时，它还能靠着前人的几何直觉走得多远，历史正要翻开下一页。</p>
+<hr />
+<h2>参考资料与史料来源</h2>
+<ul>
+<li>Cauchy, A.-L. (1847). <em>Méthode générale pour la résolution des systèmes d'équations simultanées</em>. Comptes Rendus de l'Académie des Sciences, 25, 536–538（紧随第 531–536 页关于小行星 Hebe 轨道计算之注记）.</li>
+<li>Lemaréchal, C. (2012). <em>Cauchy and the Gradient Method</em>. Documenta Mathematica, Extra Volume ISMP, 251–254.</li>
+<li>Karush, W. (1939). <em>Minima of Functions of Several Variables with Inequalities as Side Conditions</em>. M.S. thesis, University of Chicago.</li>
+<li>John, F. (1948). <em>Extremum Problems with Inequalities as Subsidiary Conditions</em>. Studies and Essays Presented to R. Courant, 187–204.</li>
+<li>Slater, M. (1950). <em>Lagrange Multipliers Revisited: A Contribution to Non-Linear Programming</em>. Cowles Commission Discussion Paper, Mathematics No. 403.</li>
+<li>Kuhn, H. W., &amp; Tucker, A. W. (1951). <em>Nonlinear Programming</em>. Proceedings of the Second Berkeley Symposium on Mathematical Statistics and Probability, 481–492.</li>
+<li>Kuhn, H. W. (1976). <em>Nonlinear Programming: A Historical View</em>. SIAM-AMS Proceedings, Vol. 9.</li>
+<li>Robbins, H., &amp; Monro, S. (1951). <em>A Stochastic Approximation Method</em>. The Annals of Mathematical Statistics, 22(3), 400–407.</li>
+<li>Polyak, B. T. (1964). <em>Some methods of speeding up the convergence of iteration methods</em>. USSR Computational Mathematics and Mathematical Physics, 4(5), 1–17.</li>
+<li>Rockafellar, R. T. (1970). <em>Convex Analysis</em>. Princeton University Press.</li>
+<li>Rockafellar, R. T. (1993). <em>Lagrange Multipliers and Optimality</em>. SIAM Review, 35(2), 183–238.</li>
+<li>Hoerl, A. E., &amp; Kennard, R. W. (1970). <em>Ridge Regression: Biased Estimation for Nonorthogonal Problems</em>. Technometrics, 12(1), 55–67.</li>
+<li>Nemirovski, A., &amp; Yudin, D. (1979/1983). <em>Problem Complexity and Method Efficiency in Optimization</em>. Wiley (1983 English ed.).</li>
+<li>Nesterov, Y. E. (1983). <em>A method of solving a convex programming problem with convergence rate $O(1/k^2)$</em>. Soviet Mathematics Doklady, 27(2), 372–376.</li>
+<li>Nesterov, Y., &amp; Nemirovski, A. (1994). <em>Interior-Point Polynomial Algorithms in Convex Programming</em>. SIAM.</li>
+<li>Tibshirani, R. (1996). <em>Regression Shrinkage and Selection via the Lasso</em>. Journal of the Royal Statistical Society, Series B, 58(1), 267–288.</li>
+<li>Boyd, S., &amp; Vandenberghe, L. (2004). <em>Convex Optimization</em>. Cambridge University Press.</li>
+<li>Nesterov, Y. (2004). <em>Introductory Lectures on Convex Optimization: A Basic Course</em>. Kluwer Academic Publishers.</li>
+<li>Candès, E. J., Romberg, J., &amp; Tao, T. (2006). <em>Robust uncertainty principles: Exact signal reconstruction from highly incomplete frequency information</em>. IEEE Transactions on Information Theory, 52(2), 489–509.</li>
+<li>Donoho, D. L. (2006). <em>Compressed Sensing</em>. IEEE Transactions on Information Theory, 52(4), 1289–1306.</li>
+<li>Duchi, J., Hazan, E., &amp; Singer, Y. (2011). <em>Adaptive Subgradient Methods for Online Learning and Stochastic Optimization</em>. Journal of Machine Learning Research, 12, 2121–2159.</li>
+<li>Kingma, D. P., &amp; Ba, J. (2014/2015). <em>Adam: A Method for Stochastic Optimization</em>. arXiv:1412.6980; ICLR 2015.</li>
+<li>O'Donoghue, B., &amp; Candès, E. (2015). <em>Adaptive Restart for Accelerated Gradient Schemes</em>. Foundations of Computational Mathematics, 15(3), 715–732.</li>
+<li>Su, W., Boyd, S., &amp; Candès, E. J. (2014/2016). <em>A Differential Equation for Modeling Nesterov's Accelerated Gradient Method: Theory and Insights</em>. NIPS 2014; JMLR 17(153), 1–43.</li>
+<li>Lessard, L., Recht, B., &amp; Packard, A. (2016). <em>Analysis and Design of Optimization Algorithms via Integral Quadratic Constraints</em>. SIAM Journal on Optimization, 26(1), 57–95.</li>
+</ul>
+    </article>
+    <nav class="pager" aria-label="章节翻页">
+      <a class="pager-card prev" id="pager-prev" href="vol06_ch04.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 4 章 战时物流与单纯形法：康托罗维奇、丹齐格与高维多面体寻优</span></a>
+      <a class="pager-card home" href="index.html">全书目录</a>
+      <a class="pager-card next" id="pager-next" href="vol06_ch06.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 6 章 向近似妥协的智慧：有限元、FFT 与蒙特卡洛如何用算力破局无解方程</span></a>
+    </nav>
+  </div>
+</main>
+<nav class="toc" id="toc" aria-label="本章目录"><div class="toc-title"><span>本章目录</span><button type="button" class="toc-close-btn" id="toc-close" title="隐藏本章目录">隐藏</button></div><ul><li><a class="" href="#sec-01">第一节：蒙眼下山与窄谷锯齿——从柯西的韶神星算稿到凸集几何</a></li><li><a class="toc-sub" href="#sub-001">一、1847 年的巴黎算稿：柯西与一颗名叫韶神星的小行星</a></li><li><a class="toc-sub" href="#sub-002">二、扭转视角：决定难易的不是直线，而是碗形</a></li><li><a class="toc-sub" href="#sub-003">三、泰勒的放大镜与窄谷诅咒：为什么脚下最陡偏偏走得最慢</a></li><li><a class="toc-sub" href="#sub-004">四、病态山谷实测：六十九步锯齿与三面板全景导览</a></li><li><a class="" href="#sec-02">第二节：卡鲁什的抽屉与洛克菲勒分水岭——KKT、强对偶与凸优化边界</a></li><li><a class="toc-sub" href="#sub-005">一、走出平顶多面体：洛克菲勒的“伟大分水岭”</a></li><li><a class="toc-sub" href="#sub-006">二、一份被埋没的硕士论文：从卡鲁什到库恩与塔克</a></li><li><a class="toc-sub" href="#sub-007">三、贴墙站稳的四条铁律：KKT、拉格朗日对偶与斯莱特缝隙</a></li><li><a class="toc-sub" href="#sub-008">四、尖角上的斜率：洛克菲勒与次微分的现代语法</a></li><li><a class="" href="#sec-03">第三节：惯性重球与前瞻刹车——波利亚克、涅斯捷罗夫与加速的 ODE 真相</a></li><li><a class="toc-sub" href="#sub-009">一、给下山者一颗铅球：波利亚克 1964 年的重球惯性</a></li><li><a class="toc-sub" href="#sub-010">二、天花板在哪里：尤金—涅米罗夫斯基下界与涅斯捷罗夫的“前瞻一步”</a></li><li><a class="toc-sub" href="#sub-011">三、波纹不是故障：从 B 面板实测曲线看懂非单调回弹</a></li><li><a class="toc-sub" href="#sub-012">四、抹平波纹的连续视角：二阶阻尼方程与自适应重启</a></li><li><a class="" href="#sec-04">第四节：从中心路径到噪声盲走——自协和内点法与罗宾斯—门罗随机下降</a></li><li><a class="toc-sub" href="#sub-013">一、第二条高速公路：自协和障壁与一般凸内点法</a></li><li><a class="toc-sub" href="#sub-014">二、建模民主化：博伊德与范登伯格怎样让凸优化走向工程界</a></li><li><a class="toc-sub" href="#sub-015">三、当全梯度算不动：1951 年的罗宾斯—门罗与盲厨尝汤</a></li><li><a class="toc-sub" href="#sub-016">四、精度、维度与内存的三角权衡</a></li><li><a class="" href="#sec-05">第五节：尖角上的魔法——LASSO 稀疏几何、压缩感知与通往非凸 AI 的前瞻门</a></li><li><a class="toc-sub" href="#sub-017">一、从共线性到高维挑针：岭回归与 LASSO 的分岔</a></li><li><a class="toc-sub" href="#sub-018">二、气球撞上钻石尖角：C 面板实算里的稀疏真相</a></li><li><a class="toc-sub" href="#sub-019">三、欠采样反直觉捷径：为什么凸松弛能绕开 NP 难的 $\ell_0$ 高墙</a></li><li><a class="toc-sub" href="#sub-020">四、走出凸碗前的最后两把钥匙与全景边界</a></li></ul></nav>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
+  <img id="lightbox-img" src="" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+<div class="search-backdrop" id="search-backdrop">
+  <div class="search-modal" role="dialog" aria-label="站内搜索">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="search" id="search-input" placeholder="搜索章节、小节、数学家或术语（支持 Ctrl+K / 快捷键 /）…" autocomplete="off" />
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>

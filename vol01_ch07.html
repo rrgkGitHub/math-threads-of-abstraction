@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="sans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 7 章 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战 — 《抽象之脉》</title>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('abstraction_reader_prefs_v1')||'{}');var r=document.documentElement;if(p.fontSize)r.style.setProperty('--reader-font-size',Math.max(14,Math.min(26,parseInt(p.fontSize,10)||18))+'px');if(p.lineHeight)r.style.setProperty('--reader-line-height',p.lineHeight);if(p.maxWidth)r.style.setProperty('--reader-max-width',p.maxWidth);if(p.theme)r.setAttribute('data-theme',p.theme);if(p.font)r.setAttribute('data-font',p.font);if(p.tocHidden)r.setAttribute('data-toc','hidden');}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" /><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body data-page="chapter" data-slug="vol01_ch07.html" data-title="第 7 章 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战" data-vol-title="第一卷：数、形与极限的觉醒">
+<div id="progress-bar"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="sidebar-toggle" title="目录" aria-label="展开或收起目录">☰</button>
+    <a class="topbar-brand" href="index.html">《抽象之脉》</a>
+    <span class="topbar-crumb">/ 第一卷</span>
+  </div>
+  <div class="topbar-right">
+    <div class="font-quick" aria-label="快捷调整字体大小">
+      <button type="button" class="font-btn" id="font-dec" title="缩小字号">A-</button>
+      <span class="font-size-label" id="font-size-label">18px</span>
+      <button type="button" class="font-btn" id="font-inc" title="放大字号">A+</button>
+    </div>
+    <button type="button" class="icon-btn" id="toc-toggle" title="展开或隐藏右侧本章目录" aria-label="展开或隐藏右侧本章目录">大纲</button>
+    <button type="button" class="icon-btn" id="settings-toggle" title="阅读设置">Aa</button>
+    <button type="button" class="icon-btn" data-open-search title="搜索 (Ctrl+K)">🔍</button>
+  </div>
+</header>
+<div class="settings-panel" id="settings-panel" role="dialog" aria-label="阅读设置">
+  <div class="settings-row">
+    <div class="settings-label"><span>字体大小</span><span id="font-size-slider-val">18px</span></div>
+    <div class="settings-slider-wrap">
+      <input type="range" id="font-size-slider" min="14" max="26" step="1" value="18" aria-label="调整字体大小" />
+      <button type="button" class="icon-btn" id="font-reset" title="恢复默认设置">重置</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>阅读主题</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn theme-btn-light" data-set-theme="light">日间白</button>
+      <button type="button" class="seg-btn theme-btn-sepia" data-set-theme="sepia">羊皮纸</button>
+      <button type="button" class="seg-btn theme-btn-dark" data-set-theme="dark">夜间黑</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>正文字体</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-font="sans">无衬线</button>
+      <button type="button" class="seg-btn" data-set-font="serif">衬线书刊</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>行距</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-lh="1.65">紧凑</button>
+      <button type="button" class="seg-btn" data-set-lh="1.85">标准</button>
+      <button type="button" class="seg-btn" data-set-lh="2.1">宽松</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>版心宽度</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-width="680px">窄栏</button>
+      <button type="button" class="seg-btn" data-set-width="820px">标准</button>
+      <button type="button" class="seg-btn" data-set-width="980px">宽栏</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>右侧目录</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-toc="show">显示</button>
+      <button type="button" class="seg-btn" data-set-toc="hide">隐藏</button>
+    </div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+<a class="sidebar-home" href="index.html">← 返回全书总目录</a>
+<details class="nav-vol" open><summary>第一卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol01_ch01.html" href="vol01_ch01.html"><span>1. 尺规、信仰与第一次数学危机：无理数如何击碎“万物皆数”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch02.html" href="vol01_ch02.html"><span>2. 穷竭法与阿基米德的机械灵魂：古代切片逼近与手稿密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch03.html" href="vol01_ch03.html"><span>3. 【幕间悖论】芝诺的飞矢、阿基里斯与无限的早产</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch04.html" href="vol01_ch04.html"><span>4. 【符号之脉·上】零、等号与代数符号革命：思维加速器的诞生</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch05.html" href="vol01_ch05.html"><span>5. 笛卡尔坐标系与费马轨迹：给几何装上代数引擎</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch06.html" href="vol01_ch06.html"><span>6. 瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link active" data-chapter-slug="vol01_ch07.html" href="vol01_ch07.html"><span>7. 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch08.html" href="vol01_ch08.html"><span>8. 微积分基本定理：斜率与面积竟然互为逆运算</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch09.html" href="vol01_ch09.html"><span>9. 第二次数学危机：贝克莱主教与“消失量的鬼魂”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch10.html" href="vol01_ch10.html"><span>10. 【幕间悖论】加百列号角：有限体积为何需要无限油漆？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch11.html" href="vol01_ch11.html"><span>11. 【跨界深潜·物理】微积分与宇宙发条：开普勒定律、引力与拉普拉斯妖</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第二卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol02_ch01.html" href="vol02_ch01.html"><span>1. 柯西与魏尔斯特拉斯的铁笼：极限严格化如何驱逐无穷小幽灵</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch02.html" href="vol02_ch02.html"><span>2. 泰勒展开：局部蕴含全局——用加减乘除克隆弯曲世界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch03.html" href="vol02_ch03.html"><span>3. 常微分方程与相空间：从单摆、阻尼到生态周期律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch04.html" href="vol02_ch04.html"><span>4. 纳维-斯托克斯与蝴蝶效应：庞加莱、洛伦兹如何击碎确定论幻想</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch05.html" href="vol02_ch05.html"><span>5. 傅里叶分析：把世界拆成音符——从热传导僵局到频域视角</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch06.html" href="vol02_ch06.html"><span>6. 虚数不是虚幻：把一维数轴拓展成二维旋转平面的欧拉公式</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch07.html" href="vol02_ch07.html"><span>7. 柯西积分定理与黎曼曲面：为什么复平面上的可导拥有不可思议的刚性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch08.html" href="vol02_ch08.html"><span>8. 最速降线与变分法：伯努利兄弟的世纪战书与最小作用量原理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch09.html" href="vol02_ch09.html"><span>9. 病态函数与勒贝格测度：竖切不行就横切，积分大厦的彻底重建</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch10.html" href="vol02_ch10.html"><span>10. 【幕间悖论】巴拿赫-塔斯基分球悖论：一颗豌豆能否拆成两颗太阳？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch11.html" href="vol02_ch11.html"><span>11. 泛函分析：把整条函数压缩成无限维希尔伯特空间里的一个点</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch12.html" href="vol02_ch12.html"><span>12. 【幕间学派】哥廷根分析王朝：狄利克雷、黎曼与希尔伯特如何接管量子物理语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch13.html" href="vol02_ch13.html"><span>13. 【跨界深潜·物理与工程】从弦振动、不确定性原理到通信信号：分析学帝国的现代脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第三卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol03_ch01.html" href="vol03_ch01.html"><span>1. 跳出行列式算术泥潭：矩阵是空间的拉伸、挤压、旋转与基变换</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch02.html" href="vol03_ch02.html"><span>2. 特征向量与奇异值分解：剧烈变换中的不动骨架与数据降维之核</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch03.html" href="vol03_ch03.html"><span>3. 【幕间悖论】高维空间的橘子皮陷阱：为什么高维球体几乎只剩表皮？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch04.html" href="vol03_ch04.html"><span>4. 第五公设两千年悬案：高斯、罗巴切夫斯基、鲍耶与非欧几何破茧</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch05.html" href="vol03_ch05.html"><span>5. 高斯的绝妙定理：为什么折一下披萨就不耷拉，而地球仪总画不平？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch06.html" href="vol03_ch06.html"><span>6. 黎曼 1854 年就职演讲：摆脱外部三维空间，从内部测量弯曲流形</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch07.html" href="vol03_ch07.html"><span>7. 【跨界深潜·物理】引力不是超距力，而是弯曲的时空：黎曼几何如何托起广义相对论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch08.html" href="vol03_ch08.html"><span>8. 橡皮泥几何学与欧拉示性数：咖啡杯与甜甜圈在拓扑眼里为何同源</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch09.html" href="vol03_ch09.html"><span>9. 基本群、庞加莱猜想与佩雷尔曼：从绳套测洞到拒领百万美元的孤绝证明</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch10.html" href="vol03_ch10.html"><span>10. 分形与自相似：曼德勃罗为何说“英国海岸线长度是伪问题”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch11.html" href="vol03_ch11.html"><span>11. 【跨界深潜·图形与 AI】四元数旋转、微分流形与数字视觉世界的空间底座</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第四卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol04_ch01.html" href="vol04_ch01.html"><span>1. 文艺复兴方程决斗：塔尔塔利亚、卡尔达诺与被实根逼出来的虚数</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch02.html" href="vol04_ch02.html"><span>2. 五次方程为何无解？阿贝尔的寒门悲歌与伽罗瓦决斗前夜的思想革命</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch03.html" href="vol04_ch03.html"><span>3. 告别算数字，拥抱运算结构：群、环、域如何提炼宇宙的对称性语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch04.html" href="vol04_ch04.html"><span>4. 埃米·诺特的桥梁：为什么自然界每一种连续对称性必对应一条守恒律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch05.html" href="vol04_ch05.html"><span>5. 【跨界深潜·物理】李群、规范场与基本粒子动物园：对称群如何预言新粒子</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch06.html" href="vol04_ch06.html"><span>6. 素数的孤寂与秩序：从欧几里得无穷证明到少年高斯的素数密度律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch07.html" href="vol04_ch07.html"><span>7. 素数的交响乐：欧拉乘积、黎曼 ζ 函数与零点上的素数密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch08.html" href="vol04_ch08.html"><span>8. 时钟算术与费马小定理：从最无用的纯数论到现代数字护城河</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch09.html" href="vol04_ch09.html"><span>9. 【跨界深潜·信息安全】质因数分解与椭圆曲线：纯数学如何守卫每一次网络通信</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch10.html" href="vol04_ch10.html"><span>10. 用代数给高维空间拍 X 光片：同调群、贝蒂数与看不见的空洞</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch11.html" href="vol04_ch11.html"><span>11. 格罗滕迪克与“上涨的潮水”：概形如何重构代数几何大厦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch12.html" href="vol04_ch12.html"><span>12. 七年阁楼密战：怀尔斯如何以模形式与椭圆曲线终结费马大定理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch13.html" href="vol04_ch13.html"><span>13. 【幕间学派】布尔巴基秘密结社：咖啡馆公理化狂飙与“过度抽象杀死直觉”大争论</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第五卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol05_ch01.html" href="vol05_ch01.html"><span>1. 赌桌上的通信：帕斯卡、费马与分赌注难题如何给偶然性立法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch02.html" href="vol05_ch02.html"><span>2. 概率论的公理化：莫斯科学派的柯尔莫哥洛夫如何把偶然变成测度</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch03.html" href="vol05_ch03.html"><span>3. 大数定律与中心极限定理：无数杂乱随机叠加为何必然涌现钟形曲线</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch04.html" href="vol05_ch04.html"><span>4. 贝叶斯逆概率：随新证据到来动态更新主观信念的理性算法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch05.html" href="vol05_ch05.html"><span>5. 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch06.html" href="vol05_ch06.html"><span>6. 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch07.html" href="vol05_ch07.html"><span>7. 无记忆的马尔可夫链与花粉狂舞：爱因斯坦、维纳与布朗运动</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch08.html" href="vol05_ch08.html"><span>8. 锯齿噪声的微积分：伊藤清如何在“处处不可微”世界立起伊藤引理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch09.html" href="vol05_ch09.html"><span>9. 【跨界深潜·金融与经济】从复利 e、马科维茨组合到期权定价与肥尾崩盘</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch10.html" href="vol05_ch10.html"><span>10. 博弈论与机制设计：冯·诺依曼、纳什均衡、囚徒困境与激励相容</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch11.html" href="vol05_ch11.html"><span>11. 香农信息熵与汉明纠错码：把“信息”变为物理量并划定通信硬极限</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第六卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol06_ch01.html" href="vol06_ch01.html"><span>1. 柯尼斯堡七桥：欧拉如何撕掉距离尺子，发明只认连接关系的图论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch02.html" href="vol06_ch02.html"><span>2. 拉姆齐定理与埃尔德什：为什么完全的无序在足够大的系统里绝对不可能</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch03.html" href="vol06_ch03.html"><span>3. 小世界与无标度网络：六度分隔、PageRank 矩阵与系统韧性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch04.html" href="vol06_ch04.html"><span>4. 战时物流与单纯形法：康托罗维奇、丹齐格与高维多面体寻优</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch05.html" href="vol06_ch05.html"><span>5. 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch06.html" href="vol06_ch06.html"><span>6. 向近似妥协的智慧：有限元、FFT 与蒙特卡洛如何用算力破局无解方程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch07.html" href="vol06_ch07.html"><span>7. 什么是“可计算”？图灵机、丘奇演算与停机问题划出的第一道计算硬边界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch08.html" href="vol06_ch08.html"><span>8. 库克-莱文定理与 P vs NP：寻找解比验证解究竟难多少？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch09.html" href="vol06_ch09.html"><span>9. 【跨界深潜·AI 底层】深度学习的高维非凸谜题：交叉熵、损失地形与反向传播</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch10.html" href="vol06_ch10.html"><span>10. 【跨界深潜·大模型】注意力机制的几何本质：向量空间投影与压缩规律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch11.html" href="vol06_ch11.html"><span>11. 计算边界的未来：量子加速想象与物理算力的终极天花板</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第七卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol07_ch01.html" href="vol07_ch01.html"><span>1. 康托尔的天堂与孤战：对角线法如何证明“无穷大竟然分大小”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch02.html" href="vol07_ch02.html"><span>2. 第三次数学危机：罗素的一封信如何炸毁弗雷格毕生建造的逻辑地基</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch03.html" href="vol07_ch03.html"><span>3. 哲学三派百年大决裂：逻辑主义、形式主义与直觉主义的生死交锋</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch04.html" href="vol07_ch04.html"><span>4. 一阶逻辑与希尔伯特纲领：把全部数学公理化为无矛盾符号系统的雄心</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch05.html" href="vol07_ch05.html"><span>5. 哥德尔不完备定理：用数论编码自我指涉，划定人类形式理性的永恒裂缝</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch06.html" href="vol07_ch06.html"><span>6. 连续统假设与力迫法：为何有些真理在现行公理中“既不能证真也不能证伪”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch07.html" href="vol07_ch07.html"><span>7. 范畴论：艾伦伯格与麦克莱恩抽空集合元素，只用“箭头”重构数学版图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch08.html" href="vol07_ch08.html"><span>8. 米田引理、拓扑斯与函子：上帝视角如何打通代数、逻辑与函数式编程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch09.html" href="vol07_ch09.html"><span>9. 【基础悖论总览】希尔伯特无限旅馆、语义悖论与“数学是发明还是发现”</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第八卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol08_ch01.html" href="vol08_ch01.html"><span>1. 【黄金学派】哥廷根的黄昏：纳粹狂潮一夜倾覆百年灯塔与普林斯顿新火种</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch02.html" href="vol08_ch02.html"><span>2. 【黄金学派】莫斯科学派的孤岛奇迹：简陋讨论班如何迸发跨时代创造力</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch03.html" href="vol08_ch03.html"><span>3. 【黄金学派】剑桥走廊与“1729”：哈代与拉马努金跨越文明的公式直觉</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch04.html" href="vol08_ch04.html"><span>4. 【符号之脉·下】符号如何重写人类大脑：从虚数 i、Σ 到爱因斯坦求和与交换图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch05.html" href="vol08_ch05.html"><span>5. 【跨界深潜·生命与社会】图灵斑图、SIR 传染病与演化博弈：数学如何长出生命纹路</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch06.html" href="vol08_ch06.html"><span>6. 千禧年七大难题（上）：黎曼猜想与 BSD 猜想——数论皇冠上的未解悬赏</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch07.html" href="vol08_ch07.html"><span>7. 千禧年七大难题（下）：杨-米尔斯质量间隙、霍奇猜想与湍流之谜</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch08.html" href="vol08_ch08.html"><span>8. 朗兰兹纲领：数学界的罗塞塔石碑——连接数论、群表示与几何的大统一梦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch09.html" href="vol08_ch09.html"><span>9. 人类看不完的证明算不算证明？四色定理、开普勒猜想与机器验证风暴</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch10.html" href="vol08_ch10.html"><span>10. Lean 形式化与 AI 数学家：当机器成为发现定理的共同作者</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch11.html" href="vol08_ch11.html"><span>11. 终章：回应维格纳之问——为何人类脑海里的抽象之脉，能精准锁定宇宙的脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+</aside>
+<main class="main-col">
+  <div class="article-wrap">
+    <div class="chapter-meta-bar">
+      <span class="meta-pill">第一卷</span>
+      <span>约 21,795 字</span>
+      <span>预计阅读 52 分钟</span>
+    </div>
+    <article class="article-body">
+<h1>第 7 章 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战</h1>
+<h2 id="sec-01">7.1 莱比锡外交官与巴黎魔方——惠更斯门下的调和三角形与特征三角形</h2>
+
+<p><strong>1676 年 10 月 24 日</strong>，剑桥三一学院的灯火照亮了一张刚写完的拉丁文长信。</p>
+<p><strong>艾萨克·牛顿</strong>（Isaac Newton，1643—1727）正伏案给远在欧洲大陆的对手写回信。四个多月前的 <strong>1676 年 6 月 13 日</strong>，他在《前信》里大方展示过广义二项式定理，却对求切线与求面积的看家本领只字未提；而在这封注定引发世纪风暴的《后信》末尾，牛顿索性把微积分核心定理压缩成两串打乱字母次序的密码（譬如把一句话拆成 <code>6accdae13eff7i...</code> 这样的字符清单），托付英国皇家学会首任秘书<strong>亨利·奥尔登堡</strong>（Henry Oldenburg，约1619—1677）代为转递（前因详见第1卷第6章《瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟》）。</p>
+<p>那是一场科学史上罕见的错位僵局。早在 <strong>1665 至 1666 年</strong>的大瘟疫避难岁月里，牛顿已经握住了流量与流数的动力学钥匙；然而敏感多疑的性格，让他把核心手稿锁进剑桥抽屉整整十年，连回信都要用密码锁死发明日期。这封《后信》辗转海上与陆路，迟至 <strong>1677 年春</strong>才终于送抵德国汉诺威。</p>
+<p>然而牛顿万万没有想到，就在英国海峡对岸的巴黎，一个半路转行学数学的德意志外交官早已在 <strong>1675 年秋天</strong>独自撬开了同一扇大门。更棘手的是，这位年轻人铸造的不是一套只给自己看得懂的私人暗语，而是一副只要印上纸面、就能让全欧洲学者上手运转的符号引擎。</p>
+<p>他就是<strong>戈特弗里德·威廉·莱布尼茨</strong>（Gottfried Wilhelm Leibniz，1646—1716）。</p>
+<h3 id="sub-001">半路出家的外交官，以及在伦敦被泼的那盆冷水</h3>
+
+<p>莱布尼茨的数学起点，低得几乎不像一个微积分开创者。</p>
+<p><strong>1646 年 7 月 1 日</strong>，莱布尼茨出生在德意志莱比锡一个书香门第。父亲是大学道德哲学教授，在他六岁时便病逝，留下一整间屋子的古今藏书。少年莱布尼茨靠自学啃完拉丁文典籍与经院逻辑，十五岁进莱比锡大学主修哲学与法学，二十岁便拿下法学博士学位。</p>
+<p>在同一时期，他迷上了一件事：给人类所有概念编造一套字母编码，再靠类似加减乘除的机械拼装规则推出一切真理。<strong>1666 年</strong>，二十岁的莱布尼茨写就《论组合术》（<em>Dissertatio de arte combinatoria</em>），正式立下毕生执念——寻找一种<strong>通用符号语言</strong>（<em>Characteristica universalis</em>）。</p>
+<p>可当时的莱布尼茨几乎不懂任何高等数学。直到二十六岁那年，他算起平面曲线斜率与面积来，甚至还像一个刚入行的学徒。</p>
+<p>转机来自一场外交差事。<strong>1672 年 3 月</strong>，受美因茨选帝侯宫廷派遣，莱布尼茨以年轻外交官的身份奔赴巴黎。他的公开使命是向法王路易十四递交一份“远征埃及计划书”，试图把法国兵锋从莱茵河畔引向地中海东岸。政治游说很快落了空，但这趟<strong>1672 年至 1676 年</strong>长达四年的巴黎逗留，却意外把他推进了全欧洲最顶尖的数学漩涡。</p>
+<p>在巴黎，他结识了旅居法兰西科学院的荷兰科学巨匠<strong>克里斯蒂安·惠更斯</strong>（Christiaan Huygens，1629—1695）。惠更斯很快发现，眼前这位德意志年轻人反应极快，手里还在琢磨一台能直接做加减乘除的机械计算器，唯独数学根基单薄得像一张薄纸。</p>
+<p>莱布尼茨自己也曾天真地以为，凭着逻辑天赋就能轻松摘取数学桂冠。<strong>1673 年 1 月</strong>，他随美因茨使团出访伦敦，迫不及待地向英国皇家学会展示那台尚未调试妥当的步进轮机械计算器。在一次伦敦学者聚会上，他兴冲冲地向英国数学家<strong>约翰·佩尔</strong>（John Pell，1611—1685）炫耀自己刚刚摸索出的“高阶差分求和法”——把一串数字前后相减，再减一次，规律就会自然浮出水面。</p>
+<p>佩尔听完后没有喝彩，只是平静地提醒他：法国天文学家<strong>加布里埃尔·穆通</strong>（Gabriel Mouton，1618—1694）早在 <strong>1670 年</strong>出版的天文插值专著里，就已经把完全相同的差分算法公开发表了。</p>
+<p>这一句话，像一盆冰水迎头泼醒了二十六岁的莱布尼茨。</p>
+<p>他没有赖账，也没有辩解，第二天就冲进奥尔登堡的书房，把穆通 <strong>1670 年</strong>的那本拉丁文著作借出来逐页核对。看清对方确实早已做出同一结论后，莱布尼茨当场坦然承认他人先行一步，并随即写信向皇家学会呈交自己独立推导的书面说明，洗清了“暗中抄袭”的嫌疑。虽然他凭着过人学识与计算器设计，在 <strong>1673 年 4 月 9 日</strong>顺利当选英国皇家学会会士，但这趟伦敦之行给他敲响了一记警钟：</p>
+<p>光靠小聪明闭门造车，永远只是在重复前人走过的老路；要想真正站上数学巅峰，必须先啃下当时最硬的几何与无穷分析巨著。</p>
+<p>离开伦敦返回巴黎的行囊里，莱布尼茨塞进了刚刚买到的剑桥数学家<strong>艾萨克·巴罗</strong>（Isaac Barrow，1630—1677）在 <strong>1670 年</strong>出版的《几何学讲义》（<em>Lectiones Geometricae</em>）。而在巴黎的书桌上，导师惠更斯也准备好了另一份入门考验。</p>
+<h3 id="sub-002">惠更斯的测试题，与一张倒立的数学魔方</h3>
+
+<p>为了摸清这位外交官的真正成色，<strong>1672 年底</strong>，惠更斯随手在纸上写下一串无穷分数加法题，丢给莱布尼茨去算总和：</p>
+$$1 + \frac{1}{3} + \frac{1}{6} + \frac{1}{10} + \frac{1}{15} + \frac{1}{21} + \cdots = \sum_{n=1}^{\infty} \frac{2}{n(n+1)}$$
+<p>先看清这串数字长什么模样。分母 $1, 3, 6, 10, 15, 21$ 并非胡乱拼凑，它们是古希腊人最熟悉的“三角形数”——把弹珠摆成正三角形，第一层 $1$ 颗，第二层共 $1+2=3$ 颗，第三层共 $1+2+3=6$ 颗，第 $n$ 层总数就是 $\frac{n(n+1)}{2}$。惠更斯要求莱布尼茨把这些三角形数的倒数全部加到无穷远，得出一个精确答案。公式右端正是它的第 $n$ 项通式：整数 $n$ 从 $1$ 一路数到无穷大 $\infty$，求和符号 $\sum$ 负责把每一项挨个累加起来。</p>
+<p>这其实是一道在当时颇具难度的无穷级数考题。刚被佩尔泼过冷水的莱布尼茨没有硬算，他先把目光扭向了每一项分数的内部结构——怎么把一项“胖分数”拆成两个“瘦分数”相减？</p>
+<p>他很快试出了一个神奇的拆解动作：把第一项 $1$ 写成 $2\left(1 - \frac{1}{2}\right)$，第二项 $\frac{1}{3}$ 写成 $2\left(\frac{1}{2} - \frac{1}{3}\right)$，第三项 $\frac{1}{6}$ 写成 $2\left(\frac{1}{3} - \frac{1}{4}\right)$……一般地，任何一项都可以一劈为二：</p>
+$$\frac{2}{n(n+1)} = 2\left(\frac{1}{n} - \frac{1}{n+1}\right)$$
+<p>请盯住括号里的减法动作：左边是一整块难以累加的乘积分母 $\frac{2}{n(n+1)}$，右边却被拆成了前一个倒数 $\frac{1}{n}$ 减去后一个倒数 $\frac{1}{n+1}$。</p>
+<p>现在把这些拆好的一对对括号竖着排成一队，全部加起来看看会发生什么：</p>
+<ul>
+<li>第一项吐出 $2 \times \left(1 - \frac{1}{2}\right)$；</li>
+<li>第二项吐出 $2 \times \left(\frac{1}{2} - \frac{1}{3}\right)$，它的头正好吃掉上一项的尾巴 $-\frac{1}{2}$；</li>
+<li>第三项吐出 $2 \times \left(\frac{1}{3} - \frac{1}{4}\right)$，它的头接着抵消上一项的尾巴 $-\frac{1}{3}$；</li>
+<li>一路往无穷远处排下去，中间成千上万个正负分数头尾相咬、逐一抵消，就像一节节推拢合严的望远镜筒一样缩成一团。</li>
+</ul>
+<p>加到第 $N$ 项时，整条长龙只剩最开头的一片 $1$ 和最末尾的一片 $-\frac{1}{N+1}$。当 $N$ 奔向无穷大时，尾巴 $\frac{1}{N+1}$ 缩成零，于是整个无穷级数稳稳落在了数字 <strong>$2$</strong> 上！</p>
+<p>惠更斯看到解答后大为赞赏。可对莱布尼茨而言，算对数字 <code>2</code> 只是副产品，真正击中他神经的是那步<strong>“拆成相邻两项之差，累加就会自己抵消”</strong>的内部结构。</p>
+<p>带着这股好奇，莱布尼茨回到租住的巴黎公寓，干脆把前人研究整数规律的经典阵图——布莱兹·帕斯卡（Blaise Pascal，1623—1662）整理过的算术三角形（中国古代称为杨辉三角）——拿出来翻了个底朝天。在传统算术三角形里，每个数字等于它<strong>正上方</strong>左、右两数之和（比如 $1$ 和 $2$ 往下合出 $3$），越往下数字涨得越快。</p>
+<p>莱布尼茨灵机一动，倒转方向：如果最左侧一竖列不放整数 $1, 1, 1$，改放调和数列的倒数 $1, \frac{1}{2}, \frac{1}{3}, \frac{1}{4}, \frac{1}{5}\dots$，并且规定<strong>每一行相邻两数相减，得到紧挨着右边那一格的差值</strong>，会拼出一张什么样的数字表？</p>
+<p>他一笔一划算出了人类数学史上著名的<strong>莱布尼茨调和三角形</strong>（Leibniz harmonic triangle）：</p>
+<ul>
+<li>第一行：$1$</li>
+<li>第二行：$\frac{1}{2},\ \frac{1}{2}$</li>
+<li>第三行：$\frac{1}{3},\ \frac{1}{6},\ \frac{1}{3}$</li>
+<li>第四行：$\frac{1}{4},\ \frac{1}{12},\ \frac{1}{12},\ \frac{1}{4}$</li>
+<li>第五行：$\frac{1}{5},\ \frac{1}{20},\ \frac{1}{30},\ \frac{1}{20},\ \frac{1}{5}$</li>
+</ul>
+<p>不妨像玩数独一样，按两个方向仔细端详这张越来越小的分数魔方：</p>
+<p>先顺着传统的加法规则看：在帕斯卡算术三角形里，每个数是它<strong>正上方</strong>左右两数之和；在莱布尼茨调和三角形里正好倒过来——每个数等于它<strong>正下方</strong>左右两数之和！比如第二行的 $\frac{1}{2}$ 等于底下的 $\frac{1}{3} + \frac{1}{6}$，第三行的 $\frac{1}{6}$ 等于底下的 $\frac{1}{12} + \frac{1}{12}$，第四行的 $\frac{1}{12}$ 又拆成了 $\frac{1}{20} + \frac{1}{30}$。</p>
+<p>换个角度往<strong>右下方</strong>看——每一次做“相邻减法”（差分），数就往右跨一格。你看第一列的 $1$ 减去 $\frac{1}{2}$ 等于第二列的 $\frac{1}{2}$，$\frac{1}{2}$ 减去 $\frac{1}{3}$ 等于 $\frac{1}{6}$，$\frac{1}{3}$ 减去 $\frac{1}{4}$ 等于 $\frac{1}{12}$；再把第二列的 $\frac{1}{2}$ 减去 $\frac{1}{6}$，便吐出第三列顶端的 $\frac{1}{3}$！</p>
+<p>再顺着<strong>反方向</strong>看——把任意一列从上往下做“无穷加法”（求和）。因为第二列里的每一个数，原本都是第一列相邻两数的差，所以把第二列 $\frac{1}{2} + \frac{1}{6} + \frac{1}{12} + \frac{1}{20} + \cdots$ 全部加到底，中间项首尾抵消，总和正好等于第一列最顶端的那个 $1$！同样，把第三列 $\frac{1}{3} + \frac{1}{12} + \frac{1}{30} + \frac{1}{60} + \cdots$ 加到无穷远，总和又分毫不差地缩回第二列最顶端的 $\frac{1}{2}$！</p>
+<p>那一晚，二十七岁的莱布尼茨在油灯下紧盯着这张三角形，大脑突然打通了一条别人从未在离散表格里看重的黄金法则：<strong>“求相邻两项之差”和“把无数项加总起来”，根本不是两件不相干的手艺，它们是一正一反、彼此互逆的一对操作！</strong></p>
+<p>只要你手里有一张已知各阶差值的表，往左累加一步就能求总和；只要你手里有一列总和表，往右求差一步就能榨出变化率。</p>
+<p>可是，这些规规矩矩排在表格里的分数组，毕竟只是一个个跳着走的离散数字。它们和纸上那些弯弯曲曲的连续曲线、以及困扰整个 17 世纪几何学家的“斜率”和“面积”问题，到底怎么才能连上线？</p>
+<h3 id="sub-003">帕斯卡扇面里的闪电：被错过的那座三角形桥梁</h3>
+
+<p>答案就藏在巴黎皇家图书馆与私人手稿柜里。<strong>1673 年至 1674 年</strong>，莱布尼茨一头扎进了前人的几何遗产。在巴黎研读从伦敦带回的巴罗《几何学讲义》时，他发现巴罗早已画出了切线与坐标增量构成的微小直角三角形（后因详见第1卷第8章《微积分基本定理：斜率与面积竟然互为逆运算》）；紧接着，他又在巴黎翻出了法国天才<strong>布莱兹·帕斯卡</strong>（Blaise Pascal，1623—1662）生前化名阿莫斯·德通维尔（<em>Amos Dettonville</em>）于 <strong>1659 年</strong>发表的小册子——《四分之一圆正弦论》（<em>Traité des sinus du quart de cercle</em>）。</p>
+<p>帕斯卡那篇论文原本只想算一件很具体的事：在四分之一圆弧上，每一段小弧长乘以它离水平轴的高度，全部加起来等于多少？在没有微积分的年代，正弦弧长曲曲折折，直接乘起来简直无从下手。</p>
+<p>帕斯卡想出了一个巧妙的几何代换。他在圆弧上切下一段小到几乎贴平直线的小圆弧，以这段微小的弧段斜边 $\Delta s$、一条极短的水平边 $\Delta x$ 和一条极短的竖直边 $\Delta y$，围成了一个几乎看不见的微型直角三角形。然后，他把这个小直角三角形和整座四分之一圆的大直角三角形（以圆心到圆周的半径 $R$ 为斜边，纵坐标高度 $y$ 与横坐标底边为直角边）摆在一起做相似三角形比较。</p>
+<p>结果神奇的一幕出现了：由于圆的半径天然垂直于圆周切线，大小两个直角三角形的锐角完全相等！根据相似三角形对应边成比例，微弧长与圆半径的比值，竟然恰好等于水平小步长与纵坐标高度的比值，交叉相乘便写成：</p>
+$$y \cdot \Delta s = R \cdot \Delta x$$
+<p>对照这个式子，每个几何零件都清楚明白：左边的 $y$ 是圆弧某一点离水平轴的高度，$\Delta s$ 是紧贴圆弧切下的一小段弧长；右边的 $R$ 是整只圆固定不变的半径，$\Delta x$ 则是微弧段在水平轴底下的投影步长。只凭这一记相似三角形交叉相乘，原本弯弯曲曲、极其难算的“高度乘微弧长”，转眼被替换成了笔直好算的“常数半径乘以水平一小段”。把所有小片积攒下来，不过是一根直尺就能量出的线段长度！</p>
+<p>就在莱布尼茨读到这一页的瞬间，他日后无数次向友人回忆的那道“突然降临的闪电”击中了他。</p>
+<p>帕斯卡在 <strong>1659 年</strong>写完那几段之后，竟像在矿洞口捡起一粒金沙便转身收工一样，满足于算完四分之一圆就收了笔！他压根没有意识到自己手里攥着一把能打开全宇宙所有曲线的万能钥匙。</p>
+<p>莱布尼茨却把视线从圆弧上抽了出来，拧向了一切光滑曲线的共性：<strong>圆弧上能切出一个微型直角三角形，难道抛物线、椭圆、双曲线乃至任何一条歪歪扭扭的曲线上，不能在放大镜底下切出同样的微型直角三角形吗？</strong></p>
+<p>当然能！你只要用过任何一张曲线图，把某一点附近的曲线放到足够大，弯曲弧线就会在局部变成一段笔直的小斜坡。真正让帕斯卡停在原地的，只是因为他只会把小直角三角形跟“圆心连线”做相似对比——离开了圆，就没有圆心。</p>
+<p>而莱布尼茨转而换了一个参照物：每一条曲线在任何一点上，不是都有自己的<strong>切线</strong>和垂直于切线的<strong>法线</strong>吗？把帕斯卡那个靠半径撑起来的大三角形，换成由切线、法线和坐标轴撑起来的大直角三角形，那个微小的直角三角形——莱布尼茨郑重地将它命名为<strong>特征三角形</strong>（<em>triangulum characteristicum</em>）——就能滑行到任何一条光滑曲线上！</p>
+<p>现在，把莱布尼茨脑海里正在碰撞的两块拼图推到一起，看看究竟发生了什么化学反应：</p>
+<p>第一块拼图来自惠更斯的考验与<strong>莱布尼茨调和三角形</strong>：在离散数列的世界里，把相邻两项相减叫“差分”，把各段差值累加叫“求和”，二者天生互逆；
+第二块拼图来自帕斯卡的圆弧微元与巴罗的切线讲义：在连续几何世界里，只要把曲线切得足够细，纵坐标落差与横坐标推进步长就围成特征三角形的两条直角边；于是求切线斜率变成“纵差除以横差”的比值，求曲线下面积则变成把无数条“纵高度乘横步长”的细条累加求总和！</p>
+<p>这一刻，离散算术与连续几何之间那堵隔墙应声碎裂。</p>
+<p>莱布尼茨看穿了：<strong>所谓连续曲线上的求斜率与求面积，本质上就是把“调和三角形”里那些离散的减法与加法，无限捏小到特征三角形里去重演一遍！</strong> 只要把“无限小的减法（差）”和“无限多项累加（和）”铸成算术加减号般顺手的符号，求切线与求面积这两桩折磨了人类两千年的孤立难题，就会自动合并成同一套可以机械运转的通用算法。</p>
+<p>但一个棘手的技术障碍拦在了眼前。在此之前，数学家求面积、画切线时，草稿纸上写满了冗长的拉丁文字缩写和临时字母：意大利先驱<strong>博纳文图拉·卡瓦列里</strong>（Bonaventura Cavalieri，1598—1647）与同代学者管所有细条的总和叫 <code>omn. l</code>（拉丁文 <em>omnia l</em>，“全部的线段 $l$”），求切线则要满纸画辅助线、写一长串几何比例文字。连莱布尼茨自己在 <strong>1673 年至 1675 年初</strong>的巴黎笔记里，也写满了令人眼花的 <code>omn.</code> 与文字注释，计算稍一复杂，人就会被纸面上的文字缠得团团转。</p>
+<p>要兑现他二十岁时在《论组合术》里发下的誓言——“让符号代替人类去思考”，他必须亲手铸造一套前所未有的运算符。</p>
+<p><strong>1675 年秋天</strong>，在巴黎寓所一张普普通通的草稿纸上，莱布尼茨落下了改写欧洲科学史的两笔墨迹。</p>
+<h2 id="sec-02">7.2 1675 年秋天的两张草稿纸——从 $\int$ 与 $dx$ 诞生的“思维自动驾驶仪”</h2>
+
+<p><strong>1675 年 10 月 29 日</strong>，巴黎一间灯光微黄的书房里，二十九岁的莱布尼茨正伏在手稿《解析求积法第二部分》（<em>Analyseos tetragonisticae pars secunda</em>）前反复涂改。</p>
+<p>过去两年里，他用卡瓦列里传下来的笨重缩写 <code>omn. l</code>（全部线段 $l$ 之和）做过上百次几何推演。每写一行算式，笔尖都要停下来写两遍拉丁词头，既拖慢思路，又让加法和减法的对称结构藏在字堆里看不见。就在这一天的纸页边缘，莱布尼茨写下了一句日后改变全人类科学书写的短评：“用 $\int$ 来代替 <code>omn.</code> 会非常有用，把 <code>omn. l</code> 写成 $\int l$，意思是所有这些 $l$ 的总和。”</p>
+<p>他把拉丁文“总和”（<em>Summa</em>）的第一个字母，照着十七世纪手写体的长写字母 <code>ſ</code> 上下拉直、拉长，弯成了一条修长优雅的斜钩：<strong>$\int$</strong>。</p>
+<h3 id="sub-004">两周试错：从 $\frac{x}{d}$ 到 $dx$ 的自我纠偏</h3>
+
+<p>有趣的是，天才造字也不是一笔就到位的。</p>
+<p>就在创造积分号 $\int$ 的同一天，莱布尼茨尝试用这个新符号核算最简单的三角形面积，写下了 $\int y\,dy = \frac{y^2}{2}$ 这类早期算式。</p>
+<p>为什么把一根随高度线性拉长的线段 $y$ 累加起来，恰好等于 $\frac{y^2}{2}$？画在纸上不过是个直角三角形：底边随 $y$ 从 $0$ 走到 $y$，每一处竖直高度也恰好等于 $y$，底乘高折半的面积正是 $\frac{y^2}{2}$！更令他振奋的是反向验算：让 $y$ 往前再跨微元 $dy$，面积平方增加的落差是 $(y+dy)^2 - y^2 = 2y\,dy + (dy)^2$，折半后丢掉极小的高次方尾巴 $(dy)^2$，剩下的微元增量不多不少正好退回 $y\,dy$——求和与求差再次完美互锁！</p>
+<p>紧接着，莱布尼茨开始思考 $\int$ 的反向动作：既然求总和 $\int$ 会把一维线段“升维”拼成二维面积，那么反过来把整体切碎、求微小差分的符号，是不是应该像除法一样把维度“降下来”？于是他在 <strong>1675 年 10 月 29 日</strong>的手稿里试探性地把“求差”写成分式模样：$\frac{x}{d}$。</p>
+<p>仅仅过了十三天，莱布尼茨就发现了这招的毛病。到了 <strong>1675 年 11 月 11 日</strong>，他在续篇《反切线方法举例》（<em>Methodi tangentium inversae exempla</em>）中大笔一挥，划掉了让人误以为在除以字母 $d$ 的怪写法 $\frac{x}{d}$。到了 <strong>11 月 21 日</strong>的笔记里，他敲定了沿用至今的配对格式：拿拉丁文“差分”（<em>differentia</em>）的首字母 $d$ 直接当成前缀，贴在变量前面写成 <strong>$dx$</strong> 和 <strong>$dy$</strong>；随后把代表窄长条宽度的 $dx$，稳稳配在积分号 $\int$ 引领的表达式末尾——</p>
+$$\int y\,dx$$
+<p>用最朴素的眼光看清这三个字符构成的微型机器：拉长字母 $\int$ 是一把抓手，专管把所有窄条加起来；中间的 $y$ 是每个竖直细条高度；末尾的 $dx$ 则是横轴上微乎其微的小宽度。高度乘宽度是一块窄矩形面积，前面挂着 $\int$ 就代表“把它们从头到尾一格格攒成整块面积”。左右量纲严丝合缝，哪怕光用眼睛扫一眼，都不会把长度和面积混成一锅粥。</p>
+<p>这套看似只是换了几个字母的简写，究竟在人脑里触发了什么奇迹？</p>
+<p><strong>1678 年 5 月</strong>，莱布尼茨在写给德意志数学家兼欧洲硬瓷发明先驱<strong>埃伦弗里德·瓦尔特·冯·契恩豪斯</strong>（Ehrenfried Walther von Tschirnhaus，1651—1708）的一封名信里，道破了符号演算的秘密。<strong>1684 年</strong>，他又在哲学名篇里将这套本领正式命名为<strong>盲思</strong>（<em>Cogitatio caeca</em>）。</p>
+<p>在 <strong>1675 年</strong>之前，哪怕面对一道稍显复杂的逆切线难题，数学家也要先在纸上画满辅助圆、次切距和法线，再写二十行拉丁散文逐段比对比例；一旦曲线次数升高，几何想象随之过载。莱布尼茨向契恩豪斯点明：生物大脑的工作桌面极小（前因详见第1卷第4章《【符号之脉·上】零、等号与代数符号革命：思维加速器的诞生》），绝不可能在每一秒都在脑海里画清高次几何图。好的符号系统就像飞机驾驶舱里的<strong>自动驾驶仪</strong>：你只需要在起飞前设好规则、在终点处核对航向，中间几十步冗长的加减消去与替换，大可放心“闭上几何想象的眼睛”，仅仅依靠字母与线条本身的排列规则机械地往下搬运！</p>
+<h3 id="sub-005">拆解双联大图：这台符号引擎怎样代替大脑运转</h3>
+
+<p>对照下面这幅双联机械图，莱布尼茨这套“思维自动驾驶仪”的内部结构一目了然：</p>
+<figure class="book-figure"><img src="assets/vol01_ch07_leibniz_differential_triangle.webp" alt="莱布尼茨差分台阶、特征三角形与链式齿轮引擎" loading="lazy" decoding="async" /><figcaption>莱布尼茨差分台阶、特征三角形与链式齿轮引擎</figcaption></figure>
+<p><strong>扭转视角：从光滑曲线退回离散台阶。</strong></p>
+<p>先看左侧面板 ①（<strong>差分台阶与特征三角形</strong>）的下半部分。直面一条平滑弯曲的蓝色曲线时，人脑往往无从下手——既没有直边，斜率又每时每刻在变。莱布尼茨的切入方式极其朴实：先别管曲线有多光滑，老老实实把它切回一格一格的“楼梯台阶”！</p>
+<p>沿着横轴，每次固定向右跨出一小步有限距离 $\Delta x$（图中黑色虚线底边），曲线上的黑点就会跟着往上攀升一级垂直台阶，高度增加量分别记为第一级的 $\Delta y_1$、第二级的 $\Delta y_2$、第三级的 $\Delta y_3$（图中三段竖直绿色实线）。这样一来，令人头晕的弯曲斜率，在每级台阶上暂时退化成了小学生都会算的“上升高度除以跨出步长”。</p>
+<p><strong>望远镜消项：差分与求和天生互逆。</strong></p>
+<p>再盯紧左图右侧（横坐标大约 $3.05$ 处）那根由三块深浅不同的绿色竖条上下拼成的长柱。把这三段竖直台阶高度 $\Delta y_1, \Delta y_2, \Delta y_3$ 首尾相接叠在一起总共有多高？不必知道每段具体多长，只要瞄一眼最底端和最顶端——第一级的楼顶恰好就是第二级的地板，第二级的楼顶又严丝合缝贴着第三级的地板！</p>
+<p>写进算式里，这层结构透明得像一块水晶：</p>
+$$\sum_{i=1}^{n} \Delta y_i = (y_1 - y_0) + (y_2 - y_1) + \cdots + (y_n - y_{n-1}) = y_n - y_0$$
+<p>逐个拆解这里的记号：左边的求和号 $\sum$ 指挥我们把第 $1$ 级到第 $n$ 级台阶落差 $\Delta y_i$ 全部加起来；中间把每个 $\Delta y_i$ 还原成“本级终点高度 $y_i$ 减去前级高度 $y_{i-1}$”；于是上一括号末尾的 $+y_1$ 和下一括号开头的 $-y_1$ 逐一相消，中间全部台阶身高互相吞吃干净，等号最右边只留下终极终点高度 $y_n$ 减去初始起点高度 $y_0$！</p>
+<p>这一层关系紧扣住全章最核心的因果铁律：<strong>求差（把高度拆成台阶 $\Delta y$）与求和（把台阶重新叠回总高度 $\sum$），根本就是同一枚硬币的正面和反面。</strong> 莱布尼茨正是从上一节的“调和三角形”里先看透了这层离散规律，才敢大步跨进连续曲线的世界。</p>
+<p><strong>无限捏小步长：把曲率拉直为特征三角形。</strong></p>
+<p>离散台阶虽然好懂，毕竟带着锯齿，贴不准真正的曲线坡度。把目光顺着蓝色曲线往右上方推，落在那个红点标出的<strong>微元放大区 $P$</strong> 上，再沿着虚线箭头看进左上角那只红色边框放大镜——<strong>特征三角形（步长趋零的极限）</strong>。</p>
+<p>当横轴步长 $\Delta x$ 被越捏越小、一直缩到几乎消失的微元尺度时，原本弯曲的一段曲线在极度放大下变成了一段笔直的小斜坡！此刻，直角三角形三条边换上了莱布尼茨的新名字：底边是微小水平步长 <strong>$dx$</strong>，竖边是微小垂直跃升 <strong>$dy$</strong>，紧贴曲线斜边的一小段微弧长是 <strong>$ds$</strong>。于是古老的勾股定理就在这个微观直角三角形里无缝复活：</p>
+$$ds^2 = dx^2 + dy^2$$
+<p>逐项看懂这个微元几何式：左边的 $ds^2$ 是微弧长斜边的平方；右边 $dx^2$ 与 $dy^2$ 分别是横、竖两条极小直角边长的平方。由于曲线在放大镜下已经拉直成切线斜坡，这条切线到底有多陡，不再需要费劲去画辅助圆或凑重根，直接用竖边除以横边就落袋为安：<strong>$\frac{dy}{dx}$</strong>！而前面刚推出来的望远镜消项规则，把离散求和 $\sum$ 换成长长的 $\int$、把离散台阶 $\Delta y$ 换成微元增量 $dy$，同样毫发无损地保留了下来：把起点到终点之间所有的微元落差累积起来，照样精确还原出整体净增量。</p>
+<p><strong>齿轮卡扣串联：莱布尼茨记号凭什么“自己走路”？</strong></p>
+<p>读到这儿，最尖锐的问题来了：<strong>艾萨克·牛顿</strong>（Isaac Newton，1643—1727）早先的流数术同样能算切线、同样能求面积，凭什么后世偏偏是莱布尼茨的 $\frac{dy}{dx}$ 风行欧洲、把牛顿的圆点记号 $\dot{y}$ 甩在后面？</p>
+<p>视线移向双联图的<strong>右侧面板 ②（记号即算力：链式法则齿轮传力 vs 牛顿点记号与诚实边界）</strong>，答案全藏在顶部那张蓝色框里的三枚啮合齿轮中！</p>
+<p>设想一个连锁传动装置：输入手轮 $x$ 微微拧动一丁点微扰 $dx$，通过传动比 $\frac{du}{dx} = 3$ 带动中间齿轮 $u$ 转动（产生微扰 $du$），中间齿轮再通过第二级传动比 $\frac{dy}{du} = 2$ 推动输出齿轮 $y$（产生最终输出微扰 $dy$）。现在问你：输入 $x$ 轻轻挪动一格，最终输出 $y$ 跟着挪动几格？</p>
+<p>用莱布尼茨的写法，不必在脑海里反复倒腾，只要把两级传动比按头尾接口一摆，中间变量 $du$ 就像一枚卡扣，自动把上下两段链条扣在了一起：</p>
+$$\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx} = 2 \times 3 = 6$$
+<p>对照每个符号的物理意义：左端 $\frac{dy}{dx}$ 是整串齿轮的总传动倍率；右边第二个分式 $\frac{du}{dx} = 3$ 度量第一级“$x$ 撬动 $u$”的放大倍数，第一个分式 $\frac{dy}{du} = 2$ 度量第二级“$u$ 撬动 $y$”的放大倍数。总倍率自然等于两级倍率相乘 $2 \times 3 = 6$！视觉上还有一层极强的驱动力：右式分子分母上下两处都写着相同的 $du$，眼睛刚扫过去，手上的笔不用多想就会顺势把它们“约分”接通。</p>
+<p>再看另一项让十八世纪物理学家如痴如狂的“分离变量”绝技。很多自然规律写成微分方程后，长成 $\frac{dy}{dx} = \frac{g(x)}{f(y)}$ 的模样——左边混着两个变量的变化率，右边是分开的两串函数。放在莱布尼茨手里，学者们甚至敢大摇大摆地把分母里的 $dx$ 乘到等号右边、把 $f(y)$ 乘到等号左边，接着在等式左右两边各挂上一枚 $\int$：</p>
+$$\int f(y)\,dy = \int g(x)\,dx$$
+<p>看看这行操作在形式上干了什么：左边把只跟 $y$ 有关的函数 $f(y)$ 和微元步长 $dy$ 锁在一起求和；右边把只跟 $x$ 有关的函数 $g(x)$ 和微元步长 $dx$ 锁在一起求和；原本纠缠在一起的变化率方程，转眼被符号左右拆解成了两道彼此独立的普通求积题！</p>
+<p>试着拿一只日常圆圈做个三秒检验。从几何常识就知道，半径为 $R$ 的圆在任意一点 $(x, y)$ 处，切线方向垂直于半径，所以斜率满足方程 $\frac{dy}{dx} = -\frac{x}{y}$。若放在古代几何学里，从一条未知的切线斜率规则倒推整条曲线形状，必须靠高超的几何辅助线天赋才能猜中；可一旦套上上面这台分离变量自动机，两行搬砖动作便给出答案：先交叉乘成 $y\,dy = -x\,dx$，再左右同时挂上 $\int$ 套进前面算过的 $\int y\,dy = \frac{y^2}{2}$，当场吐出 $\frac{y^2}{2} = -\frac{x^2}{2} + C$，两边同乘 $2$ 移项便是圆方程 $x^2 + y^2 = 2C$！整场推理甚至没画半笔圆弧，全凭符号卡扣自动咬合收工。</p>
+<p>现在回头对比右图左下角那只琥珀色框里的<strong>牛顿流数记号的困局</strong>。牛顿偏偏用力学时间做底色，把变量变化率写成脑门顶着小黑点的 $\dot{y}$、$\ddot{y}$（其实连这套圆点符号本身，牛顿也要等到 <strong>1691 至 1692 年</strong>才定型）。因为点记号把“绝对时间 $t$”藏进了隐形分母里，纸面上压根看不出谁在驱动谁：遇到多级中间变量 $u$ 时，你找不到可以首尾相咬的卡扣接口；想表达“$y$ 对 $x$ 的变化率”，只能勉强写成比值 $\frac{\dot{y}}{\dot{x}}$。一旦需要把这枚比值再求一次变化率，或者在十几个变量之间反复换元，圆点记号既没有显式的微元步长 $dx$ 可供约分拼接，又无法在积分时标出到底沿着哪根坐标轴累加。面对多变量偏微分方程和变分积分，牛顿记号几乎束手无策。</p>
+<h3 id="sub-006">矩形拼图里的乘积法则，以及暗藏其中的危机边界</h3>
+
+<p>在 <strong>1675 年 11 月</strong>的那几份巴黎手稿里，莱布尼茨不仅确立了 $dx$ 与 $\int$ 的写法，还用同样直观的几何拼图，顺手破译了一道曾经把无数微积分初学者绊倒的规律——<strong>两个变化量乘积的微分究竟怎么算？</strong></p>
+<p>早期不少数学家都曾生出天真的错觉，连莱布尼茨起初试算时也差点踩坑。既然和微分等于微分相加（$d(u+v) = du + dv$），那乘积微分是不是也等于微分直接相乘（$d(uv) = du \cdot dv$）？</p>
+<p>只要在纸上画一只矩形，这个错觉便不攻自破。</p>
+<p>拿一张宽为 $u$、高为 $v$ 的矩形纸片，它的面积就是乘积 $uv$。现在让宽度往右悄悄伸长一小截 $du$，同时让高度往上悄悄拔高一小截 $dv$。请问这整张纸片一共多出了几块新面积？</p>
+<p>绕着原矩形的右上边缘数一数，不多不少一共长出了三块贴边：
+- 右侧多出一条宽为 $du$、高为 $v$ 的细长竖条，面积是 $v\,du$；
+- 顶部多出一条宽为 $u$、高为 $dv$ 的细长横条，面积是 $u\,dv$；
+- 最右上角还藏着一块宽为 $du$、高为 $dv$ 的极小方块，面积是 $du\,dv$。</p>
+<p>现在对比这三块新面积的体量！假如边长 $u$ 和 $v$ 都是 $1$ 米左右，而微元步长 $du$ 和 $dv$ 各自只有百万分之一米（$10^{-6}$），那么两条贴边 $u\,dv$ 与 $v\,du$ 的面积是百万分之一平方米（$10^{-6}$）；可右上角那颗小方粒 $du\,dv$ 的面积只有<strong>一万亿分之一</strong>平方米（$10^{-12}$），比两条细边还要小整整一百万倍！当步长继续无限趋近于零时，这颗二阶微元碎屑微弱到可以略去，于是整块矩形面积的真实增量干净利落地收敛成<strong>乘积法则</strong>：</p>
+$$d(uv) = u\,dv + v\,du$$
+<p>再逐项认清每个零件：左边的 $d(uv)$ 代表宽和高同时微调后总面积的一阶微弱变化；右边第一项 $u\,dv$ 是顶边横条的面积增量（宽不动、高微增），第二项 $v\,du$ 是右边竖条的面积增量（高不动、宽微增）。</p>
+<p>更妙的是，只要在这行公式左右两边同时套上一枚拉长的积分号 $\int$，由于求和号和差分号天生相互抵消，左边还原为整张完整矩形面积 $uv$，右侧只剩两块长条积分相加——把其中一项移到等号对面，大学高数课上专门用来啃硬骨头的<strong>分部积分法</strong>便顺理成章地浮现出来：</p>
+$$\int u\,dv = uv - \int v\,du$$
+<p>看看这行换位魔法在几何上干了什么：整只大矩形 $uv$ 的面积，减去你手里容易拼凑的那半片条带总和 $\int v\,du$，剩下的正好就是你想求却不好硬算的另一半条带总和 $\int u\,dv$！从矩形拼图到乘积法则，再到分部积分，一整条链子不用死记硬背半个字，全靠符号和几何块面严丝合缝地推完。</p>
+<p>然而，享用莱布尼茨符号“自动代劳”的便利时，还得看清双联图右下角那只红色虚线框里的<strong>诚实边界警示</strong>：</p>
+<p>莱布尼茨记号之所以在一维世界里表现得跟真分数一模一样，仅仅是因为切线把一维曲线在局部压缩成了直线，使极限比值恰好和实数除法服从同样的乘法规律；<strong>$\frac{dy}{dx}$ 的本质依然是一个整体极限算子，绝不是可以随便拆开乱约分的普通分数！</strong> 一旦踏入多变量纠缠的高维空间，或者追问刚才被随手扔掉的微小碎块 $du\,dv$ 究竟“是不是真正的零”，这台顺滑的符号引擎就会发出刺耳的摩擦声。</p>
+<p>不过在 <strong>1675 年</strong>的巴黎与随后九年的沉潜岁月里，莱布尼茨还没有时间去解决这些形而上学的隐患。<strong>1676 年 10 月</strong>离开巴黎途经伦敦返德之后，这位天才外交官整整憋足了九年，终于准备在自己参与创办的一份德国新刊物上，向全欧洲投下一枚短短几页纸的学术炸弹。</p>
+<h2 id="sec-03">7.3 六页天书与巴塞尔破译组——1684 年首刊如何引爆欧陆符号狂飙</h2>
+
+<p><strong>1684 年 10 月</strong>，在德国莱比锡印刷发行的一份拉丁文学术月刊上，刊登了一篇连标题带正文加起来总共只有六七页纸的短文。</p>
+<p>这份杂志名叫《博学者学报》（<em>Acta Eruditorum</em>），两年前刚由莱布尼茨等一批德意志学者联合创办。这篇由莱布尼茨亲自署名的文章，取了一个长得出奇的标题：《一种求极大值与极小值以及切线的新方法，它既不受分式也不受无理量的阻碍，并附有一种奇特的演算》（<em>Nova methodus pro maximis et minimis...</em>）。</p>
+<p>人类历史上<strong>第一篇公开发表的微积分论文</strong>，就这样以不到七页的篇幅悄然面世。</p>
+<p>然而，当全欧洲期待已久的学者们兴冲冲拆开这期杂志时，读完之后大多只剩下一头雾水。这篇足以改写数学史的文章，甚至更像一份用暗号写成的高级说明书。</p>
+<h3 id="sub-007">只有法则、没有证明的“天书”</h3>
+
+<p>莱布尼茨究竟在 <strong>1684 年</strong>这短短六七页里写了什么？</p>
+<p>他极其干脆地列出了几条微分运算法则：常数的微分为零（$da = 0$）；和差法则（$d(x \pm v) = dx \pm dv$）；乘积法则（$d(xv) = x\,dv + v\,dx$）；分式求导法则；连带把分数次幂和负指数幂（$d(x^a) = a x^{a-1}\,dx$）统统囊括进来，一举攻克了过去卡死<strong>皮埃尔·德·费马</strong>（Pierre de Fermat，1607—1665）与<strong>勒内·笛卡尔</strong>（René Descartes，1596—1650）的无理根式障碍。</p>
+<p>紧接着，他把极值条件干脆地写成“微分为零”（$dv = 0$），把拐点条件写成二阶微分为零（$d\,dv = 0$），然后一口气演示了这套符号怎样两三行就推导出<strong>威理博·斯涅尔</strong>（Willebrord Snellius，1580—1626）的光学折射定律。</p>
+<p>回想当年笛卡尔与费马为了求出光线穿过水面的最优折线，各自算得筋疲力尽（前因详见第1卷第5章《笛卡尔坐标系与费马轨迹：给几何装上代数引擎》），卡脖子的正是那两项套着平方根的路径长度。而在莱布尼茨 <strong>1684 年</strong>这篇短文里，只需设光线从空气中高度为 $a$ 的一点出发、在分界面水平距离 $x$ 处折射入水下深度为 $b$ 的目标点（总水平跨度为 $c$），两条介质里的总耗时 $T$ 写成带根号的加法算式后，直接动用根式微分法则令 $dT = 0$：</p>
+$$d\!\left(\frac{\sqrt{x^2 + a^2}}{v_1} + \frac{\sqrt{(c-x)^2 + b^2}}{v_2}\right) = \left(\frac{x}{v_1\sqrt{x^2+a^2}} - \frac{c-x}{v_2\sqrt{(c-x)^2+b^2}}\right)dx = 0$$
+<p>逐个拆开这个式子的零件：$v_1$ 与 $v_2$ 是光在空气与水中的传播速度；两个根号分母分别是入射光线与折射光线的斜边长度；括弧里的分数 $\frac{x}{\sqrt{x^2+a^2}}$ 恰好是入射角正弦 $\sin\theta_1$，另一项则是折射角正弦 $\sin\theta_2$！由于水平偏移步长 $dx$ 任意微调总时间增量都须为零，括号里一减便得出 $\frac{\sin\theta_1}{v_1} = \frac{\sin\theta_2}{v_2}$——千古光学定律，竟然在符号自动机上只花了两行纸！</p>
+<p>至于读者最迫切想问的问题——<strong>这些法则到底是怎么证明出来的？$dx$ 究竟算一个非零小线段，还是一种根本不存在的幽灵？</strong></p>
+<p>莱布尼茨在正文里一字未提！不仅省略了全部推导细节，连他自己早年赖以顿悟的“特征三角形”也只用几句含糊措辞一笔带过。雪上加霜的是，莱比锡排字工匠完全看不懂这堆古怪的 $dx$ 和 $dv$，在印刷排版时印错了好几个正负号与字母下标。直到两年后的 <strong>1686 年 6 月</strong>，莱布尼茨才在同一份《博学者学报》上补发第二篇论文《论隐蔽的几何与不可分量及无穷的分析》（<em>De geometria recondita</em>），第一次将积分符号 $\int$ 正式送进铅字印刷机，在公开出版物里把求导与积分真正对接起来。</p>
+<p>难怪整整十年以后，亲手把这套方法发扬光大的瑞士数学家还会苦笑着吐槽：<strong>1684 年</strong>那篇首刊论文，“与其说是解释，倒不如说是一道谜语”。</p>
+<p>偏偏在这片混沌之中，莱布尼茨故意留下的那套“机械语法”，遇到了一对天生擅长破译密码的瑞士亲兄弟。</p>
+<h3 id="sub-008">巴塞尔的破译兄弟与“积分学”的正式得名</h3>
+
+<p>远在莱茵河上游的瑞士巴塞尔，居住着二十九岁的数学青年学者<strong>雅各布·伯努利</strong>（Jakob Bernoulli，1655—1705），以及他小十二岁、才华同样锋利却脾气火爆的弟弟<strong>约翰·伯努利</strong>（Johann Bernoulli，1667—1748）。</p>
+<p>当 <strong>1684 年</strong>这期《博学者学报》传到巴塞尔时，哥俩立刻被那几页充满错字却威力锋利的算式震住了。没有推导过程？不要紧！<strong>1687 年</strong>，雅各布提笔给莱布尼茨寄出一封长信，请求这位德国发明人指点迷津。可当时莱布尼茨正奉汉诺威公爵之命，在 <strong>1687 年至 1690 年</strong>间奔波于德国、奥地利与意大利各地档案库考证王室家谱，信件迟迟没能及时回复。</p>
+<p>巴塞尔兄弟索性关起门来，把那六七页“天书”当成密码本逐字逆向破解。凭借过人的代数嗅觉，雅各布与约翰硬是从零散的算例与残缺符号里，反推出了整座微积分的底层运作机制。</p>
+<p>机器一旦看懂图纸，火力全开。<strong>1690 年 5 月</strong>，雅各布·伯努利在《博学者学报》发表论文，用莱布尼茨符号漂亮解出惠更斯提出已久的<strong>等时线</strong>（Isochrone）难题，并在这篇论文中第一次正式创造出 <strong><code>calculus integralis</code></strong>（<strong>积分学</strong>）这个响亮名称——在此之前，莱布尼茨一直谦逊地管它叫“求和学”（<em>calculus summatorius</em>）。</p>
+<p>紧接着在同一年，雅各布向全欧洲数学界抛出了一道流传数百年的物理凶题：<strong>一条两端固定、只受自身重力下垂的均匀铁链（悬链线），在自然静止时到底弯成什么形状？</strong></p>
+<p>早年<strong>伽利略</strong>（Galileo Galilei，1564—1642）凭直觉猜过，悬链线大概跟抛物线差不多；可半个世纪来没人能用古希腊纯几何证明或推翻它。到 <strong>1691 年</strong>，《博学者学报》几乎同时收到了三份一模一样的完美解答——分别来自老导师惠更斯、发明者莱布尼茨，以及年仅二十四岁的约翰·伯努利！</p>
+<p>为什么偏偏是他们解开了伽利略留下的百年死结？把视线切回链条最低点起算的一小段铁链，看看微元引擎怎么发威：悬链线上任何一点都要扛住下方所有链环朝下的重力（正比于这段铁链弧长 $s$），同时还要抵住最低点传过来的恒定水平拉力 $a$。受力平衡逼着链条斜率满足 $\frac{dy}{dx} = \frac{s}{a}$。换作老派几何学家，面对弧长 $s$ 缠在方程里束手无策；约翰·伯努利却反手掏出莱布尼茨的特征三角形公式 $ds^2 = dx^2 + dy^2$，顺手把斜率代进去消掉弧长与微元，几步化简就通过积分压出了全新的超越曲线——双曲余弦 $\cosh$，推翻了伽利略的抛物线猜想。</p>
+<p>那一战震动了全欧洲的旧派几何学家。过去靠尺规画辅助线绞尽脑汁几十年都拿不下的力学曲线，在莱布尼茨符号与伯努利兄弟手里，竟变成了半张草稿纸就能走通的常规作业。五年后的 <strong>1696 年</strong>，信心爆棚的约翰·伯努利更是用这份符号重炮向全欧发出一份战书，直接逼出了人类变分法帝国（后果详见第2卷第8章《最速降线与变分法：伯努利兄弟的世纪战书与最小作用量原理》）。</p>
+<h3 id="sub-009">300 里弗尔买断的教科书：洛必达法则背后的商业契约</h3>
+
+<p>好算法要真正席卷整个大陆，光靠少数天才在期刊上打擂台还不够，它需要一本能让普通大学高年级生读得懂的教科书。</p>
+<p>历史在 <strong>1691 年底</strong>的巴黎，安排了一场堪称科学史上最奇特的知识交易。</p>
+<p>当时二十四岁的约翰·伯努利风华正茂地来到巴黎社交沙龙。在那里，他结识了法国军官出身的富豪贵族兼数学发烧友——<strong>纪尧姆·德·洛必达</strong>（Guillaume de l'Hôpital，1661—1704）侯爵。洛必达听完这位瑞士青年现场演示的几招新微分技巧后惊为天人，当即重金聘请约翰担任私人导师，先后在巴黎府邸和乡间庄园连讲数月，教得极其细致。</p>
+<p>约翰离开法国后，渴求前沿知识又想在学界立传的洛必达提出了一个罕见的买断方案。<strong>1694 年</strong>，洛必达给约翰·伯努利寄去一纸协议：我每年支付给你三百里弗尔（<em>livres</em>）的丰厚年薪（约合当时一名年轻学者极优渥的年俸），而且将来还会加码；作为交换，请你把所有关于新微积分的讲稿、新发现和未公开解法统统寄给我，同时<strong>你在有生之年不得把这些成果透露给任何第三人，由我享有独家出版权</strong>！</p>
+<p>手头并不宽裕的约翰·伯努利签了字。</p>
+<p>两年后的 <strong>1696 年</strong>，洛必达侯爵在巴黎正式出版了人类历史上<strong>第一部系统的微积分教科书</strong>——《用于理解曲线的无穷小分析》（<em>Analyse des infiniment petits pour l'intelligence des lignes courbes</em>，简称《无穷小分析》）。全书用清晰流畅的法语，手把手教读者怎么用 $dx, dy$ 求切线、求极大极小值、求拐点与曲率半径，一经问世便洛阳纸贵，迅速成为欧陆学者人人必读的红宝书。</p>
+<p>在这本教科书的第九章，记载着一条日后让全世界每一届大一新生都铭记终生的救命法则——当分子和分母同时奔向零，出现 $\frac{0}{0}$ 这种无法直接相除的尴尬比值时，干脆分别求分子和分母的微分再相除！后世数学课本顺理成章地将它命名为<strong>洛必达法则</strong>。</p>
+<p>用大白话在几何图像上看，这条法则直截了当：假设两条曲线 $f(x)$ 与 $g(x)$ 在原点 $x = a$ 处刚好同时穿过零点（高度都等于 $0$），你想比较它们凑近 $a$ 时谁大谁小。拿放大镜对着交点 $a$ 放大到特征三角形尺度，两条弯曲曲线在这一点邻近处都会拉直成两根过原点的直线斜坡——分子高度约等于斜率乘步长 $df = f'(a)\,dx$，分母高度约等于 $dg = g'(a)\,dx$。既然两边步长 $dx$ 完全相同，比值 $\frac{f(a+dx)}{g(a+dx)}$ 自然约掉 $dx$ 退化成两条切线斜率之比 $\frac{f'(a)}{g'(a)}$！当然，它也有一条清晰的界线：只有在切线斜率比值稳定收敛时才管用；若导数比值在零点附近像狂风中的弹簧一样无限剧烈震荡，法则便会失灵，原极限却仍可能安静存在。</p>
+<p>然而直到 <strong>1704 年</strong>洛必达侯爵病逝后，隐忍十年的约翰·伯努利才终于公开写信宣称：书里绝大多数精妙定理与那条著名的 $\frac{0}{0}$ 法则，全部出自当年自己卖给侯爵的私人信件与讲义！起初世人还以为伯努利贪天之功；直到二十世纪中叶，科学家在巴塞尔大学档案箱里重新翻出 <strong>1694 年</strong>约翰·伯努利寄给洛必达的原信手稿，上面清清楚楚写着那条法则的完整推导，这桩持续两百多年的版权公案才水落石出。</p>
+<p>历史有时偏偏充满反讽：正是这桩略显尴尬的商业买断协议，让一套原本散落在拉丁文期刊角落里的“谜语算子”，在短短十几年内化成了全欧洲通行的公共语言。</p>
+<h3 id="sub-010">当好记号开始“欺骗”直觉：真分数假象与三连乘陷阱</h3>
+
+<p>随着《无穷小分析》风靡全欧，一种极其诱人的错觉开始在年轻一代计算者中间蔓延：既然 $\frac{dy}{dx}$ 在链式法则里能像分数一样约掉 $du$，在分离变量里又能把 $dx$ 乘到等号对面，那是不是意味着我们可以彻底忘记极限和几何，把所有微积分符号统统当成小学分数来乘除约分？</p>
+<p>答案是一个响亮的<strong>“不”</strong>！下面这则硬核透视，将用两组硬邦邦的反例拆穿这种真分数假象。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong></span></div><div class="callout-body"><p><strong>一维分数的“甜头”与多变量循环三连乘等于 $-1$ 的暗礁</strong></p>
+<ol>
+<li>
+<p><strong>为什么一维链式法则看起来像分数乘法？</strong>
+   在单一自变量的光滑曲线链 $x \mapsto u(x) \mapsto y(u)$ 上，只要在有限微步阶段写出平均变化率，实数分式确实恒等成立：$\frac{\Delta y}{\Delta x} = \frac{\Delta y}{\Delta u} \cdot \frac{\Delta u}{\Delta x}$。当步长趋近零且各导数有限存在时，极限乘积法则忠实继承了这一乘法结构。<strong>然而只要跨进二阶导数 $\frac{d^2y}{dx^2}$，分数假象便露了馅！</strong> 如果把 $\frac{d^2y}{dx^2}$ 盲目理解为 $\frac{d(dy)}{(dx)^2}$，一旦自变量 $x$ 本身也是另一个参数 $t$ 的函数（例如参数方程），对商 $\frac{dy}{dx}$ 应用商法则其实会得到：
+   $$\frac{d}{dx}\left(\frac{dy}{dx}\right) = \frac{d^2y \cdot dx - dy \cdot d^2x}{(dx)^3}$$
+   请看右边分子多出来的减项 $-dy \cdot d^2x$：这里 $d^2y$ 和 $d^2x$ 分别是 $y$ 和 $x$ 对参数 $t$ 的二阶微扰。只有当你从一开始就把 $x$ 钉死为“步长永远均匀不变”的独立自变量（即强行令 $d^2x = 0$），末尾那项才会消去，分母才侥幸缩回熟悉的 $(dx)^2$！</p>
+</li>
+<li>
+<p><strong>多变量曲面上的灾难：循环三连乘为什么等于 $-1$ 而不是 $+1$？</strong>
+   如果前一点还算隐蔽，踏进热力学与三维几何曲面 $F(x, y, z) = 0$ 后，把偏导数当真分数约分则会酿成惨案。不妨拿人类能画出的最平直的三维平面来做个口算测试：
+   $$x + y + z = 0$$
+   想象三个变量互相锁在这张斜切过原点的平直桌面上。现在我们轮流按住其中一个变量不动，去求另外两个变量互相撬动的变化率：
+   - 先把高度 $z$ 锁死（记作下标 $z$），此时 $x = -y - z$，每让 $y$ 往正方向多挪 $1$ 格，$x$ 就必须往负方向退回 $1$ 格才能留在桌面上，于是偏导数 $\left(\frac{\partial x}{\partial y}\right)_z = -1$；
+   - 再把 $x$ 锁死，同理从 $y = -z - x$ 读出 $\left(\frac{\partial y}{\partial z}\right)_x = -1$；
+   - 最后把 $y$ 锁死，从 $z = -x - y$ 读出 $\left(\frac{\partial z}{\partial x}\right)_y = -1$。
+   现在把这三个局部变化率硬生生乘在一起，看看<strong>偏导循环三连乘公式</strong>吐出了什么结果：
+   $$\left(\frac{\partial x}{\partial y}\right)_z \left(\frac{\partial y}{\partial z}\right)_x \left(\frac{\partial z}{\partial x}\right)_y = (-1) \times (-1) \times (-1) = -1$$
+   物理世界里最常撞见这个负号的地方，就是热力学里的理想气体状态方程 $PV = T$（取常数合设为 $1$）。试着按住温度 $T$ 求压强对体积的变化率 $\left(\frac{\partial P}{\partial V}\right)_T = -\frac{T}{V^2}$，再乘以定压下的 $\left(\frac{\partial V}{\partial T}\right)_P = \frac{1}{P}$ 和定容下的 $\left(\frac{\partial T}{\partial P}\right)_V = V$，三项乘积化简为 $-\frac{T}{PV} = -1$，分毫不差！
+<strong>【诚实边界声明】</strong>：如果某位习惯了“约分大法”的同学，一眼瞥见这三项里 $\partial x, \partial y, \partial z$ 在分子分母里正好成双成对出现，兴冲冲把它们全划掉，他一定会算出错误的答案 <strong><code>+1</code></strong>！
+   为什么真分数约分在这里连负号都能丢掉？把每个记号拆回几何现场就一清二楚了：第一项分母里的 $\partial y$，是<strong>沿着“锁死 $z$”的那一条桌面切痕</strong>挪动产生的位移；而第二项分子里的 $\partial y$，却是<strong>沿着“锁死 $x$”的另一条桌面切痕</strong>挪动产生的位移！它们虽然在纸上穿了同一件外衣 $\partial y$，在三维空间里根本指向两趟完全不同方向的切片行程——不同切片上的微元增量，绝对禁止跨越括号互相约分！</p>
+</li>
+</ol></div></aside>
+<p>把这一条警示牢牢刻在心里之后，我们回头看 <strong>17 世纪末至 18 世纪初</strong>的欧洲科学版图：欧陆数学家手握 $dx, dy$ 与 $\int$ 这副所向披靡的超级引擎，虽然偶有疏漏，整体却像装了火箭推进器一样狂飙突进；从巴塞尔到巴黎，微分方程和力学难题接二连三土崩瓦解。</p>
+<p>可就在同一片天空下，隔着一条狭窄的多佛尔海峡，伦敦与剑桥的学者们非但没有加入这场狂欢，眼底反而燃起了越烧越旺的怒火。</p>
+<p>当莱布尼茨的《博学者学报》与洛必达的教科书一船一船渡过英吉利海峡时，隐居在剑桥与伦敦皇家学会里的艾萨克·牛顿再也坐不住了。一场把整个欧洲科学界撕成两半、并且最终让英国数学付出整整一百年停滞代价的世纪恶战，已经拉开了枪栓。</p>
+<h2 id="sec-04">7.4 皇家学会的秘密法庭——改写欧洲数学版图百年的优先权恶战</h2>
+
+<p><strong>1676 年 10 月</strong>，结束四年巴黎外交生涯、准备返德就任汉诺威宫廷图书馆长与顾问的莱布尼茨，特意取道英国伦敦逗留了约一周时间。</p>
+<p>这段看似寻常的归国绕行，日后却被反复放大成科学史上最著名的一宗“窃案现场”。三十五年后，伦敦皇家学会的调查报告几乎把这一周描成了一次密室盗窃；然而当我们今天掀开泛黄档案逐行核对时间线，真正显露出来的，却是一出由“先得者秘藏”、“后发者抢刊”以及国家荣誉感失控共同酿成的百年悲剧。</p>
+<h3 id="sub-011">1676 年伦敦一周的真相：独立双发明的时间差</h3>
+
+<p>那年秋天在伦敦，莱布尼茨确实拜访了英国数学情报枢纽兼藏书家<strong>约翰·柯林斯</strong>（John Collins，1625—1683）。柯林斯热情接待了这位皇家学会新晋外籍会士，并大方取出一份手稿供他借阅摘抄——那是牛顿早在 <strong>1669 年</strong>写就、却始终拒绝出版的未刊短论《运用无穷多项方程的分析》（<em>De analysi</em>）。</p>
+<p>莱布尼茨在柯林斯书桌上奋笔疾书抄下不少笔记。<strong>他到底抄了些什么？</strong></p>
+<p>后世学者仔细比对当年保存至今的汉诺威手稿原本，看清了一个铁板钉钉的事实：莱布尼茨的摘录几乎全部集中在<strong>无穷幂级数展开与求根技巧</strong>上，对牛顿流数术的动力学符号架构几乎只字未抄。</p>
+<p>更无可辩驳的是绝对时间差。早在 <strong>1675 年 10 月 29 日</strong>至 <strong>11 月 21 日</strong>，莱布尼茨就在巴黎完成了 $\int$、$dx$、$dy$ 与乘积法则的完整构建——这整整早于他 <strong>1676 年 10 月</strong>在伦敦翻看柯林斯藏本<strong>一整年</strong>！至于牛顿在 <strong>1676 年 10 月 24 日</strong>写下的那封《后信》，虽然把核心流数命题藏进了两串打乱次序的拉丁字母换位密码里，信件却因邮路延误迟至 <strong>1677 年春</strong>才送进汉诺威；哪怕有人能神机妙算把乱码复原成一句话，也完全不可能在一年前就倒流时光去抄袭！</p>
+<p>现代数学史界经过对剑桥档案与汉诺威档案的交叉核勘，早已达成压倒性共识：<strong>微积分是由牛顿与莱布尼茨相互独立创立的双生发明，两人都没有剽窃对方。</strong> 牛顿于 <strong>1665 至 1666 年</strong>的大瘟疫避难期最早构造出流数术（前因详见第1卷第6章《瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟》），算力之深厚令人屏息；莱布尼茨则在 <strong>1675 年秋天</strong>独立推导出微积分算法，并于 <strong>1684 年</strong>率先公开发表，还赋予它一整套所向披靡的符号系统。</p>
+<p>本来，这应当是人类理性双峰并峙的一段佳话。灾难的火种，偏偏埋在两位巨人截然相反的性格里。</p>
+<p>牛顿极度敏感、近乎病态地厌恶公开争论。早年他与皇家学会实验主管<strong>罗伯特·胡克</strong>（Robert Hooke，1635—1703）围绕光学与引力爆发过剧烈龃龉，从此养成把重要手稿锁进箱底、哪怕憋上几十年也不肯轻易付印的习惯。直到 <strong>1693 年</strong>，牛津老教授<strong>约翰·沃利斯</strong>（John Wallis，1616—1703）在《代数学》拉丁文版里才替牛顿零星印出几段流数术与圆点记号，生怕英格兰抢先发明的功劳被欧陆学者遗忘。</p>
+<p>可此时欧陆杂志早已铺天盖地全是 $dx$ 与 $\int$。在伦敦和剑桥学者眼里，一个半路转行的德国外交官拿着别人早十几年就想出来的东西抢先印书、风光独揽，简直是天底下最难忍受的傲慢；而在莱布尼茨看来，自己辛辛苦苦公开发明算法、培育学者，一个十几年秘而不宣的人却跳出来索要所有功劳，同样不可理喻。</p>
+<p>火星终于在 <strong>1699 年</strong>引爆。</p>
+<h3 id="sub-012">1699—1715：从法蒂奥暗箭到皇家学会的“裁判兼球员”</h3>
+
+<p>第一支射向莱布尼茨的公开毒箭，甚至不是英国人射出的，而是来自一位性格孤傲的瑞士流亡学者——<strong>尼古拉·法蒂奥·德·迪利耶</strong>（Nicolas Fatio de Duillier，1664—1753）。</p>
+<p>法蒂奥早年曾与牛顿过从甚密，一度自诩为牛顿最亲近的得意门生。<strong>1699 年</strong>，当伯努利兄弟在最速降线擂台上大出风头、列出全欧顶尖数学家名单却故意漏掉法蒂奥时，恼羞成怒的法蒂奥在《最速降线几何研究》中反手放出一句狠话：真正独一无二的第一发明人只有牛顿，至于莱布尼茨，“不过是第二发明人”——他还阴沉地暗示，自己手里掌握着莱布尼茨借用牛顿手稿的蛛丝马迹！</p>
+<p>这场公开挑衅激怒了莱布尼茨。尽管当时皇家学会还试图打圆场，真正的决战在 <strong>1704 年</strong>还是失控了。那一年，六十一岁的牛顿终于打破漫长沉默，把压箱底几十年的《曲线求积论》（又译《求曲边形的面积》）附在光学名著《光学》后面正式出版，并在导言里暗示自己早年早已掌握全部流数术。次年即 <strong>1705 年</strong>，《博学者学报》登出一篇匿名书评（实为莱布尼茨本人执笔），反讽牛顿的流数无非是把莱布尼茨微分改换了一层外衣。</p>
+<p>这下捅了马蜂窝。<strong>1708 年</strong>，牛顿的狂热追随者、苏格兰数学家<strong>约翰·凯尔</strong>（John Keill，1671—1721）给皇家学会《哲学汇刊》投去一篇火药味十足的文章（最终正式印行于 <strong>1710 年</strong>），撕掉一切外交辞令，白纸黑字指控莱布尼茨<strong>窃取牛顿的流数术，只不过把名字和记号换了个马甲抢先发表</strong>。</p>
+<p>看到这行赤裸裸的盗窃指控，身为皇家学会老牌会士的莱布尼茨气得浑身发抖。<strong>1711 年</strong>，他两度致函伦敦皇家学会，要求学会严厉管束凯尔并迫使其公开道歉——他把英国皇家学会当成了一座秉公裁决的最高学术法庭。</p>
+<p>但他忘了一件致命事实：<strong>自 1703 年起坐镇皇家学会会长宝座的，正是艾萨克·牛顿本人。</strong></p>
+<p><strong>1712 年 3 月</strong>，牛顿以会长身份批准成立了一个名义上“中立公正、由多国绅士组成”的特别调查委员会，声称要翻出柯林斯与奥尔登堡的陈年通信档案彻查真相。</p>
+<p>这桩调查案随即沦为科学史上最著名的一场“裁判兼球员”丑闻。委员会成员几乎清一色是牛顿亲手挑选的铁杆门徒；调查取证的口吻、筛选信件的尺度，乃至报告正文的大段按语与结论，竟由牛顿亲自在幕后匿名修改定稿！仅仅过了一个多月，这份调查报告就在 <strong>1712 年 4 月</strong>匆匆呈交学会，并于 <strong>1713 年 1 月</strong>正式印刷出版，取名<strong>《通信集》</strong>（<em>Commercium Epistolicum</em>）。</p>
+<p>《通信集》高调宣判：牛顿才是无可争议的第一发明人，而凯尔指责莱布尼茨抄袭的做法完全无可厚非！更令人唏嘘的是，到了 <strong>1715 年</strong>，余怒未消的牛顿还亲自撰写了一篇长达五十多页的匿名书评刊登在《哲学汇刊》上，以“局外公正评判者”的口吻，把《通信集》对自己的盛赞又高调背书了一遍。</p>
+<p>请勿将这位晚年物理巨人简单脸谱化成庸俗恶棍。早年孤儿般颠沛流离的童年阴影、半生受胡克与宗教教义猜忌折磨的创伤，再加上他对流数术“自己早在 <strong>1666 年</strong>就想清却被别人抢先收割”的刻骨冤屈，逼着这位老人动用了手握的一切体制权力，誓要打赢这场名誉之战。只是谁也没料到，他赢下法庭裁决的那一天，也恰好替英国数学敲响了百年沉睡的钟声。</p>
+<h3 id="sub-013">《飞页》反击与 1716 年汉诺威的寒冬葬礼</h3>
+
+<p>面对伦敦的缺席审判，莱布尼茨与巴塞尔阵营绝不会坐以待毙。</p>
+<p><strong>1713 年 7 月</strong>，一份没有印刷社署名、只印在单张散页上的拉丁文传单在欧洲各大城市悄悄传阅。这份名叫<strong>《飞页》</strong>（<em>Charta Volans</em>）的匿名战书，正是莱布尼茨与脾气同样刚烈的<strong>约翰·伯努利</strong>联合放出的反击重炮。</p>
+<p>《飞页》先揭露了皇家学会没有听取莱布尼茨半句申辩就急匆匆定案的程序荒唐，紧接着甩出一封援引自“欧洲顶尖数学家”（实为约翰·伯努利本人）的犀利评语，一针挑破了牛顿体系最疼的技术软肋。<strong>牛顿连二阶流数（高阶导数）的计算都曾经搞混出错，甚至在 1687 年《自然哲学的数学原理》初版里连流数点记号都还没发明出来，怎么可能反过来教导莱布尼茨去造一套完整的符号引擎？</strong></p>
+<p>这记反击绝不是虚张声势，而是抓住了牛顿亲笔留下的真实破绽。在 <strong>1687 年</strong>《自然哲学的数学原理》第二卷命题十中，牛顿用几何法研究阻尼介质里的抛体轨迹时，不慎算错了幂级数展开后的二阶与三阶变化率系数关系。而约翰·伯努利及其侄子<strong>尼古拉斯·伯努利</strong>（Nikolaus Bernoulli，1687—1759）仅凭莱布尼茨的 $d$ 记号逐阶做普通微分演算，一眼就揪出了那个隐蔽的倍差错漏，逼得牛顿在 <strong>1713 年</strong>出版的第二版里悄悄抽换重写了整段论证。记号的透明度，甚至能直接充当数学严谨性的试金石。</p>
+<p>双方随后在 <strong>1713 年至 1716 年</strong>间打得天昏地暗，欧洲大陆学者一面倒站队莱布尼茨，不列颠群岛学者则集体誓死捍卫牛顿。这场被称为<strong>微积分优先权之争</strong>（Newton–Leibniz calculus priority dispute）的学术内战，很快演变成横跨英伦与欧陆的国家荣誉对决。</p>
+<p>偏偏在政治命运的棋盘上，老天爷跟莱布尼茨开了一个无比冰冷的玩笑。<strong>1714 年</strong>，雇佣莱布尼茨数十年的汉诺威选帝侯格奥尔格·路德维希，按血统顺位继承了大不列颠王位，赴伦敦登基成为英王乔治一世。莱布尼茨本以为自己能顺理成章随驾前往伦敦大展拳脚，可新王忌惮招惹牛顿这位大英科学偶像惹来政坛非议，执意下令让这位七旬老人留在汉诺威继续编纂枯燥的王室家谱。</p>
+<p>被新王抛弃、被伦敦法庭贴上“剽窃犯”标签、又常年饱受痛风折磨的莱布尼茨，在孤独与愤懑中熬过了人生最后两年。<strong>1716 年 11 月 14 日</strong>，七十岁的莱布尼茨在汉诺威病榻上停止了呼吸。</p>
+<p>后世不少通俗传记曾渲染他下葬时“绝对没有一个人送葬”。严格核查一手史料，这句浪漫哀叹并不完全精确：一个月后的 <strong>1716 年 12 月 14 日</strong>寒冬，当灵柩抬出汉诺威教堂时，他忠心耿耿的长期秘书兼助手<strong>约翰·格奥尔格·冯·埃克哈特</strong>（Johann Georg von Eckhart，1674—1730）一直伴随棺木送到墓穴旁。正是埃克哈特亲手料理了后事，并抢救整理下海量珍贵手稿。</p>
+<p>然而，另一位在场目击了葬礼全过程的苏格兰旅行家<strong>约翰·克尔</strong>（John Ker of Kersland，1673—1726），在回忆录里留下的那句话却比“零人送葬”更加刺骨——他叹息道，这位欧洲最博学的大脑<strong>“下葬得简直更像一名强盗，而不是自己国家的瑰宝”</strong>。</p>
+<p>真正令葬礼寒凉彻骨的，是那一长串悉数缺席的官方名单：汉诺威宫廷没派一兵一卒，远在伦敦的英国皇家学会装聋作哑，甚至连莱布尼茨本人倾尽半生心血一手筹建的柏林科学院，也没有派来哪怕一位吊唁代表。他的墓碑在冷风中荒草丛生了整整半个世纪，几乎无人问津。</p>
+<h3 id="sub-014">赢了法庭、输掉一个世纪：大英孤岛与欧陆分析帝国的分叉</h3>
+
+<p>莱布尼茨躺进了冰冷的汉诺威泥土，而他亲手播下的符号种子，却在欧洲大陆拔节长成了遮天蔽日的分析帝国。这场恶战造成的历史分叉，用下面这张演化因果图一看便知：</p>
+<div class="mermaid-wrap"><pre class="mermaid" data-mermaid-src="flowchart LR
+    A[&quot;1672-1675 巴黎学徒——差分求和与特征三角形&quot;] --&gt; B[&quot;1675秋-1684——创造 ∫ 与 dy/dx 并于《博学者学报》首刊&quot;]
+    B --&gt; C[&quot;1690-1780 欧陆分析帝国——伯努利兄弟→欧拉→拉格朗日→拉普拉斯&quot;]
+    D[&quot;1665-1666 剑桥秘藏——牛顿流数术 ẋ, ẏ&quot;] --&gt; E[&quot;1699-1713 优先权恶战——法蒂奥与凯尔发难→1712《通信集》&quot;]
+    E --&gt; F[&quot;英国数学百年孤立——死守综合几何与流数点记号&quot;]
+    F --&gt; G[&quot;1812 剑桥分析学会——巴贝奇等改用纯 d 记号破冰&quot;]
+    C --&gt; G
+    B --&gt; H[&quot;1961/1966 罗宾逊——超实数严格化无穷小&quot;]">flowchart LR
+    A["1672-1675 巴黎学徒——差分求和与特征三角形"] --&gt; B["1675秋-1684——创造 ∫ 与 dy/dx 并于《博学者学报》首刊"]
+    B --&gt; C["1690-1780 欧陆分析帝国——伯努利兄弟→欧拉→拉格朗日→拉普拉斯"]
+    D["1665-1666 剑桥秘藏——牛顿流数术 ẋ, ẏ"] --&gt; E["1699-1713 优先权恶战——法蒂奥与凯尔发难→1712《通信集》"]
+    E --&gt; F["英国数学百年孤立——死守综合几何与流数点记号"]
+    F --&gt; G["1812 剑桥分析学会——巴贝奇等改用纯 d 记号破冰"]
+    C --&gt; G
+    B --&gt; H["1961/1966 罗宾逊——超实数严格化无穷小"]</pre></div>
+<p>顺着这条分叉铁路往下看一百年，两套记号各自把欧洲两岸送进了截然不同的历史结局：</p>
+<p>在欧洲大陆这一侧，约翰·伯努利教出了十八世纪最锋利的数学之王<strong>莱昂哈德·欧拉</strong>（Leonhard Euler，1707—1783）。紧接着，<strong>约瑟夫-路易·拉格朗日</strong>（Joseph-Louis Lagrange，1736—1813）把整个经典力学改写为无需画半张图、全凭符号变换自动推导的《分析力学》；<strong>皮埃尔-西蒙·拉普拉斯</strong>（Pierre-Simon Laplace，1749—1827）更是握着偏微分方程与 $\int$ 积分引擎写出五卷巨著《天体力学》（详见第1卷第11章《【跨界深潜·物理】微积分与宇宙发条：开普勒定律、引力与拉普拉斯妖》）。从流体力学、弹性薄板振动到极值变分法，十八世纪的分析学突破几乎清一色诞生在巴黎、柏林、巴塞尔与圣彼得堡。</p>
+<p>而海峡另一侧的大英帝国呢？出于对“国家英雄牛顿”近乎宗教般的盲从，牛津与剑桥大学将使用欧陆的 $dy/dx$ 和 $\int$ 视作背叛祖宗的叛国行为。整整一个世纪里，英国教材死守着牛顿的几何图形与脑门小黑点 $\dot{x}, \ddot{x}$——一套面对多变量偏导、多重积分与复杂换元几乎寸步难行的孤立符号。英国物理与实验科学固然欣欣向荣，可纯数学与理论分析水平却与欧陆拉开了整整一代甚至几代人的巨大鸿沟，沦为一艘在历史迷雾里原地打转的孤船。</p>
+<p>一直等到 <strong>1803 年</strong>，剑桥大学数学家<strong>罗伯特·伍德豪斯</strong>（Robert Woodhouse，1773—1827）才小心翼翼出版《解析计算原理》（<em>The Principles of Analytical Calculation</em>），第一次在剑桥城墙内公开介绍欧陆的 $d$ 记号，却被保守派老教授们冷落嘲讽。</p>
+<p>真正砸碎这层百年冰壳的，是一群不服输的剑桥本科生。<strong>1812 年</strong>，三个才二十岁出头的剑桥青年——日后造出人类第一台机械差分机的<strong>查尔斯·巴贝奇</strong>（Charles Babbage，1791—1871）、杰出天文学家<strong>约翰·赫歇尔</strong>（John Herschel，1792—1871），以及代数革新者<strong>乔治·皮科克</strong>（George Peacock，1791—1858）——揭竿而起，创立了<strong>剑桥分析学会</strong>（Cambridge Analytical Society）。</p>
+<p>年轻的巴贝奇用一句妙绝千古的英文双关语，给这场学术起义定下了战旗：<strong>“以纯 $d$ 主义（pure $d$-ism），对抗剑桥的老朽点主义（dot-age）！”</strong>（英文 <em>dot-age</em> 既指代牛顿的点记号，在英文里恰好又跟“老态龙钟、糊涂衰老”同词同音！）直到晚年的 <strong>1864 年</strong>，巴贝奇在自传《哲学家生涯片段》里依然津津乐道当年几位本科生是如何凑钱买下昂贵的法国教材、悄悄在宿舍办起学术讨论会的。</p>
+<p><strong>1816 年</strong>，三位青年齐心合力，将法国名家<strong>西尔韦斯特·弗朗索瓦·拉克鲁瓦</strong>（Sylvestre François Lacroix，1765—1843）的《微分与积分简明教程》翻译成英文，硬生生搬进剑桥课堂。紧接着从 <strong>1817 年</strong>开始，出任剑桥数学荣誉学位考试主考官的皮科克大刀阔斧改革考卷——尽管老派教授们抱怨不断，他依然直接把莱布尼茨的 $\frac{dy}{dx}$ 和 $\int$ 印上了帝国最高学府的考题。到 <strong>1820 年</strong>前后，英国新生代学者终于学会用现代分析语言思考。</p>
+<p>整整一百年零四年，从 <strong>1712 年</strong>《通信集》下判到 <strong>1816 年</strong>剑桥换装欧陆教材，英国数学界终于亲手摘掉了先贤胜诉换来的沉重枷锁。</p>
+<p>不过，历史的故事到这里还远未讲完。如果说牛顿的点记号输给了莱布尼茨的符号效率，那莱布尼茨留下来的这套“算得飞快却从不解释根本”的微积分引擎，在今天的人工智能时代又怎样重写了人类算力？而那个在 <strong>1684 年</strong>论文里被他小心翼翼藏进地毯底下的大漏洞——“无穷小量 $dx$ 究竟是零还是不是零”，又将在三百年后迎来怎样迟来却严密的逻辑平反？</p>
+<h2 id="sec-05">7.5 从“算一算吧”到反向传播与超实数——记号如何重写算力与地基</h2>
+
+<p><strong>1716 年</strong>冬天掩埋了莱布尼茨的躯体，却没有关停他亲手启动的那台机器。</p>
+<p>回望这位莱比锡法学博士一生折腾过的种种发明——从二十岁时梦想编造的<strong>通用符号语言</strong>，到伦敦聚会上那台吱呀作响的步进轮机械计算器，再到 <strong>1675 年</strong>巴黎草稿纸上的 $\int$ 与 $dx$——一条贯穿半个世纪的隐秘血脉清晰浮现：</p>
+<p><strong>在莱布尼茨眼里，计算与推理不该只靠人类直觉硬熬，而应当变成一台“把规则写死在符号和齿轮里、谁来操作都能稳步吐出答案”的公共算法引擎。</strong></p>
+<p>两百年后英国剑桥大学终于改换 $d$ 记号，只是这场漫长胜利的序幕；到了电子芯片与人工智能横行的今天，莱布尼茨当年设想的“让机器与符号替人类去算”，才真正在硅晶圆与数学逻辑的双重战场上全面爆发。</p>
+<h3 id="sub-015">步进轮、二进制与 <em>Calculemus!</em> 的算力前夜</h3>
+
+<p>把时间稍微往回拨一点，看看莱布尼茨在书房里到底还隐藏了多少超越时代的算力直觉。</p>
+<p>当年在 <strong>1673 年</strong>伦敦皇家学会初次亮相时，他那台能够自动执行加减乘除四则运算的<strong>步进轮机械计算器</strong>，还因为黄铜齿轮加工精度不足而频频卡齿。但莱布尼茨并没有放弃，直到 <strong>1690 年代</strong>与 <strong>1700 年</strong>前后还在持续改进图纸。他为这台机器发明的核心零件叫作“莱布尼茨步进鼓轮”——一根轴身刻着九排递增轮齿的金属圆柱，从十八世纪到二十世纪电子计算器普及之前，一直充当机械手摇计算器的通用心脏。</p>
+<p>更具有远见的构想出现在 <strong>1703 年</strong>。这一年，莱布尼茨向巴黎皇家科学院提交并发表了名篇《二进制算术阐释》（<em>Explication de l'arithmétique binaire</em>）。在文章里，他干脆砍掉人类习惯了数千年的十个阿拉伯数字，只留下 <strong><code>0</code> 和 <code>1</code></strong> 两个干瘪符号，用逢二进一的阶梯表达全宇宙一切整数。早在 <strong>1701 年</strong>，长期旅华的法国传教士兼学者<strong>白晋</strong>（Joachim Bouvet，1656—1730）在通信中寄去中国古老典籍《易经》六十四卦爻图，令莱布尼茨大为震撼：阴爻断线与阳爻整线从下往上逐层堆叠，竟然与他发明的 <code>0</code> 和 <code>1</code> 二进制编码结构如出一辙！</p>
+<p>在莱布尼茨看来，十进制虽然方便人手计数，却极其笨重；只要把世界压缩成简单的 <code>0</code> 与 <code>1</code> 开关，或者把微积分压成固定的 $d$ 与 $\int$ 语法，人类就不再需要时刻依靠灵感闪现。他在与友人的书信里反复重申那句名言：<strong>“让我们算一算吧！”（<em>Calculemus!</em>）</strong></p>
+<p>只要规则本身足够干净，无论是用黄铜齿轮转动二进制开关，还是用羽毛笔在草稿纸上搬运 $dx$ 与 $du$，本质上都在做同一件事——<strong>用机械化的语法步骤，替代脆弱易错的人脑苦思</strong>。直到 <strong>1931 年</strong>和 <strong>1936 年</strong>，<strong>库尔特·哥德尔</strong>（Kurt Gödel，1906—1978）与<strong>阿兰·图灵</strong>（Alan Turing，1912—1954）才接连揭晓这个宏伟梦想的另一面：纯机械符号推演既非无所不能，也存在不可判定的硬边界（后果详见第7卷第5章《哥德尔不完备定理：用数论编码自我指涉，划定人类形式理性的永恒裂缝》与第6卷第7章《什么是“可计算”？图灵机、丘奇演算与停机问题划出的第一道计算硬边界》）。然而，在边界之内的广袤疆域里，这台算法灵魂已经足以改写现代计算技术。</p>
+<h3 id="sub-016">计算图上的链式齿轮：神经网络与自动微分的底层心脏</h3>
+
+<p>如果把十七世纪莱布尼茨那句 <em>Calculemus!</em> 直接搬进 <strong>21 世纪</strong>的科学计算与人工智能实验室，就会发现：今天全人类消耗海量电能去训练与仿真的每一块图形处理器（GPU），内部日夜奔腾的竟然全都是 <strong>1675 年</strong>秋天诞生的符号引擎。</p>
+<p>首先看工程与物理仿真。无论是航天器穿过大气层的热流分布，还是汽车车身周围的气流模拟，工程师都要求解满是 $\frac{\partial u}{\partial t}$ 与 $\frac{\partial^2 u}{\partial x^2}$ 的偏微分方程。当软件把连续飞机切分成几百万个微型网格单元时，电脑直接沿用莱布尼茨最早设想的那套“离散差分台阶”——把 $\frac{\partial u}{\partial t}$ 还原成有限步长下的离散差商 $\frac{\Delta u}{\Delta t}$，再像搭积木一样步步推进累加。与此同时，像 SymPy 或 Mathematica 这类计算机代数系统，更是把莱布尼茨“盲思”原则执行到了极致：软件完全不知道公式背后是弹簧还是电磁波，仅仅依靠乘积法则、分部积分和链式替换这些纯符号规则，就能在几毫秒内算出过去令教授们头疼一整晚的复杂积分。</p>
+<p>然而，把莱布尼茨符号威力发挥到最极致、最不可替代的现代战场，当属<strong>深度学习神经网络的反向传播与自动微分</strong>。</p>
+<p>试想今天一个拥有数百亿个可调参数的大语言模型。当你把一句话喂进模型，它就像经历了一条长达上百层、密密麻麻接满计算节点的巨大流水线：输入信号 $x$ 先乘权重矩阵穿过第一层激活门变成中间特征 $u_1$，再穿过第二层变成 $u_2$……最后在出口处算出一个总误差指标 $L$。</p>
+<p>要想让模型从“胡说八道”变得越来越聪明，工程师必须弄清一个核心问题：<strong>如果我把深处某一个权重参数 $w_i$ 悄悄拧大一丁点，最末尾的总误差 $L$ 会跟着涨还是跌？换句话说，算清每一个偏导数 $\frac{\partial L}{\partial w_i}$！</strong></p>
+<p>这时再把牛顿的流数点记号 $\dot{L}$ 拿过来试试——你会发现它失灵了。</p>
+<p>为什么？因为神经网络里根本没有一个统一的“绝对时间 $t$”！模型里躺着几百亿个各自独立的权重变量 $w_1, w_2, \dots, w_N$，每个神经元门口都有自己的局部输入和输出。你只给字母头顶打一颗黑点 $\dot{L}$，谁知道这个变化率到底是“相对哪一个权重参数”的变化率？</p>
+<p>而莱布尼茨留下的那条带着明确分母的链式齿轮法则，恰好就是为这座百亿参数迷宫量身定制的！在现代深度学习框架（如 PyTorch 或 JAX）内部，整座神经网络被编译成一张庞大的<strong>计算图</strong>。计算图上的每一道局部计算门 $k$，只需要紧紧咬住自己门口那一对相邻接口的微弱变动比率：</p>
+$$\frac{\partial L}{\partial w_i} = \frac{\partial L}{\partial u_k} \cdot \frac{\partial u_k}{\partial w_i}$$
+<p>逐项拆解这条支撑现代人工智能训练的底层指令：
+- 等号左边的 $\frac{\partial L}{\partial w_i}$ 是我们梦寐以求的“全局调参指南”——它直接告诉优化算法，该把深处参数 $w_i$ 往正方向还是负方向微调多少；
+- 等号右边紧挨着的第一项 $\frac{\partial L}{\partial u_k}$，是从下游传回来的“上游总误差接力信号”，代表第 $k$ 层节点输出量 $u_k$ 波动一格对最终误差的放大倍率；
+- 等号右边紧挨着的第二项 $\frac{\partial u_k}{\partial w_i}$，则是第 $k$ 号节点自己家门口的“本地齿轮传动比”，度量参数 $w_i$ 拧动一丁点时本地输出 $u_k$ 跟着摆动多大。</p>
+<p>看清这个动作链条了吗？<strong>反向模式自动微分</strong>根本不靠粗糙的有限差分去逐个试错（如果靠逐个给百亿参数加微小步长 $\Delta w$ 再跑一遍前向计算，算力会当场爆炸；而且有限步长还会引入舍入误差）；它也不靠人类手写几万页纸的展开代数式。相反，芯片只跑一次前向计算记住各层中间数值，紧接着掉转车头执行<strong>反向传播</strong>：从最终误差 $L$ 出发，顺着计算图一层一层往回倒退。每退过一个计算节点，节点只要查一下自己手里那条简单的本地导数公式，拿它乘上后方传来的误差信号，便能把新信号继续往上一层传递。</p>
+<p>不妨亲手算一遍最迷你的两步计算图，体验这套机制有多丝滑。假设输入是 $x = 2$、权重猜测为 $w = 3$、标准答案是 $y = 4$。第一道乘法门先算出中间预测值 $u = w \cdot x = 3 \times 2 = 6$；第二道平方误差门再算出误差 $L = (u - y)^2 = (6 - 4)^2 = 4$。</p>
+<p>现在倒车启动反向传播！在出口平方门，根据微积分求导法则，误差对中间值的局部斜率是 $\frac{\partial L}{\partial u} = 2(u - y) = 2 \times (6 - 4) = 4$；在入口乘法门，中间值对权重 $w$ 的局部传动比正好是输入值本身 $\frac{\partial u}{\partial w} = x = 2$。两枚莱布尼茨齿轮卡扣一咬合，总梯度随即算出：$\frac{\partial L}{\partial w} = 4 \times 2 = 8$。这枚数字 <code>8</code> 直接告诉训练算法——当前把 $w$ 调高一丁点会让误差猛涨八倍，所以赶紧往相反方向把 $w$ 往回调低，就能把预测精准推向目标 <code>4</code>！哪怕模型膨胀到数千亿个权重参数，芯片执行反向传播时依然只是把无数对小齿轮一层层相乘传递下去（深层原理详见第6卷第9章《【跨界深潜·AI 底层】深度学习的高维非凸谜题：交叉熵、损失地形与反向传播》）。</p>
+<p><strong>1675 年</strong>莱布尼茨在双联图齿轮框里画下的那枚卡扣接口 $du$，就这样在三百五十年后化作了上万张人工智能加速芯片之间精准咬合的数据流（后呼第8卷第4章《【符号之脉·下】符号如何重写人类大脑：从虚数 i、Σ 到爱因斯坦求和与交换图》与第8卷第10章《Lean 形式化与 AI 数学家：当机器成为发现定理的共同作者》）。</p>
+<h3 id="sub-017">三百年公案的奇异平反：超实数与“有用的虚构”</h3>
+
+<p>正当莱布尼茨符号在人类科学与工程界节节高歌之际，我们必须回来直面那个从 <strong>1684 年</strong>首刊论文起一直悬在头顶、迟迟没有交账的旧问题：</p>
+<p><strong>把面积增量写成 $d(uv) = u\,dv + v\,du$ 时随手划掉的那个小方粒 $du\,dv$，还有特征三角形里比针尖还要细千倍万倍的 $dx$ 和 $dy$——在严格的数学逻辑里，它们究竟算什么东西？</strong></p>
+<p>其实早在生前，莱布尼茨自己就饱受同行追问。大约在 <strong>1701 至 1702 年</strong>间写给法国微积分挚友<strong>皮埃尔·伐里农</strong>（Pierre Varignon，1654—1722）等人的书信里，晚年的莱布尼茨交出了一份极为务实却略带妥协的答卷：他承认，数学家根本不必在哲学上争论宇宙里是否真的存在某种“不可再分的微观粒子”；哪怕把无穷小量仅仅当成算账工具，视作一种<strong>“有用的虚构”</strong>（<em>fictiones utiles</em>）——就像代数里暂时借道复数 $\sqrt{-1}$ 一样——只要最终得出的有限结果准确无误，就大可放心使用！</p>
+<p>这种实用主义态度救得了工程，却堵不住追求绝对严密的逻辑大坝。<strong>1734 年</strong>，爱尔兰克洛因主教乔治·贝克莱（George Berkeley，1685—1753）正式举起逻辑解剖刀，痛斥这帮“既当非零除数又当零抹掉”的微元是“消失量的鬼魂”。为了把这缕幽灵逐出数学殿堂，整个十九世纪的分析学家在<strong>奥古斯丁-路易·柯西</strong>（Augustin-Louis Cauchy，1789—1857）与<strong>卡尔·魏尔斯特拉斯</strong>（Karl Weierstrass，1815—1897）带领下，筑起了一道名为 $\varepsilon$-$\delta$ 语言的铜墙铁壁（详见第2卷第1章《柯西与魏尔斯特拉斯的铁笼：极限严格化如何驱逐无穷小幽灵》）。在正统极限语言里，根本不存在单独活着的“无穷小量 $dx$”；只有把有限比值放进极限铁笼里不断逼近，才能合法定义导数。</p>
+<p>故事原本似乎已经盖棺定论：莱布尼茨留下了天下第一的算子外壳，而他内心那套“真实非零无穷小”的物理直觉，只能作为过时的前科学拐杖送进博物馆。</p>
+<p>谁都没有料到，就在近三百年后的 <strong>1960 年代</strong>，一位数理逻辑学家竟从现代模型论的武器库中，帮莱布尼茨推翻了判决书。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong></span></div><div class="callout-body"><p><strong>莱布尼茨的幽灵复活了吗？亚伯拉罕·罗宾逊（1961/1966）与超实数边界</strong></p>
+<p><strong>1961 年</strong>，美籍数理逻辑学家<strong>亚伯拉罕·罗宾逊</strong>（Abraham Robinson，1918—1974）发表奠基论文，并于 <strong>1966 年</strong>正式出版专著《非标准分析》（<em>Non-standard Analysis</em>）。借助一阶逻辑的紧致性定理与集合论中的超滤子构造工具，罗宾逊把传统的实数轴 $\mathbb{R}$ 严密扩充成了一个全新的有序数域——<strong>超实数</strong>（$^{*}\mathbb{R}$）。</p>
+<p>在超实数的世界里，古老的“阿基米德公理”被合理放宽了：除了常规实数之外，这条扩充数轴上还真正合法地生活着<strong>非零无穷小数</strong> $\varepsilon \neq 0$（它的绝对值比任何正分数 $\frac{1}{2}, \frac{1}{100}, \frac{1}{10^{100}}$ 都要严格更小，却实实在在不是 $0$！）以及它们的倒数——无穷大超实数。</p>
+<p>只要站进超实数的坚实逻辑地基里，莱布尼茨当年的特征三角形除法就不再是“偷鸡摸狗的约分”，而变成了一场光明正大的精确代数演算！对于任何标准可微函数 $f(x)$，直接取一个<strong>货真价实非零</strong>的无穷小超实数步长 $dx \neq 0$，求差相除后再套上一枚名为“取标准部分”（$\operatorname{st}$）的投影锁，就能把无穷小尾数干净剥除：
+$$\frac{dy}{dx} = \operatorname{st}\!\left(\frac{f(x + dx) - f(x)}{dx}\right)$$
+逐个拆解这套公式的逻辑机关：括号内的分子 $f(x+dx) - f(x)$ 是步长为 $dx$ 时的精确超实数差值；分母 $dx$ 是一个严格不等于零的超实数，因此除以 $dx$ 合法无误（例如对 $f(x)=x^2$ 直接展开约分得到 $2x + dx$，完全不必躲避除零禁令）；最外层的符号 $\operatorname{st}(\cdot)$ 则负责“扔掉挂在后面的无穷小阴影 $+dx$”，返回距离这个超实数唯一最近的那个普通实数 $2x$！</p>
+<p><strong>【诚实边界声明】</strong>：<strong>非标准分析</strong>并没有推翻传统的 $\varepsilon$-$\delta$ 标准实分析。恰恰相反，罗宾逊证明了著名的<strong>转移原理</strong>（Transfer Principle）：一切能用一阶逻辑陈述的普通实数定理，在极限体系下成立，就在超实数下成立；况且构造超滤子时无法绕开非构造性的选择公理。出于教学成本与构造性简洁考量，今日绝大多数大学教材与工程理论依然立身于 $\varepsilon$-$\delta$ 极限基石之上。但罗宾逊的工作以无懈可击的逻辑铁证向三百年历史宣告：<strong>莱布尼茨当年看到的“特征三角形”，绝非胡思乱想的逻辑废品！</strong></p></div></aside>
+<h3 id="sub-018">未愈合的裂缝：握手前夜与山雨欲来的风暴</h3>
+
+<p>三百五十年后回望，莱布尼茨这一生都在用不同的载体做同一件事：在巴黎调和三角形里拆开差分与求和，在特征三角形中拉直弯曲的弧线，在 <strong>1675 年</strong>秋天的草稿纸上锻造 $\int$ 与 $dx$、$dy$，又在齿轮与 <code>0</code>/<code>1</code> 二进制里预演机械计算。哪怕惨烈的<strong>微积分优先权之争</strong>夺走了他晚年的体面，也将不列颠数学隔在欧陆之外整整一个世纪，那套符号引擎还是从巴塞尔与巴黎出发，穿过欧拉、拉格朗日与拉普拉斯的方程组，一直流进今日芯片计算图的每一道反向梯度里。</p>
+<p>可故事恰恰停在最悬而未决的路口。</p>
+<p>一边，<strong>1675 年</strong>秋巴黎书房里锻出的 $\frac{dy}{dx}$ 与 $\int$，正等着与牛顿在剑桥钟表下写下的流数与流量完成一场跨海峡汇合——两套截然不同的语言，究竟怎样把失散了两千年的“求切线斜率”与“算曲边面积”焊成一对互逆运算（详见第1卷第8章《微积分基本定理：斜率与面积竟然互为逆运算》）？</p>
+<p>另一边，那个在 <strong>1684 年</strong>《博学者学报》里被悄悄压进地毯底下的隐患，始终没有散去：算得越快，地基上的裂缝就越发刺眼。$\frac{dy}{dx}$ 里的微元究竟是一根实打实的微小线段，还是一个算完就扔的幽灵？这桩悬案在英伦与欧陆的两百年符号争论里余波未歇——而就在 <strong>1734 年</strong>，一位锋利的爱尔兰主教已经拧开了墨水瓶，准备用《分析学家》把整座微积分大厦拖进长达一百四十年的地基大辩论（详见第1卷第9章《第二次数学危机：贝克莱主教与“消失量的鬼魂”》）。</p>
+<hr />
+<h2>参考资料与史料来源</h2>
+<ul>
+<li>Gottfried Wilhelm Leibniz, <em>Dissertatio de arte combinatoria</em> (Leipzig, 1666); <em>Analyseos tetragonisticae pars secunda</em> (October 29, 1675) &amp; <em>Methodi tangentium inversae exempla</em> (November 11, 1675), in J. M. Child (trans.), <em>The Early Mathematical Manuscripts of Leibniz</em> (Chicago: Open Court, 1920).</li>
+<li>Gottfried Wilhelm Leibniz, <em>Nova methodus pro maximis et minimis, itemque tangentibus, quae nec fractas nec irrationales quantitates moratur, et singulare pro illis calculi genus</em>, <em>Acta Eruditorum</em> (October 1684), pp. 467–473; <em>Meditationes de cognitione, veritate et ideis</em>, <em>Acta Eruditorum</em> (November 1684); <em>De geometria recondita et analysi indivisibilium atque infinitorum</em>, <em>Acta Eruditorum</em> (June 1686), pp. 292–300.</li>
+<li>Gottfried Wilhelm Leibniz, <em>Explication de l'arithmétique binaire</em>, <em>Mémoires de l'Académie Royale des Sciences</em> (1703), pp. 85–89; Letter to Ehrenfried Walther von Tschirnhaus (May 1678) &amp; Letter to Pierre Varignon (February 2, 1702), in C. I. Gerhardt (ed.), <em>Leibnizens mathematische Schriften</em> (1849–1863).</li>
+<li>Blaise Pascal (under the pseudonym Amos Dettonville), <em>Traité des sinus du quart de cercle</em> (Paris, 1659); Isaac Barrow, <em>Lectiones Geometricae</em> (London, 1670).</li>
+<li>Jakob Bernoulli, <em>Analysis problematis antehac propositi, de inventione lineae descensus a corpore gravi percurrendae uniformiter...</em>, <em>Acta Eruditorum</em> (May 1690), pp. 217–219 (首次提出 <em>calculus integralis</em>); Jakob &amp; Johann Bernoulli, papers on the catenary problem, <em>Acta Eruditorum</em> (June 1691).</li>
+<li>Guillaume de l'Hôpital, <em>Analyse des infiniment petits pour l'intelligence des lignes courbes</em> (Paris: Imprimerie Royale, 1696).</li>
+<li>Nicolas Fatio de Duillier, <em>Lineae brevissimi descensus investigatio geometrica duplex</em> (London, 1699); John Keill, "Epistola ad Cl. Virum Gulielmum Cockburn...", <em>Philosophical Transactions of the Royal Society</em> (Vol. 26, 1708 / published 1710).</li>
+<li>Isaac Newton &amp; Royal Society Committee, <em>Commercium Epistolicum D. Johannis Collins, et aliorum de analysi promota</em> (London, 1712 / January 1713); Isaac Newton (anonymous), "An Account of the Book Entituled Commercium Epistolicum...", <em>Philosophical Transactions</em> (Vol. 29, 1715); Gottfried Wilhelm Leibniz &amp; Johann Bernoulli, <em>Charta Volans</em> (July 1713).</li>
+<li>John Ker of Kersland, <em>The Memoirs of John Ker, of Kersland in North Britain</em>, Part I (London, 1726, 记述 1716 年 12 月汉诺威葬礼); Johann Georg von Eckhart, biographical records on Leibniz's final years in Hanover.</li>
+<li>Robert Woodhouse, <em>The Principles of Analytical Calculation</em> (Cambridge, 1803); Charles Babbage, <em>Passages from the Life of a Philosopher</em> (London, 1864, Chapter IV "Cambridge"); Sylvestre François Lacroix, <em>An Elementary Treatise on the Differential and Integral Calculus</em> (Cambridge English translation by Babbage, Herschel, &amp; Peacock, 1816).</li>
+<li>A. Rupert Hall, <em>Philosophers at War: The Quarrel between Newton and Leibniz</em> (Cambridge University Press, 1980); Joseph Ehrenfried Hofmann, <em>Leibniz in Paris 1672–1676: His Growth to Mathematical Maturity</em> (Cambridge University Press, 1974).</li>
+<li>Abraham Robinson, "Non-standard Analysis", <em>Indagationes Mathematicae</em> / <em>Proceedings of the Royal Netherlands Academy of Sciences</em>, Series A, Vol. 64 (1961), pp. 432–440; <em>Non-standard Analysis</em> (Amsterdam: North-Holland, 1966).</li>
+<li>MacTutor History of Mathematics Archive (University of St Andrews): Biographies of Gottfried Wilhelm Leibniz, Christiaan Huygens, Jakob Bernoulli, Johann Bernoulli, Guillaume de l'Hôpital, Nicolas Fatio de Duillier, John Keill, Charles Babbage, and Abraham Robinson.</li>
+</ul>
+    </article>
+    <nav class="pager" aria-label="章节翻页">
+      <a class="pager-card prev" id="pager-prev" href="vol01_ch06.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 6 章 瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟</span></a>
+      <a class="pager-card home" href="index.html">全书目录</a>
+      <a class="pager-card next" id="pager-next" href="vol01_ch08.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 8 章 微积分基本定理：斜率与面积竟然互为逆运算</span></a>
+    </nav>
+  </div>
+</main>
+<nav class="toc" id="toc" aria-label="本章目录"><div class="toc-title"><span>本章目录</span><button type="button" class="toc-close-btn" id="toc-close" title="隐藏本章目录">隐藏</button></div><ul><li><a class="" href="#sec-01">7.1 莱比锡外交官与巴黎魔方——惠更斯门下的调和三角形与特征三角形</a></li><li><a class="toc-sub" href="#sub-001">半路出家的外交官，以及在伦敦被泼的那盆冷水</a></li><li><a class="toc-sub" href="#sub-002">惠更斯的测试题，与一张倒立的数学魔方</a></li><li><a class="toc-sub" href="#sub-003">帕斯卡扇面里的闪电：被错过的那座三角形桥梁</a></li><li><a class="" href="#sec-02">7.2 1675 年秋天的两张草稿纸——从 $\int$ 与 $dx$ 诞生的“思维自动驾驶仪”</a></li><li><a class="toc-sub" href="#sub-004">两周试错：从 $\frac{x}{d}$ 到 $dx$ 的自我纠偏</a></li><li><a class="toc-sub" href="#sub-005">拆解双联大图：这台符号引擎怎样代替大脑运转</a></li><li><a class="toc-sub" href="#sub-006">矩形拼图里的乘积法则，以及暗藏其中的危机边界</a></li><li><a class="" href="#sec-03">7.3 六页天书与巴塞尔破译组——1684 年首刊如何引爆欧陆符号狂飙</a></li><li><a class="toc-sub" href="#sub-007">只有法则、没有证明的“天书”</a></li><li><a class="toc-sub" href="#sub-008">巴塞尔的破译兄弟与“积分学”的正式得名</a></li><li><a class="toc-sub" href="#sub-009">300 里弗尔买断的教科书：洛必达法则背后的商业契约</a></li><li><a class="toc-sub" href="#sub-010">当好记号开始“欺骗”直觉：真分数假象与三连乘陷阱</a></li><li><a class="" href="#sec-04">7.4 皇家学会的秘密法庭——改写欧洲数学版图百年的优先权恶战</a></li><li><a class="toc-sub" href="#sub-011">1676 年伦敦一周的真相：独立双发明的时间差</a></li><li><a class="toc-sub" href="#sub-012">1699—1715：从法蒂奥暗箭到皇家学会的“裁判兼球员”</a></li><li><a class="toc-sub" href="#sub-013">《飞页》反击与 1716 年汉诺威的寒冬葬礼</a></li><li><a class="toc-sub" href="#sub-014">赢了法庭、输掉一个世纪：大英孤岛与欧陆分析帝国的分叉</a></li><li><a class="" href="#sec-05">7.5 从“算一算吧”到反向传播与超实数——记号如何重写算力与地基</a></li><li><a class="toc-sub" href="#sub-015">步进轮、二进制与 *Calculemus!* 的算力前夜</a></li><li><a class="toc-sub" href="#sub-016">计算图上的链式齿轮：神经网络与自动微分的底层心脏</a></li><li><a class="toc-sub" href="#sub-017">三百年公案的奇异平反：超实数与“有用的虚构”</a></li><li><a class="toc-sub" href="#sub-018">未愈合的裂缝：握手前夜与山雨欲来的风暴</a></li></ul></nav>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
+  <img id="lightbox-img" src="" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+<div class="search-backdrop" id="search-backdrop">
+  <div class="search-modal" role="dialog" aria-label="站内搜索">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="search" id="search-input" placeholder="搜索章节、小节、数学家或术语（支持 Ctrl+K / 快捷键 /）…" autocomplete="off" />
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>

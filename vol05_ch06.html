@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="sans">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>第 6 章 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论 — 《抽象之脉》</title>
+<script>(function(){try{var p=JSON.parse(localStorage.getItem('abstraction_reader_prefs_v1')||'{}');var r=document.documentElement;if(p.fontSize)r.style.setProperty('--reader-font-size',Math.max(14,Math.min(26,parseInt(p.fontSize,10)||18))+'px');if(p.lineHeight)r.style.setProperty('--reader-line-height',p.lineHeight);if(p.maxWidth)r.style.setProperty('--reader-max-width',p.maxWidth);if(p.theme)r.setAttribute('data-theme',p.theme);if(p.font)r.setAttribute('data-font',p.font);if(p.tocHidden)r.setAttribute('data-toc','hidden');}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" /><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script><script defer src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+</head>
+<body data-page="chapter" data-slug="vol05_ch06.html" data-title="第 6 章 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论" data-vol-title="第五卷：驯服随机与不确定性">
+<div id="progress-bar"></div>
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="sidebar-toggle" title="目录" aria-label="展开或收起目录">☰</button>
+    <a class="topbar-brand" href="index.html">《抽象之脉》</a>
+    <span class="topbar-crumb">/ 第五卷</span>
+  </div>
+  <div class="topbar-right">
+    <div class="font-quick" aria-label="快捷调整字体大小">
+      <button type="button" class="font-btn" id="font-dec" title="缩小字号">A-</button>
+      <span class="font-size-label" id="font-size-label">18px</span>
+      <button type="button" class="font-btn" id="font-inc" title="放大字号">A+</button>
+    </div>
+    <button type="button" class="icon-btn" id="toc-toggle" title="展开或隐藏右侧本章目录" aria-label="展开或隐藏右侧本章目录">大纲</button>
+    <button type="button" class="icon-btn" id="settings-toggle" title="阅读设置">Aa</button>
+    <button type="button" class="icon-btn" data-open-search title="搜索 (Ctrl+K)">🔍</button>
+  </div>
+</header>
+<div class="settings-panel" id="settings-panel" role="dialog" aria-label="阅读设置">
+  <div class="settings-row">
+    <div class="settings-label"><span>字体大小</span><span id="font-size-slider-val">18px</span></div>
+    <div class="settings-slider-wrap">
+      <input type="range" id="font-size-slider" min="14" max="26" step="1" value="18" aria-label="调整字体大小" />
+      <button type="button" class="icon-btn" id="font-reset" title="恢复默认设置">重置</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>阅读主题</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn theme-btn-light" data-set-theme="light">日间白</button>
+      <button type="button" class="seg-btn theme-btn-sepia" data-set-theme="sepia">羊皮纸</button>
+      <button type="button" class="seg-btn theme-btn-dark" data-set-theme="dark">夜间黑</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>正文字体</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-font="sans">无衬线</button>
+      <button type="button" class="seg-btn" data-set-font="serif">衬线书刊</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>行距</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-lh="1.65">紧凑</button>
+      <button type="button" class="seg-btn" data-set-lh="1.85">标准</button>
+      <button type="button" class="seg-btn" data-set-lh="2.1">宽松</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>版心宽度</span></div>
+    <div class="seg-group">
+      <button type="button" class="seg-btn" data-set-width="680px">窄栏</button>
+      <button type="button" class="seg-btn" data-set-width="820px">标准</button>
+      <button type="button" class="seg-btn" data-set-width="980px">宽栏</button>
+    </div>
+  </div>
+  <div class="settings-row">
+    <div class="settings-label"><span>右侧目录</span></div>
+    <div class="seg-group two">
+      <button type="button" class="seg-btn" data-set-toc="show">显示</button>
+      <button type="button" class="seg-btn" data-set-toc="hide">隐藏</button>
+    </div>
+  </div>
+</div>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="全书目录">
+<a class="sidebar-home" href="index.html">← 返回全书总目录</a>
+<details class="nav-vol"><summary>第一卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol01_ch01.html" href="vol01_ch01.html"><span>1. 尺规、信仰与第一次数学危机：无理数如何击碎“万物皆数”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch02.html" href="vol01_ch02.html"><span>2. 穷竭法与阿基米德的机械灵魂：古代切片逼近与手稿密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch03.html" href="vol01_ch03.html"><span>3. 【幕间悖论】芝诺的飞矢、阿基里斯与无限的早产</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch04.html" href="vol01_ch04.html"><span>4. 【符号之脉·上】零、等号与代数符号革命：思维加速器的诞生</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch05.html" href="vol01_ch05.html"><span>5. 笛卡尔坐标系与费马轨迹：给几何装上代数引擎</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch06.html" href="vol01_ch06.html"><span>6. 瘟疫年与流数术：牛顿如何把瞬时变化塞进力学时钟</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch07.html" href="vol01_ch07.html"><span>7. 莱布尼茨的 dy/dx：符号天才与改变欧洲百年的优先权恶战</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch08.html" href="vol01_ch08.html"><span>8. 微积分基本定理：斜率与面积竟然互为逆运算</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch09.html" href="vol01_ch09.html"><span>9. 第二次数学危机：贝克莱主教与“消失量的鬼魂”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch10.html" href="vol01_ch10.html"><span>10. 【幕间悖论】加百列号角：有限体积为何需要无限油漆？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol01_ch11.html" href="vol01_ch11.html"><span>11. 【跨界深潜·物理】微积分与宇宙发条：开普勒定律、引力与拉普拉斯妖</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第二卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol02_ch01.html" href="vol02_ch01.html"><span>1. 柯西与魏尔斯特拉斯的铁笼：极限严格化如何驱逐无穷小幽灵</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch02.html" href="vol02_ch02.html"><span>2. 泰勒展开：局部蕴含全局——用加减乘除克隆弯曲世界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch03.html" href="vol02_ch03.html"><span>3. 常微分方程与相空间：从单摆、阻尼到生态周期律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch04.html" href="vol02_ch04.html"><span>4. 纳维-斯托克斯与蝴蝶效应：庞加莱、洛伦兹如何击碎确定论幻想</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch05.html" href="vol02_ch05.html"><span>5. 傅里叶分析：把世界拆成音符——从热传导僵局到频域视角</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch06.html" href="vol02_ch06.html"><span>6. 虚数不是虚幻：把一维数轴拓展成二维旋转平面的欧拉公式</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch07.html" href="vol02_ch07.html"><span>7. 柯西积分定理与黎曼曲面：为什么复平面上的可导拥有不可思议的刚性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch08.html" href="vol02_ch08.html"><span>8. 最速降线与变分法：伯努利兄弟的世纪战书与最小作用量原理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch09.html" href="vol02_ch09.html"><span>9. 病态函数与勒贝格测度：竖切不行就横切，积分大厦的彻底重建</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch10.html" href="vol02_ch10.html"><span>10. 【幕间悖论】巴拿赫-塔斯基分球悖论：一颗豌豆能否拆成两颗太阳？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch11.html" href="vol02_ch11.html"><span>11. 泛函分析：把整条函数压缩成无限维希尔伯特空间里的一个点</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch12.html" href="vol02_ch12.html"><span>12. 【幕间学派】哥廷根分析王朝：狄利克雷、黎曼与希尔伯特如何接管量子物理语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol02_ch13.html" href="vol02_ch13.html"><span>13. 【跨界深潜·物理与工程】从弦振动、不确定性原理到通信信号：分析学帝国的现代脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第三卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol03_ch01.html" href="vol03_ch01.html"><span>1. 跳出行列式算术泥潭：矩阵是空间的拉伸、挤压、旋转与基变换</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch02.html" href="vol03_ch02.html"><span>2. 特征向量与奇异值分解：剧烈变换中的不动骨架与数据降维之核</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch03.html" href="vol03_ch03.html"><span>3. 【幕间悖论】高维空间的橘子皮陷阱：为什么高维球体几乎只剩表皮？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch04.html" href="vol03_ch04.html"><span>4. 第五公设两千年悬案：高斯、罗巴切夫斯基、鲍耶与非欧几何破茧</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch05.html" href="vol03_ch05.html"><span>5. 高斯的绝妙定理：为什么折一下披萨就不耷拉，而地球仪总画不平？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch06.html" href="vol03_ch06.html"><span>6. 黎曼 1854 年就职演讲：摆脱外部三维空间，从内部测量弯曲流形</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch07.html" href="vol03_ch07.html"><span>7. 【跨界深潜·物理】引力不是超距力，而是弯曲的时空：黎曼几何如何托起广义相对论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch08.html" href="vol03_ch08.html"><span>8. 橡皮泥几何学与欧拉示性数：咖啡杯与甜甜圈在拓扑眼里为何同源</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch09.html" href="vol03_ch09.html"><span>9. 基本群、庞加莱猜想与佩雷尔曼：从绳套测洞到拒领百万美元的孤绝证明</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch10.html" href="vol03_ch10.html"><span>10. 分形与自相似：曼德勃罗为何说“英国海岸线长度是伪问题”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol03_ch11.html" href="vol03_ch11.html"><span>11. 【跨界深潜·图形与 AI】四元数旋转、微分流形与数字视觉世界的空间底座</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第四卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol04_ch01.html" href="vol04_ch01.html"><span>1. 文艺复兴方程决斗：塔尔塔利亚、卡尔达诺与被实根逼出来的虚数</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch02.html" href="vol04_ch02.html"><span>2. 五次方程为何无解？阿贝尔的寒门悲歌与伽罗瓦决斗前夜的思想革命</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch03.html" href="vol04_ch03.html"><span>3. 告别算数字，拥抱运算结构：群、环、域如何提炼宇宙的对称性语法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch04.html" href="vol04_ch04.html"><span>4. 埃米·诺特的桥梁：为什么自然界每一种连续对称性必对应一条守恒律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch05.html" href="vol04_ch05.html"><span>5. 【跨界深潜·物理】李群、规范场与基本粒子动物园：对称群如何预言新粒子</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch06.html" href="vol04_ch06.html"><span>6. 素数的孤寂与秩序：从欧几里得无穷证明到少年高斯的素数密度律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch07.html" href="vol04_ch07.html"><span>7. 素数的交响乐：欧拉乘积、黎曼 ζ 函数与零点上的素数密码</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch08.html" href="vol04_ch08.html"><span>8. 时钟算术与费马小定理：从最无用的纯数论到现代数字护城河</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch09.html" href="vol04_ch09.html"><span>9. 【跨界深潜·信息安全】质因数分解与椭圆曲线：纯数学如何守卫每一次网络通信</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch10.html" href="vol04_ch10.html"><span>10. 用代数给高维空间拍 X 光片：同调群、贝蒂数与看不见的空洞</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch11.html" href="vol04_ch11.html"><span>11. 格罗滕迪克与“上涨的潮水”：概形如何重构代数几何大厦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch12.html" href="vol04_ch12.html"><span>12. 七年阁楼密战：怀尔斯如何以模形式与椭圆曲线终结费马大定理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol04_ch13.html" href="vol04_ch13.html"><span>13. 【幕间学派】布尔巴基秘密结社：咖啡馆公理化狂飙与“过度抽象杀死直觉”大争论</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol" open><summary>第五卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol05_ch01.html" href="vol05_ch01.html"><span>1. 赌桌上的通信：帕斯卡、费马与分赌注难题如何给偶然性立法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch02.html" href="vol05_ch02.html"><span>2. 概率论的公理化：莫斯科学派的柯尔莫哥洛夫如何把偶然变成测度</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch03.html" href="vol05_ch03.html"><span>3. 大数定律与中心极限定理：无数杂乱随机叠加为何必然涌现钟形曲线</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch04.html" href="vol05_ch04.html"><span>4. 贝叶斯逆概率：随新证据到来动态更新主观信念的理性算法</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch05.html" href="vol05_ch05.html"><span>5. 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link active" data-chapter-slug="vol05_ch06.html" href="vol05_ch06.html"><span>6. 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch07.html" href="vol05_ch07.html"><span>7. 无记忆的马尔可夫链与花粉狂舞：爱因斯坦、维纳与布朗运动</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch08.html" href="vol05_ch08.html"><span>8. 锯齿噪声的微积分：伊藤清如何在“处处不可微”世界立起伊藤引理</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch09.html" href="vol05_ch09.html"><span>9. 【跨界深潜·金融与经济】从复利 e、马科维茨组合到期权定价与肥尾崩盘</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch10.html" href="vol05_ch10.html"><span>10. 博弈论与机制设计：冯·诺依曼、纳什均衡、囚徒困境与激励相容</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol05_ch11.html" href="vol05_ch11.html"><span>11. 香农信息熵与汉明纠错码：把“信息”变为物理量并划定通信硬极限</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第六卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol06_ch01.html" href="vol06_ch01.html"><span>1. 柯尼斯堡七桥：欧拉如何撕掉距离尺子，发明只认连接关系的图论</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch02.html" href="vol06_ch02.html"><span>2. 拉姆齐定理与埃尔德什：为什么完全的无序在足够大的系统里绝对不可能</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch03.html" href="vol06_ch03.html"><span>3. 小世界与无标度网络：六度分隔、PageRank 矩阵与系统韧性</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch04.html" href="vol06_ch04.html"><span>4. 战时物流与单纯形法：康托罗维奇、丹齐格与高维多面体寻优</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch05.html" href="vol06_ch05.html"><span>5. 凸优化与梯度下降：从柯西下山法到涅斯捷罗夫动量加速</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch06.html" href="vol06_ch06.html"><span>6. 向近似妥协的智慧：有限元、FFT 与蒙特卡洛如何用算力破局无解方程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch07.html" href="vol06_ch07.html"><span>7. 什么是“可计算”？图灵机、丘奇演算与停机问题划出的第一道计算硬边界</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch08.html" href="vol06_ch08.html"><span>8. 库克-莱文定理与 P vs NP：寻找解比验证解究竟难多少？</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch09.html" href="vol06_ch09.html"><span>9. 【跨界深潜·AI 底层】深度学习的高维非凸谜题：交叉熵、损失地形与反向传播</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch10.html" href="vol06_ch10.html"><span>10. 【跨界深潜·大模型】注意力机制的几何本质：向量空间投影与压缩规律</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol06_ch11.html" href="vol06_ch11.html"><span>11. 计算边界的未来：量子加速想象与物理算力的终极天花板</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第七卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol07_ch01.html" href="vol07_ch01.html"><span>1. 康托尔的天堂与孤战：对角线法如何证明“无穷大竟然分大小”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch02.html" href="vol07_ch02.html"><span>2. 第三次数学危机：罗素的一封信如何炸毁弗雷格毕生建造的逻辑地基</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch03.html" href="vol07_ch03.html"><span>3. 哲学三派百年大决裂：逻辑主义、形式主义与直觉主义的生死交锋</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch04.html" href="vol07_ch04.html"><span>4. 一阶逻辑与希尔伯特纲领：把全部数学公理化为无矛盾符号系统的雄心</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch05.html" href="vol07_ch05.html"><span>5. 哥德尔不完备定理：用数论编码自我指涉，划定人类形式理性的永恒裂缝</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch06.html" href="vol07_ch06.html"><span>6. 连续统假设与力迫法：为何有些真理在现行公理中“既不能证真也不能证伪”</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch07.html" href="vol07_ch07.html"><span>7. 范畴论：艾伦伯格与麦克莱恩抽空集合元素，只用“箭头”重构数学版图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch08.html" href="vol07_ch08.html"><span>8. 米田引理、拓扑斯与函子：上帝视角如何打通代数、逻辑与函数式编程</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol07_ch09.html" href="vol07_ch09.html"><span>9. 【基础悖论总览】希尔伯特无限旅馆、语义悖论与“数学是发明还是发现”</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+<details class="nav-vol"><summary>第八卷</summary><ul class="nav-list">
+<li><a class="nav-link" data-chapter-slug="vol08_ch01.html" href="vol08_ch01.html"><span>1. 【黄金学派】哥廷根的黄昏：纳粹狂潮一夜倾覆百年灯塔与普林斯顿新火种</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch02.html" href="vol08_ch02.html"><span>2. 【黄金学派】莫斯科学派的孤岛奇迹：简陋讨论班如何迸发跨时代创造力</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch03.html" href="vol08_ch03.html"><span>3. 【黄金学派】剑桥走廊与“1729”：哈代与拉马努金跨越文明的公式直觉</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch04.html" href="vol08_ch04.html"><span>4. 【符号之脉·下】符号如何重写人类大脑：从虚数 i、Σ 到爱因斯坦求和与交换图</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch05.html" href="vol08_ch05.html"><span>5. 【跨界深潜·生命与社会】图灵斑图、SIR 传染病与演化博弈：数学如何长出生命纹路</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch06.html" href="vol08_ch06.html"><span>6. 千禧年七大难题（上）：黎曼猜想与 BSD 猜想——数论皇冠上的未解悬赏</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch07.html" href="vol08_ch07.html"><span>7. 千禧年七大难题（下）：杨-米尔斯质量间隙、霍奇猜想与湍流之谜</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch08.html" href="vol08_ch08.html"><span>8. 朗兰兹纲领：数学界的罗塞塔石碑——连接数论、群表示与几何的大统一梦</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch09.html" href="vol08_ch09.html"><span>9. 人类看不完的证明算不算证明？四色定理、开普勒猜想与机器验证风暴</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch10.html" href="vol08_ch10.html"><span>10. Lean 形式化与 AI 数学家：当机器成为发现定理的共同作者</span><span class="read-mark">✓</span></a></li>
+<li><a class="nav-link" data-chapter-slug="vol08_ch11.html" href="vol08_ch11.html"><span>11. 终章：回应维格纳之问——为何人类脑海里的抽象之脉，能精准锁定宇宙的脉搏</span><span class="read-mark">✓</span></a></li>
+</ul></details>
+</aside>
+<main class="main-col">
+  <div class="article-wrap">
+    <div class="chapter-meta-bar">
+      <span class="meta-pill">第五卷</span>
+      <span>约 21,869 字</span>
+      <span>预计阅读 52 分钟</span>
+    </div>
+    <article class="article-body">
+<h1>第 6 章 【幕间悖论】概率奇谈馆：圣彼得堡悖论、蒙提霍尔三门与贝特朗奇论</h1>
+<h2 id="sec-01">第一节：圣彼得堡悖论——期望无穷大的赌局、效用革命与费勒的 $\frac{1}{2}\log_2 N$ 标尺</h2>
+
+<h3 id="sub-001">推开概率奇谈馆的黄铜大门</h3>
+
+<p>走出第5卷第4章的贝叶斯台球桌，你手里大概已经攒下了一整套看起来挺牢靠的装备。你学会了给偶然事件算期望，见过安德烈·柯尔莫哥洛夫（1903—1987）用测度公理撑起概率大厦，也知道样本足够大时频率会朝均值收拢、噪声会揉出钟形曲线。换句话说，你已经不像十七世纪的赌徒那样全凭手气说话了。</p>
+<p>偏偏就在这个节点上，概率论总爱给你安排一场“防自满体检”。</p>
+<p>这一章是一座幕间展馆，名叫“概率奇谈馆”。馆里没有枯燥的公理碑文，只有三座镇馆主展品外加两面偏厅铜镜。它们专挑人类自以为最稳当的三条常识下手，而且专挑聪明人最疼的地方炸。第一座展品炸穿“期望越大越值钱”的理财信条；第二座展品炸穿“只剩两扇门就五五开”的对称直觉；第三座展品则干脆把圆规折断，问你什么叫“在圆里随便画一条弦”。</p>
+<p>推开黄铜大门，迎面就是一号展厅。展柜中央只摆着一枚不起眼的银币，旁边挂着一张价目表。馆长没有急着抛硬币，而是先冲你微笑：这枚硬币，你要不要出价买一张入场券？</p>
+<h3 id="sub-002">第一展厅：抛一枚硬币，赌场就得破产？</h3>
+
+<p>规则简单到小学生三秒就能背下来。庄家连续抛一枚质地均匀的公平硬币，直到<strong>第一次出现正面</strong>为止。如果第 $1$ 次就抛出正面，庄家付你 $1$ 杜卡特；如果先出 $1$ 次反面、第 $2$ 次才出正面，付你 $2$ 杜卡特；如果连续出 $2$ 次反面、第 $3$ 次才出正面，付你 $4$ 杜卡特。每多熬一次反面，奖金就翻一倍。</p>
+<p>用符号记下来，假设首次正面落在第 $k$ 次（$k = 1, 2, 3, \dots$），概率为 $2^{-k}$，对应派彩则是：</p>
+$$X = 2^{k-1}$$
+<p>这里的 $k$ 代表等待正面出现的总抛掷次数，每一轮反面都把发生的机会砍掉一半；而 $X$ 是你真正揣进口袋的奖金，每次多等一轮反面，它就乘以二。这里先提前打个记号：本书统一采用丹尼尔·伯努利（1700—1782）与布丰（1707—1788）的起步 $1$ 单位记法，即奖金序列为 $1, 2, 4, 8, \dots$。现代教材里也有人从 $2$ 单位起步（记作 $X' = 2^k$），两种约定本质等价，所有奖金、封顶期望和下文费勒的收敛标尺只需整体乘以 $2$。</p>
+<p>现在我们来算这局游戏的数学期望。第 $k$ 种结果出现的概率是 $2^{-k}$，派彩是 $2^{k-1}$，两者相乘，恰好抵消得干干净净，只剩下一个冷冰冰的 $\frac{1}{2}$：</p>
+$$\mathbb{E}[X] = \sum_{k=1}^{\infty} 2^{k-1} \cdot 2^{-k} = \sum_{k=1}^{\infty} \frac{1}{2} = +\infty$$
+<p>公式里每一项都代表着“第 $k$ 种翻倍事件对平均账本的贡献”。因为概率衰减得恰好和奖金增长一样快，所以第 $1$ 项贡献半个杜卡特，第 $10$ 项也贡献半个杜卡特，第 $1{,}000{,}000$ 项还是贡献半个杜卡特。把无穷多个 $\frac{1}{2}$ 排成一队加起来，结果冲破任何天花板，直接发散到正无穷。</p>
+<p>按第5卷第1章确立的“公平价格等于数学期望”法则，一张门票应该卖多少钱？<strong>无论庄家开价一千杜卡特、一百万杜卡特，还是一整座城市的全部税收，数学期望都会冷着脸告诉你：划算，快买！</strong></p>
+<p>可现实里任何一个神志清醒的人，哪怕家里堆着金山，也多半不肯为这局游戏掏出二十个杜卡特。算式和常识在这里迎头相撞，撞得火花四溅。</p>
+<p>许多人听说过“圣彼得堡悖论”，脑海里常会浮现出一个流传很广的错误版本：丹尼尔·伯努利发明了这个悖论，然后用一个对数函数干净利落地杀死了它。其实这里藏着三重以讹传讹。</p>
+<p>首先，最先敲响警钟的人不是丹尼尔，而是他的堂兄尼古拉斯·伯努利（1687—1759）。瑞士巴塞尔的伯努利家族向来盛产数学家，千万别把这位尼古拉斯一世和写《猜度术》的伯父雅各布·伯努利（1655—1705）、出最速降线战书的叔父约翰·伯努利（1667—1748），或是 1738 年定名悖论的堂弟丹尼尔·伯努利混为一谈。1713 年 9 月 9 日，尼古拉斯在写给法国概率先驱皮埃尔·雷蒙·德·蒙莫尔（1678—1719）的信里，端出了这个抛币倍增难题。蒙莫尔把这封信收进了同年出版的《机会游戏分析随笔》第二版通信录，算盘珠子就此在欧洲数学圈里响了二十多年。</p>
+<p>其次，率先提出“金钱的心理价值会递减”和“赌场钱袋不可能无穷厚”双重解法的人，也还不是丹尼尔。1728 年 5 月，日内瓦数学家加布里埃尔·克拉默（1704—1752）给尼古拉斯写了一封回信——请务必认准，这位提出线性方程组克拉默法则的十八世纪日内瓦学者，和二十世纪研究大偏差理论的瑞典概率学家哈拉尔德·克拉默（1893—1985）不是同一个人。加布里埃尔·克拉默一针见血地戳破了两处偷换：</p>
+<p>第一处，现实赌场没有印钞机。他假设庄家手头最多只拿得出 $2^{24} = 16{,}777{,}216$ 枚硬币。一旦连抛二十四次反面以上，奖金封顶不再翻倍。按我们的起步 $1$ 单位记法，前二十五项各贡献 $\frac{1}{2}$，凑出 $12.50$；后面无穷多轮的概率加总为 $2^{-25}$，乘以封顶奖金 $2^{24}$ 恰好补上 $0.50$，总期望骤降为 <strong><code>13.00</code></strong> 枚硬币！（若改用起步 $2$ 单位记法，同样在 $2^{24}$ 封顶，总期望则是 <strong><code>25.00</code></strong> 枚。）</p>
+<p>第二处，克拉默敏锐地指出：在饥肠辘辘的穷人眼里，头十枚金币能救命；可到了腰缠万贯的富翁手里，第两千万枚金币不过是多添一串账面数字。他尝试用平方根函数 $u(x) = \sqrt{x}$ 度量“真实满足感”，算出这个赌局的等价价值立刻收敛到了不到 $3$ 枚硬币——精确值等于 $\frac{3}{2}+\sqrt{2}\approx 2.9142$。</p>
+<p>真正把这个问题写进史册、并借期刊名头为它冠上“圣彼得堡”标签的，是 1738 年的丹尼尔·伯努利。当时他在俄国圣彼得堡帝国科学院发表拉丁文论文《风险度量新理论试探》（刊于《圣彼得堡帝国科学院论丛》第 5 卷，1954 年才由路易丝·索默完整译为英文刊于《计量经济学》）。丹尼尔把克拉默的直觉打磨得更加锋利：他提出“道德期望”概念，主张每新增一份微小财富带来的心理满足，大致反比于你原本已有的总财富 $W$。积分起来，财富的心理效用自然就是对数函数 $u(W) = \ln W$。</p>
+<p>不妨替他算一笔账。假设你原本拥有初始财富 $W_0$，把这局圣彼得堡赌局视作一份白送的礼物，问你最多愿意用多少确定现金 $c$ 来置换这份赌局。平衡方程写成：</p>
+$$\ln(W_0 + c) = \sum_{k=1}^{\infty} 2^{-k} \ln(W_0 + 2^{k-1})$$
+<p>左边是稳稳落袋后的总财富对数效用；右边是按每轮出现概率加权的赌局平均对数效用。只要两头相等，你对“拿现金 $c$”和“玩一局”便无差别。</p>
+<p>算出来的数字冷静得出奇。如果你身无分文（$W_0 = 0$），右侧化简为 $\ln 2 \sum_{k=1}^{\infty}(k-1)2^{-k}$。因为连续抛反面再出正面的平均等待次数恰好是 $1$ 次（等比差级数总和 $\sum k 2^{-k} = 2$，减去 $\sum 2^{-k} = 1$ 后正好余 $1$），所以右侧就是 $\ln 2$。你只肯接受 <strong><code>2.0000</code></strong> 杜卡特作为等价交换。要是你手头有 $10$ 杜卡特，$c$ 涨到 <strong><code>3.0431</code></strong>；有 $100$ 杜卡特，$c$ 才爬到 <strong><code>4.3894</code></strong>；哪怕你是揣着 $1{,}000$ 杜卡特的殷实商人，心里也只觉得它值 <strong><code>5.9723</code></strong> 杜卡特。就算你是坐拥 <strong><code>1,000,000</code></strong> 杜卡特的巨富，面对这个理论上期望无穷大的神仙赌局，你也顶多出 <strong><code>10.9372</code></strong> 杜卡特！稍微交代一句边界：算式里的 $c$ 衡量“白送一局值多少现金”，并没有把自掏本金扣款写进右侧对数；即便如此，这串数字也早已让“期望无穷大”在现实定价里彻底失灵。</p>
+<h3 id="sub-003">布丰的 2,048 局实物抛币与费勒的缓慢标尺</h3>
+
+<p>不过，老派赌徒心里多半还是不服气：对数函数不过是心理学猜测。要是我财大气粗，不讲什么效用满足感，就硬着头皮拿真金白银跟庄家连玩几万局，长期平均下来，总能把平均收益拉到上千杜卡特吧？</p>
+<p>1777 年，法国博物学家布丰（乔治-路易·勒克莱尔，1707—1788）懒得跟纸面哲学家打嘴仗，直接搬出了一件在当时极其罕见的新武器——<strong>实物统计模拟</strong>。他在《道德算术随笔》里记录了一项堪称人类历史上最早的蒙特卡洛式实验：找来一个孩子，老老实实抛硬币连玩 <strong><code>2,048</code></strong> 局（正好是 $2^{11}$）。</p>
+<p>孩子们抛出来的战绩一点也不浪漫。按首次正面出现的轮次 $k = 1, 2, \dots, 9$ 统计，各轮结束局数依次是 <strong><code>1,061、494、232、137、56、29、25、8、6</code></strong>。整整两千零四十八局下来，硬币连一次十连反面都没凑出来，最长只熬到了第 9 轮。庄家总共掏出去 <strong><code>10,057</code></strong> 埃居，平均每局仅仅 <strong><code>4.9106</code></strong> 埃居。要是哪位倒霉蛋信了“期望无穷大”，花一百埃居买一张门票，坐在桌旁连扔一下午硬币，八成得哭着回家。</p>
+<p>可问题并没有在这里画上句号。1945 年，克罗地亚裔美国概率论巨匠威廉·费勒（1906—1970）在《数理统计年刊》上发表了一篇精短却极具杀伤力的注记。他问了一个绕开心理学的新问题：<strong>就算没人谈效用，也没有人封顶庄家钱袋，连玩 $N$ 局后的总收益 $S_N$，到底按什么速度往上爬？</strong></p>
+<p>回想一下第5卷第3章的经典大数定律。只要单局期望 $\mathbb{E}[|X|]$ 有限，样本均值 $S_N / N$ 就会稳稳盯住那个有限常数。圣彼得堡游戏却打破了这条底线，单局期望是无穷大，所以 $S_N / N$ 会没完没了地往上飘，根本找不到任何固定终点。</p>
+<p>可费勒扭转了视角：既然“除以 $N$”压不住它，那我们给分母再多配一个慢吞吞增长的脚手架——$\log_2 N$！费勒证明，在起步 $1$ 单位记法下，圣彼得堡累计总收益满足如下弱大数标度律：</p>
+$$\frac{S_N}{N \log_2 N} \xrightarrow{P} \frac{1}{2} \quad (N \to \infty)$$
+<p>把这行公式拆成日常动作来看。$S_N$ 是你连玩 $N$ 局攒下的总奖金；$S_N / N$ 就是账面上的累计平均收益；箭头顶上的字母 $P$ 表示“依概率收敛”——意思是你随便挑一个庞大的局数 $N$，抽查一位普通玩家的平均收益，它十有八九会贴在 $\frac{1}{2}\log_2 N$ 这条曲线附近。</p>
+<p>这条曲线慢得出奇。把布丰实验的 $N = 2{,}048 = 2^{11}$ 代进去，理论典型标尺恰好是 $\frac{1}{2} \times 11 =$ <strong><code>5.5000</code></strong>，布丰孩子当年实测的 <strong><code>4.9106</code></strong> 几乎就贴着它躺着！哪怕你发了狠，连玩十万局（$N = 10^5$），理论典型平均收益 $\frac{1}{2}\log_2(10^5)$ 也不过区区 <strong><code>8.3048</code></strong> 杜卡特！你想靠平均每局多赚半个杜卡特，局数就得翻倍再翻倍。</p>
+<p>千万别被“弱”字骗了。强弱大数定律在这里分道扬镳：如果一位长寿赌客死死盯紧自己连续玩下去的一整条账本，<strong>强</strong>大数律根本不收敛！因为偶尔爆出的宇宙级罕见长反面序列，会把平均收益一次次猛烈拽穿任何常数天花板。</p>
+<p>下面这张博物馆全景展图（固定随机种子 <code>20260506</code>），一次摆开了本章三座主展厅的动态实验结果。这一节我们先紧盯左上角的<strong>面板 A</strong>，另外两块展板留在第 2 节和第 3 节慢慢逛。</p>
+<figure class="book-figure"><img src="assets/vol05_ch06_chance_paradoxes_museum.webp" alt="概率奇谈馆：期望发散、条件信息与连续对称性的三重直觉陷阱" loading="lazy" decoding="async" /><figcaption>概率奇谈馆：期望发散、条件信息与连续对称性的三重直觉陷阱</figcaption></figure>
+<p>面板 A 记录了五位虚拟赌客各自连玩十万局（$N = 10^5$）圣彼得堡游戏的累计均值轨迹。红色虚线就是费勒的典型标尺，一路慢悠悠地爬向 <strong><code>8.30</code></strong>；旁边那颗醒目的金星，标注着布丰 1777 年的 <code>2,048</code> 局实物实验均值 <strong><code>4.91</code></strong>。左上角的内嵌小图，则把丹尼尔·伯努利 1738 年的对数效用入场费曲线单独放大——横轴跨过六个数量级，从穷光蛋（$W_0=0$）拉到百万富翁（$W_0=10^6$），纵轴曲线却死死贴在 <code>2.00</code> 到 <code>10.94</code> 的低矮地板上。</p>
+<p>再看那五条彩色折线，它们活脱脱就是概率论最凶猛的一堂现场课：
+- 轨迹 #2 终值 <strong><code>9.3513</code></strong>，最大单局奖 <strong><code>65,536</code></strong>（第 17 次首现正面）；
+- 轨迹 #3 终值 <strong><code>7.2930</code></strong>，最大单局奖 <strong><code>8,192</code></strong>（第 14 次）；
+- 轨迹 #4 终值 <strong><code>9.5619</code></strong>，最大单局奖 <strong><code>131,072</code></strong>（第 18 次）；
+- 主强调轨迹 #5 终值 <strong><code>7.8522</code></strong>，最大单局奖 <strong><code>65,536</code></strong>（第 17 次）；
+- <strong>轨迹 #1</strong> 撞上了天大的运气：玩到第 <strong><code>75,038</code></strong> 局时，硬币连吐二十一次反面，第 $22$ 次才翻出正面，单局派彩 <strong><code>2,097,152</code></strong> 杜卡特，均值瞬间炸穿纵轴上限，终值依然高悬 <strong><code>30.9600</code></strong>。</p>
+<p>盯紧最后两个汇总数字：这五条轨迹终值的中位数是 <strong><code>9.3513</code></strong>，老老实实待在费勒标尺附近；可五条轨迹的算术均值，硬是被轨迹 #1 一人拽升到了 <strong><code>13.0037</code></strong>。</p>
+<p>这下你彻底看清圣彼得堡悖论的真面目了。它的期望之所以发散，并不是因为每一局都很肥美，而是因为<strong>一百万局里难得碰上一回的巨奖，硬把均值拽上了天，可绝大多数普通玩家的账本只看得到 $\frac{1}{2}\log_2 N$ 这条慢悠悠的爬坡线</strong>。</p>
+<h3 id="sub-004">对数没能杀死怪物：门格尔、冯·诺依曼与现实定价</h3>
+
+<p>故事还没讲完。要是你以为丹尼尔·伯努利 1738 年掏出对数函数 $\ln W$ 就把这头怪兽彻底关进了笼子，那就太小看数学家的造反本能了。</p>
+<p>1934 年，奥地利裔美国数学家卡尔·门格尔（1902—1985，著名经济学家卡尔·门格尔之子）在德文期刊《国民经济学杂志》上又递出了一把新改的价目表——他管这叫<strong>超级圣彼得堡悖论</strong>（这一叫法后来由诺贝尔经济学奖得主保罗·萨缪尔森，1915—2009，在 1977 年《经济文献杂志》的经典综述里正式推广）。</p>
+<p>门格尔的招数毒辣极了：你不是喜欢取对数来压扁奖金吗？那好，我不再付给你 $2^{k-1}$，我改付给你 $g(k) = e^{2^k}$！哪怕只是熬到第 $10$ 次才出正面，奖金就膨胀成了 $e^{1024}$ 杜卡特（远超可观测宇宙的原子总数）。现在再把你的对数效用套上去算期望：$\ln(e^{2^k})$ 正好把指数剥掉，又吐回 $2^k$；乘以概率 $2^{-k}$，每一项恒等于 $1$，加总之后，<strong>对数效用的“道德期望”照样炸成正无穷！</strong></p>
+<p>更狠的是，门格尔证明了这是一条普遍铁律：只要你的效用函数 $u(W)$ <strong>没有上界</strong>，庄家永远可以量身定制一份更疯狂的倍增价目表，令 $u(g(k)) \ge 2^k$，把你的期望效用重新炸穿。要想在纯数学意义上彻底封死这只怪物，只有两条路可走：要么效用函数自身必须<strong>有上界</strong>（人世间再庞大的数字，带给你的快乐也终究顶到天花板），要么承认现实宇宙里的财富与物理资源本身就有限。</p>
+<p>这股从 1713 年一路烧过来的追问，终于在二十世纪四十年代汇成了一套严谨的公理体系。1944 年，匈牙利裔美国数学全才约翰·冯·诺依曼（1903—1957）与德裔美国经济学家奥斯卡·摩根斯特恩（1902—1977）合著《博弈论与经济行为》，并在 <strong>1947 年</strong>第二版附录里补入了严格的期望效用公理化定理。他们不再空谈模糊的“心理快乐刻度”，而是从人对彩票组合的先后偏好出发，推导出一套可检验的效用函数。完整的公理推导和纳什均衡舞台，我们留到第5卷第10章再隆重揭幕。</p>
+<p>在迈向二号展厅之前，先把这一展厅的核心公式、记法换算和现实边界锁进下面这只硬核注记盒里。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong></span></div><div class="callout-body"><p><strong>一、两种起步记法的精确换算</strong>
+- <strong>本卷锁定约定（丹尼尔·伯努利 1738 &amp; 布丰 1777）</strong>：首次正面在第 $k$ 次（概率 $2^{-k}$）时，派彩 $X = 2^{k-1}$（<code>1, 2, 4, 8, ...</code>）。此时克拉默 $2^{24}$ 封顶期望为 $\sum_{k=1}^{25} \frac{1}{2} + 2^{24} \cdot 2^{-25} = 13.00$，费勒（1945）弱大数标尺为 $\frac{S_N}{N \log_2 N} \xrightarrow{P} \frac{1}{2}$。
+- <strong>双倍起步约定（费勒 1945 常用写法）</strong>：若改令 $X' = 2^k = 2X$（<code>2, 4, 8, 16, ...</code>），则所有派彩翻倍，$2^{24}$ 封顶期望变为 $25.00$，费勒弱大数标尺精确翻倍为 $\frac{S'_N}{N \log_2 N} \xrightarrow{P} 1$。两者完全等价，阅读外部文献时只需先核对“第 1 次正面付 $1$ 还是付 $2$”。</p>
+<p><strong>二、强弱大数律的分叉与超级悖论</strong>
+- 虽然 $S_N / (N\log_2 N)$ 在概率意义下贴着 $\frac{1}{2}$ 慢爬，但几乎必然（强意义）下它不会收敛：无穷多次罕见巨奖会反复把它顶破任意大于 $\frac{1}{2}$ 的常数（正如面板 A 中轨迹 #1 在 $n = 75{,}038$ 爆出 $k = 22$、单局 <code>2,097,152</code> 杜卡特所演示的那样）。
+- 门格尔（1934）构造任意无界效用函数 $u$ 对应的反例 $u(g(k)) \ge 2^k$，迫使严格期望效用理论面对“效用有界性”要求。</p>
+<p><strong>三、诚实边界：真实人类甚至不按凹效用出牌</strong>
+哪怕把效用函数压成有界又光滑的凹曲线，真实世界里的人类定价依旧会偏离数学模型。心理学家丹尼尔·卡尼曼（1934—2024）与阿莫斯·特沃斯基（1937—1996）创立的前景理论揭示：人在面对损失时会比面对等额收益痛得多，并且会对极小概率事件产生系统性的权重扭曲（比如既愿意买彩票又愿意买天价保险）。这部分心理偏差群像，已在第5卷第5章展开，并将在第5卷第10章进一步探讨。</p></div></aside>
+<p>走出圣彼得堡展厅时，你或许会松一口气：“好吧，只要奖金别瞎翻倍、分布别长出无穷肥尾，常识总该安全了吧？”</p>
+<p>先别松这口气。馆长已经推开了二号展厅的门。那里没有无穷大，没有亿万富翁，也没有几万局抛硬币——<strong>只有三扇刷着漆的木门、两只咩咩叫的山羊，和一辆闪闪发亮的汽车。</strong> 就连二十世纪最传奇的数学大师保罗·埃尔德什，都在这三扇门前狠狠栽了个跟头。</p>
+<h2 id="sec-02">第二节：蒙提霍尔三门问题——一万封愤怒来信、埃尔德什的屈服与主持人的信息之手</h2>
+
+<h3 id="sub-005">从三囚犯谜题到一万封咆哮来信</h3>
+
+<p>二号展厅冷清得像一座电视演播室。三扇紧闭的大门排成一排，背后藏着一辆汽车和两只山羊。没有发散级数，没有积分，甚至不需要知道什么是对数。小学生都能把题面复述出来，可就是这么一道看似白送分的小谜题，曾把近千名数学和物理博士激怒到提笔写信讨伐。</p>
+<p>这道谜题最早并非诞生在电视棚里，而是藏在冷冰冰的死囚牢房中。1959 年 10 月，美国《科学美国人》杂志“数学游戏”专栏大师马丁·加德纳（1914—2010）刊出了一则“三囚犯问题”：囚犯 A、B、C 中将有一人获赦，三人原本机会均等，各占三分之一；A 私下求狱卒透露“B 和 C 里注定要处死的那位”是谁，狱卒指认了 B。A 欣喜若狂，心想剩下自己和 C 两人，获赦机会升到了二分之一。加德纳冷冷地揭底：想多了，A 依然只有三分之一，真正飙升到三分之二的，是一直沉默不语的 C。</p>
+<p>1975 年，加州大学伯克利分校的生物统计学家史蒂夫·塞尔文（1941—2026）给这个老谜题换上了一套明亮的娱乐外壳。他借用了当时风靡美国的电视游戏节目《成交吧》（<em>Let's Make a Deal</em>）——主持人蒙蒂·霍尔（1921—2017，原名蒙特·哈尔佩林）的招牌桥段。塞尔文在《美国统计学家》上连发两封来信，首次正式构造并命名了“蒙提霍尔问题”。说来还有一段令人唏嘘的巧合：主持人蒙蒂·霍尔于 <strong>2017 年 9 月 30 日</strong>辞世，而把他的名字写进概率史的史蒂夫·塞尔文，恰好相隔九年，在 <strong>2026 年 9 月 30 日</strong>同一天离世。</p>
+<p>真正让这道题炸遍全美的火柴，燃于 <strong>1990 年 9 月 9 日</strong>。读者克雷格·F·惠特克给《游行》杂志的“问玛丽莲”专栏写信提问：假设你在电视节目里从三扇门中选了一扇，比如说 1 号门；知道门后情况的主持人接着打开另一扇门，比如 3 号门，露出里面的一只山羊，然后问你：“要不要改选 2 号门？”换门划算吗？</p>
+<p>专栏作家玛丽莲·沃斯·莎凡特（1946—至今）干脆利落地回答：<strong>应该换，换门赢车的概率是三分之二，坚持不换只有三分之一。</strong></p>
+<p>话音刚落，编辑部就被愤怒的信封淹没了。莎凡特随后收到了大约 <strong>10,000 封</strong>读者来信，里面有近 <strong>1,000 封</strong>署着博士学位头衔，绝大多数都在训斥她“根本不懂概率”。一位教授怒气冲冲地写道，全国已经够多数学盲了，她作为公众人物不该再带头散播错误；另一位写信劝她赶紧找本概率教科书补补课，还嘲讽说“也许女性看数学和男性不太一样”。他们心里敲的算盘整齐划一：3 号门已经排除，场上只剩 1 号门和 2 号门，车不是在这扇就是在那扇，各占百分之五十，换门纯粹多此一举！</p>
+<p>面对潮水般的嘲骂，莎凡特在 1990 年 12 月与 1991 年 2 月连续回信迎战。她甚至发动全美中小学教室做起了纸杯硬币实验：让学生们拿三只倒扣的纸杯，一只藏着硬币，两只空着，真刀真枪轮流玩“换”与“不换”。几个月内，各地教室寄回了数以千计的实测记录表，结果整齐得像用尺子画出来的——“换杯子”赢面牢牢钉在三分之二附近。可就算纸杯不会撒谎，依然有不少学院派读者倔强地咬定“这肯定是实验设计出错了”，可见老直觉扎得有多深。</p>
+<p>如果只是大众专栏吵架，倒也算不上奇谈馆镇馆之宝。真正耐人寻味的插曲，发生在约 <strong>1995 年</strong>（这段掌故后来收入保罗·霍夫曼 1998 年的传记《只爱数字的人》）。匈牙利数学传奇保罗·埃尔德什（1913—1996）听运筹学家安德鲁·瓦佐尼（1916—2003）聊起这个三门谜题时，竟然也一口咬定：<strong>“这不可能，换不换应该没区别！”</strong></p>
+<p>瓦佐尼赶紧在纸上画出决策树、列起条件概率，一条条替大师拆解。可埃尔德什盯着公式皱着眉，依然顽固地摇头。这里必须戳破一个流传甚广的温馨神话：埃尔德什<strong>并不是</strong>被哪道初等证明一下打动、当场折服的。瓦佐尼无奈之下，只好搬出电脑，敲了一段蒙特卡洛模拟程序，让机器连玩成千上万局，把“换门”与“不换”的胜率实打实打印出来。埃尔德什盯着屏幕上稳稳逼近 <code>2 : 1</code> 的结果，沉默半晌，才勉强承认自己判断失误。可即便认输，老爷子心里依然有点憋屈——他抱怨说，自己还是没觉得那背后藏着一眼看穿的通透直觉。</p>
+<p>埃尔德什为什么会被三扇小木门绊倒？其实，只要你把“对称”这个迷魂汤倒掉，换一个动作去看，那股一眼看穿的直觉马上就会冒出来。</p>
+<h3 id="sub-006">从一百扇门到贝叶斯：拆穿三扇门的魔术</h3>
+
+<p>别再盯着那三扇局促的木门死磕了。把规模拉大，再顺着主持人的动作与公式一路看下去，那只看不见的手就会彻底显现。</p>
+<p><strong>先把三扇门直接放大成一百扇门。</strong> 想象演播室里排开了一整排 100 扇门，只有 1 扇后面停着跑车，其余 99 扇后面全是山羊。你随手一指，选了 1 号门。此刻你心里再清楚不过：蒙中跑车的机会惨淡得可怜，只有 <strong><code>1%</code></strong>；而剩下那 99 扇没选的门，合起来囊括了 <strong><code>99%</code></strong> 的藏车概率。</p>
+<p><strong>再盯紧主持人的动作。</strong> 主持人绝不是蒙着眼乱逛。他兜里揣着答案清单，大步走进那 99 扇门之间，小心翼翼地避开跑车，一口气帮你拉开了 <strong>98 扇山羊门</strong>，只在走廊尽头孤零零留下一扇紧闭的 73 号门。然后他转身问你：“现在场上只剩你最初选的 1 号门，和我刻意留下的 73 号门。你要换吗？”</p>
+<p><strong>顺着筹码的去向盯住概率守恒。</strong> 你当初选的 1 号门，从头到尾没人碰过，关于它的新证据一根毛也没有——它依然寒酸地守着最初那 <strong><code>1%</code></strong>。那 99 扇门原本绑在一起拥有的 <strong><code>99%</code></strong> 总概率，也没有因为打开 98 扇门就凭空蒸发掉；它被主持人“避开汽车专门挑羊”的筛选动作，<strong>一口气全部挤压进了唯一幸存的 73 号门里</strong>！现在问你换不换，简直就像问你：“你要不要拿手里 <code>1%</code> 的票，去换对面 <code>99%</code> 的票？”哪怕是刚才写信骂人的博士，面对一百扇门，十有八九也会立刻点头狂奔向 73 号门。</p>
+<p>其实 3 扇门和 100 扇门，道理一模一样。把 3 种等可能的初始落点直接列在桌上，你甚至连乘法都不需要：
+- 情形一（概率 $\frac{1}{3}$）：你最初就瞎猫碰死耗子选到了<strong>汽车</strong>。主持人从剩下两只羊里随便开一扇，如果你换门，你<strong>输</strong>；坚持不换，你<strong>赢</strong>。
+- 情形二（概率 $\frac{1}{3}$）：你选了<strong>山羊甲</strong>。主持人绝对不能开汽车，也不能开你选的门，他别无选择只能开出山羊乙。如果你换门，你<strong>赢</strong>；坚持不换，你<strong>输</strong>。
+- 情形三（概率 $\frac{1}{3}$）：你选了<strong>山羊乙</strong>。主持人同样别无选择，只能开出山羊甲。如果你换门，你<strong>赢</strong>；坚持不换，你<strong>输</strong>。</p>
+<p>三局里面，换门整整赢了两局（只要你第一手选错，而第一手选错的概率本来就是 $\frac{2}{3}$，主持人就会贴心地把另一只羊剔除，等于把车白送到你面前）。</p>
+<p><strong>不妨请出反面教材“糊涂主持人”，直接戳破“剩两门就五五开”。</strong> 很多人心里还是犯嘀咕：等等，不管一百扇还是三扇，门确实已经开了呀，为啥不能重新算五五开？那就把刚才那位精明主持人请下台，换上一位<strong>糊涂主持人（英文常戏称为 Monty Fall，意思是“不小心滑倒撞开门”）</strong>。这位老兄根本不知道车在哪，闭着眼睛在剩下的 99 扇门里随便踹开了 98 扇——奇迹发生了，98 扇门后居然全是羊，他居然一次也没把车放跑！</p>
+<p>这个时候，剩下的 1 号门和 73 号门该怎么分？<strong>这一次，货真价实的 <code>50%</code> 对 <code>50%</code>！</strong> 因为你必须想明白：“一个瞎子连踹 98 扇门都没碰到车”，这件事本身就是一个震惊全场的超级好消息——它把你“当初运气爆棚、正好蒙中了 1 号门”的后验可能性猛烈拉高了 99 倍，恰好拉到和 73 号门平起平坐！</p>
+<p><strong>回到三扇门的标准版本，用两行贝叶斯公式呼应第5卷第4章。</strong> 设 $C_1, C_2, C_3$ 分别表示车在 1、2、3 号门背后，$O_3$ 表示“主持人打开了 3 号门并露出山羊”。你最初选了 1 号门，此时三扇门藏车的先验概率完全平等，都是 $\frac{1}{3}$。现在主持人确实开了 3 号门，我们来比一比三种假设各自产生“开 3 号门”这一证据的似然度：
+- 如果车在 3 号门（$C_3$）：知情主持人绝不会开门暴露汽车，似然度是 <strong>$0$</strong>；
+- 如果车在 1 号门（$C_1$）：2 号门和 3 号门都是羊，主持人随机二选一，开 3 号门的似然度是 <strong>$\frac{1}{2}$</strong>；
+- 如果车在 2 号门（$C_2$）：你占了 1 号门，车占了 2 号门，主持人<strong>别无选择</strong>，只能开 3 号门，似然度是 <strong>$1$</strong>！</p>
+<p>套用第5卷第4章的黄金口诀“后验赔率 $=$ 先验赔率 $\times$ 似然比”：假设 $C_2$ 对 $C_1$ 的先验赔率是 $1 : 1$，似然比是 $1 : \frac{1}{2} = 2 : 1$，于是后验赔率立刻翻成 <strong>$2 : 1$</strong>。归一化之后，车在 2 号门的概率正是 $\frac{2}{3}$，车在 1 号门的概率只剩 $\frac{1}{3}$！</p>
+<p>看清了吗？真正让概率倾斜的，并不是“3 号门里是羊”这句静态陈述，而是<strong>“主持人明明能挑、却刻意避开汽车开了 3 号门”这个动态筛选过程</strong>。主持人不是在扔骰子，他是在用眼睛挑羊。</p>
+<h3 id="sub-007">面板 B 实测与“无条件三分之二”的破产</h3>
+
+<p>请把目光移回第 1 节那张博物馆海报右上角的<strong>面板 B</strong>。同样在随机种子 <code>20260506</code> 下，我们让电脑连续跑了一万局（$N = 10{,}000$）三门模拟实验，同时运行标准版与糊涂版 Monty Fall。三条折线的走势，简直像一场毫不留情的处决：</p>
+<ul>
+<li>绿线是<strong>标准蒙提霍尔 · 换门</strong>：前几十局还上下晃荡，越过一千局之后便死死咬住三分之二虚线，最终停在 <strong><code>6,671 / 10,000 = 66.71%</code></strong>（理论 <code>66.67%</code>）；</li>
+<li>红线是<strong>标准蒙提霍尔 · 坚持不换</strong>：乖乖沉在底部，最终停在 <strong><code>3,329 / 10,000 = 33.29%</code></strong>（理论 <code>33.33%</code>）；</li>
+<li>橙线是<strong>糊涂主持人 Monty Fall · 换门</strong>：在一万局盲目踹门里，主持人约三分之一时候当场翻车暴露了汽车（局作废），剩下 <strong><code>6,695 / 10,000</code></strong> 局（<code>66.95%</code>，理论 <code>66.67%</code>）“意外”开了山羊门。而在这些幸存下来的有效局里，换门赢车次数是 <strong><code>3,366 / 6,695 = 50.28%</code></strong>（理论 <code>50.00%</code>），稳稳停在正中央！</li>
+</ul>
+<p>盯着那条绿线和橙线，正好可以击碎第二条流传极广的半吊子教条：<strong>许多科普书甚至教科书，只甩给学生一句“只要主持人开了山羊门，换门就无条件等于三分之二”，却把前提条件吃得一干二净。</strong></p>
+<p>1991 年 11 月，四位统计学家 J·P·摩根、N·R·查甘蒂、R·C·达希亚与 M·J·多维亚克（注意，这位约翰·P·摩根不是专写庞加莱猜想专著的拓扑学家约翰·摩根），联名在《美国统计学家》发表《成交吧：玩家的困境》，干脆利落地掀了桌子。他们指出，1990 年惠特克写给《游行》的那封原信，虽然交代了主持人知情，却<strong>漏掉了两条决定性的规则</strong>：第一，主持人是不是<strong>每次都必须</strong>开门并提供换门机会？第二，当两扇未选门背后都是山羊时，主持人是不是<strong>严格对半分</strong>地挑门？</p>
+<p>假设主持人虽然知道门后真相，却藏着一点偏心小习惯：当车在 1 号门（即 2、3 号门全是羊）时，他以概率 $q$ 打开 3 号门，以概率 $1 - q$ 打开 2 号门。只要 $q$ 不等于 $\frac{1}{2}$，你听到的答案就要变脸。把刚才的贝叶斯更新重新算一遍，精确结论收在下面这只直觉透视盒里。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong></span></div><div class="callout-body"><p><strong>偏心主持人与规则完备性的精确公式（Morgan 等，1991）</strong>
+设玩家首选 1 号门，主持人知情且必定打开一扇山羊门。当车确实在 1 号门时，他挑开 3 号门的概率为 $q \in [0, 1]$；当车在 2 号门时，他只能挑开 3 号门（概率为 $1$）；当车在 3 号门时，他绝不开 3 号门（概率为 $0$）。给定观测到“主持人开了 3 号门”（事件 $O_3$），换到 2 号门的后验胜率为：
+$$P(C_2 \mid O_3) = \frac{1 \cdot \frac{1}{3}}{1 \cdot \frac{1}{3} + q \cdot \frac{1}{3}} = \frac{1}{1 + q}$$
+拆开来看分子分母：分子对应“车在 2 号门（先验 $\frac{1}{3}$）且主持人必开 3 号门（似然 $1$）”；分母把这条路径与“车在 1 号门（先验 $\frac{1}{3}$）且主持人偏巧挑中 3 号门（似然 $q$）”相加，至于车在 3 号门那一项似然为 $0$，已自动消失。两端约掉公共的 $\frac{1}{3}$，胜负就全攥在主持人的偏好参数 $q$ 手里。
+把四个极端参数代进去，整座三门宇宙的谱系一目了然：
+- <strong>$q = 1/2$（对称均匀标准版）</strong>：$P(C_2 \mid O_3) = \frac{1}{1 + 1/2} = \frac{2}{3}$，这正是莎凡特给出的经典值；
+- <strong>$q = 1$（强迫症主持人：只要 3 号是羊就优先开 3 号）</strong>：当他居然开了 3 号门时，一点也不奇怪，你换门胜率直接回落到 $\frac{1}{1+1} = \frac{1}{2}$！（但反过来，一旦某天他居然破天荒开了 2 号门，就说明 3 号门里一定停着车，换到 3 号胜率飙至 <strong><code>100%</code></strong>！）
+- <strong>$q = 0$（偏爱 2 号门的主持人）</strong>：只要 2 号门是羊他必开 2 号；一旦某局他被迫开了 3 号门，那 2 号门必是车，换门胜率 <strong><code>100%</code></strong>；
+- <strong>规则缺口（恶意版“蒙蒂·恶魔”）</strong>：如果主持人只在你<strong>刚好选对车</strong>时才故意开门劝你换，选错时直接宣告游戏结束，那么一旦他开口问你换不换，换门胜率直接暴跌至 <strong><code>0%</code></strong>！</p></div></aside>
+<p>你瞧，就算不偏心，只要你把 $q$ 从 $0$ 拧到 $1$，换门胜率就在 $[\frac{1}{2}, 1]$ 之间整整横扫了一半的概率区间。更妙的是，即使面对一个偏心眼的主持人，<strong>在你还不知道他会开哪一扇门之前</strong>，“无条件采取换门策略”的整体期望胜率依然死死锁定在 $\frac{2}{3}$——因为只要你首手选了羊，他不管偏爱谁，都只能把车留给你！区别在于“已知他开了特定 3 号门”那一瞬间的条件概率。</p>
+<p>还有一个容易被人漏掉的彩蛋：<strong>要是把规则改成“再多加一扇门”，或者让主持人在你每次重选时连续开门呢？</strong> 假如总共有 $n$ 扇门，你先挑 $1$ 扇，知情主持人打开其余 $n-2$ 扇山羊门，只留一扇给你换，那么换门胜率恰好等于 $\frac{n-1}{n}$。$n=3$ 时是 $\frac{2}{3}$；$n=4$ 时涨到 $\frac{3}{4}$；$n=100$ 时就是刚才我们演过的 $\frac{99}{100}$！更有趣的是，如果总共有 $4$ 扇门，你先选 1 号门，主持人先开了 1 扇羊，问你要不要换；等你想清楚后再开第 2 扇羊，又问你要不要再换——最稳的策略其实是“憋到最后那一刻再换”。因为最后一次换门，可以一次性吃下前边所有没被你选中的门压缩出来的总权重。</p>
+<p>规则没有写全，概率就没有答案。这句话听起来像吹毛求疵，等我们跨进下一座展厅，你会发现它居然是一道关乎概率论生死存亡的铁律。</p>
+<h3 id="sub-008">为什么聪明的大脑也会在这里集体宕机？</h3>
+
+<p>临离开二号展厅前，我们不妨回头看一眼那上万封博士来信。为什么受过多年严格训练的头脑，会集体跌进同一条沟里？</p>
+<p>原因在于人类进化出来的一套省力快捷方式：<strong>等可能错觉</strong>。大脑看到眼前的静态画面里只剩下两扇门——旧的选择消失在背景里，剩下的对象刚好两个，而且我们一时分不清哪扇门后有车——便立刻自动给它们贴上 <code>50% / 50%</code> 的对称标签。大脑天生擅长处理“静态摆在桌上的苹果”，却极不擅长追问“到底是谁、按照什么规矩、把第三个苹果拿走的”。</p>
+<p>这恰好和第5卷第5章剖析过的统计陷阱（如医疗筛查、幸存者偏差与伯克森选择偏差）是亲兄弟：你看到的数据往往已经经过了一道看不见的筛选漏斗。只看幸存下来的样本，不问筛子是怎么摇的，聪明人照样会算出荒谬绝伦的答案。</p>
+<p>走出二号展厅，你大概会拍拍胸口，给自己立下一条新规矩：“明白了！以后算概率，一定先问清楚有没有主持人在背后偷偷筛选信息。”</p>
+<p>很好。现在请深吸一口气，跟着馆长推开<strong>三号展厅</strong>的橡木门。这间屋子静悄悄的，没有精明的主持人，没有偏心眼，也没有隐藏信息。桌上只有一张白纸、一支圆规，和一个听起来纯真得像幼儿园算术的提问：<strong>“在一个圆里随机画一条弦，它比内接正三角形边长更长的概率是多少？”</strong></p>
+<p>可就在这片看似毫无心机的几何白纸上，人类最古老的“等可能”信仰，彻底粉身碎骨。</p>
+<h2 id="sec-03">第三节：贝特朗奇论——当“随机画一条弦”同时算出三分之一、二分之一与四分之一</h2>
+
+<h3 id="sub-009">巴黎教室里炸碎“等可能”的粉笔头</h3>
+
+<p>跨进三号展厅，四周突然安静得能听见铅笔划过图纸的沙沙声。墙上没有电视机，没有扑克牌，只挂着三只一模一样的大圆盘。每个圆盘里都画着一个虚线内接正三角形。圆盘半径记作 $R$，正三角形的边长是 $L_* = \sqrt{3}R$。</p>
+<p>1888 年（扉页印作 1889 年），法国巴黎综合理工学院的数学教授约瑟夫·贝特朗（1822—1900）在高蒂埃-维拉尔出版社印行了《概率演算》。就在全书开篇第 4 到第 5 页，这位爱挑刺的法国老头儿随手抛出了一个不过几十个字的小问题：<strong>在一个圆里随机画一条弦，它的长度大于圆内接正三角形边长的概率是多少？</strong></p>
+<p>别小看这句短短的提问。在它诞生之前，欧洲数学界靠着皮埃尔-西蒙·拉普拉斯（1749—1827）确立的古典概率体系，安安稳稳过了大半个世纪。第5卷第2章已经讲过，拉普拉斯当年把概率定义为“有利情形数除以等可能情形总数”，还给“等可能”配了一把看似万能的尚方宝剑，叫作<strong>无差别原则</strong>——既然没有任何理由偏好某一种可能，那就默认大家机会均等。</p>
+<p>在有限枚骰子和六十四格棋盘上，这把剑还算好使。硬币两面差不多对称，骰子六面长得一般齐，扑克牌五十二张厚薄相同，把全部结果排成一列数一数个数，比例就稳稳当当落了出来。</p>
+<p>可一旦踏进<strong>连续无穷</strong>的几何平面，麻烦立刻爆表。一根线段上有无穷多个点，一个圆盘里能塞下无穷多条弦，再也没法把它们排成一二三四去数个数了。这时候，你该把“均等”贴在哪个变量头上？贴在圆周上的角度上？贴在弦到圆心的距离上？还是贴在弦中点落下的圆盘面积上？</p>
+<p>贝特朗甚至没有动用高等微积分，只用三段中学几何推理，当场算出了三个互相打架的答案：<strong>三分之一、二分之一、四分之一</strong>。最让人棘手的是，每一步推理单独拎出来看，都端正、光滑、合乎直觉，找不出半点算术破绽。</p>
+<h3 id="sub-010">三台物理机器：三分之一、二分之一与四分之一</h3>
+
+<p>想彻底看懂这三个答案为何能同时“正确”，先别把“随机”当成一个自带坐标的魔法词。你得把它翻译成具体的车间工程——<strong>到底是谁，造了一台什么物理机器，去生产这根弦？</strong></p>
+<p>现在把注意力移回第 1 节那张海报底部的<strong>面板 C</strong>。三个圆盘各自用固定种子 <code>20260506</code> 独立模拟了 <strong><code>20,000</code></strong> 条随机弦，橙色线代表长度大于 $\sqrt{3}R$ 的长弦，灰蓝色线代表较短的弦。不妨戴上安全帽，逐台参观这三台截然不同的“造弦机”。</p>
+<p><strong>第一台机器：圆周图钉机（答案：三分之一）。</strong>
+想象一块圆形软木板，你先在圆周边缘随便钉下两颗图钉，再拉一根橡皮筋把两颗钉子连成一条弦。因为整个圆盘绕圆心旋转起来毫无区别，我们可以先把木板转一转，让第一颗图钉稳稳停在正顶端的三角形顶点上。这样一来，决定弦长的唯一变量就是第二颗图钉的落点角度 $\theta$，它在整圈 $(0, 2\pi)$ 上均匀分布。</p>
+<p>什么时候拉出来的橡皮筋比正三角形边长更长？看面板 C1 里的扇形折线一眼便知：所有弦都从正顶端的那个固定顶点辐射出去。左右两条三角形斜边恰好把整圈圆弧劈成了三段等长圆弧——左边一段、右边一段、底下一段。只有当第二颗图钉落在正对面的底弧上时，拉出的橙色弦才比正三角形边长更长；落在左右两段弧上，拉出来的灰蓝弦全都偏短。三段等长圆弧里占了一段，理论概率毫不含糊地等于 <strong><code>1/3 = 33.33%</code></strong>。核对面板 C1 底部的实测框：两万条随机弦里，长弦恰好占了 <strong><code>6,584 / 20,000 = 32.92%</code></strong>！</p>
+<p><strong>第二台机器：平行压面尺（答案：二分之一）。</strong>
+换一台机器。这次我们把一把长直尺垂直架在圆盘的一条竖直半径上，让直尺沿这条半径匀速上下滑动，闭着眼在底部到顶端之间随机停下，然后顺着尺子画一条水平弦。弦的中点就落在那条竖直半径上，它到圆心的距离 $d$ 在 $[0, R]$ 区间上均匀分布。</p>
+<p>什么时候这条水平弦比正三角形边长更长？把正三角形的一条底边摆成水平，恰好平行于直尺。中学几何告诉我们，圆内接正三角形的中心到每条边的垂直距离，不多不少正好等于半个半径 $R/2$！看面板 C2，画着白色底框的 $-R/2$ 到 $+R/2$ 之间，一整条中央水平带全部染成橙色；靠近圆盘上下两端的帽子区域，全部染成灰蓝色。整条半径被正中劈成两半，一半赢、一半输，理论概率稳稳等于 <strong><code>1/2 = 50.00%</code></strong>。实测框给出的数字是：<strong><code>10,060 / 20,000 = 50.30%</code></strong>！</p>
+<p><strong>第三台机器：圆形飞镖机（答案：四分之一）。</strong>
+最后请出第三台机器。这次你把整个圆盘当成一块飞镖靶，保证飞镖均匀扎在圆盘面积上的每一个小格子里，绝不偏爱圆心，也不偏爱外环。每扎中一个黑点，你就以那个点作为唯一中点，画一条垂直于它与圆心连线的弦。（至于恰好扎中绝对圆心的情形，面积为零，概率为零，可以忽略。）</p>
+<p>什么时候这样画出来的弦长过 $\sqrt{3}R$？仔细一想，几何门槛其实跟第二台机器一模一样：<strong>弦的中点到圆心的距离必须小于 $R/2$</strong>。也就是说，飞镖必须扎进以圆心为中心、半径为 $R/2$ 的那个虚线小同心圆内部。</p>
+<p>可这一回，胜负不再按“长度”算账，而是按<strong>二维面积</strong>算账！一个半径缩小一半的小圆，面积会缩小几倍？圆面积和半径的平方成正比，半径砍半，面积直接砍成四分之一：$\frac{\pi (R/2)^2}{\pi R^2} =$ <strong><code>1/4 = 25.00%</code></strong>。看面板 C3，密密麻麻的小黑点均匀撒满整个大圆盘，外圈圆环面积是内圈小圆的三倍，所以绝大多数飞镖都落在了外环，催生出密密匝匝的灰蓝短弦；真正挤进中间小圆的橙色长弦稀稀拉拉。实测结果停在 <strong><code>5,032 / 20,000 = 25.16%</code></strong>！</p>
+<p>退后两步，把面板 C 里三只圆盘的几何性格并排看一看，真相简直跃然纸上：
+- 其实三台机器的胜负判决，在几何上是同一句话——<strong>弦是否切进了半径为 $R/2$ 的中心内切圆？</strong>
+- 面板 C1（图钉机）从顶端撒下整齐的扇形射线，正好三分之一的射线穿过了那个中心小圆，于是得到 <code>32.92%</code>；
+- 面板 C2（压面尺）只管把垂直方向切成匀称的薄片，整整一半薄片横穿中心小圆，于是得到 <code>50.30%</code>；
+- 面板 C3（飞镖机）按二维圆盘面积撒中点，中心小圆只占四分之一的面积，于是得到 <code>25.16%</code>！</p>
+<p>如果还嫌不过瘾，物理学里甚至存在<strong>第四台机器</strong>——比如先按长度均匀选取一条平行射线，再把整张圆盘当成接收均匀平行粒子束的靶子，这就又绕回了压面尺（<code>1/2</code>）；而如果你把圆盘摆在暗室中央，从圆周边缘随机挑一个入射点，再在 $\pm\frac{\pi}{2}$ 的夹角里均匀选一个折射角打入一束激光，出来的分布却又完全等价于图钉机（<code>1/3</code>）！就连弦在圆盘内部的平均长度，也会因为机器不同而大相径庭——在核反应堆中子输运或声学混响室计算里，套错了“随机弦”模型，算出来的平均自由程能差出一大截。</p>
+<p>所以，三台机器一台也没算错。错的是我们嘴里那个偷懒的词——“随便画一条”。在无限连续空间里，只要你不交代自己究竟搬出了哪一台机器，“随机”根本就不是一个完整的问题。</p>
+<h3 id="sub-011">庞加莱的沉思与球面上的姊妹警钟</h3>
+
+<p>贝特朗这一记响亮的粉笔头，直接把十九世纪末的概率论打醒了。法国数学全才昂利·庞加莱（1854—1912）敏锐地接过接力棒，在自己的《概率演算》讲义与科学哲学著作里反复追问：连续世界里的几何概率，究竟是什么东西？</p>
+<p>庞加莱一眼看透了病根。在有限世界里，更换标签不会改变计数结果；可在连续世界里，更换坐标系就是一次拉伸和压缩！你在圆周角度 $\theta$ 上贴上“均匀分布”的标签，觉得自己无比公正；可一旦把同一批弦改用中点到圆心的垂距 $d$ 来登记，角度靠近正底边那一块地方会被压扁，靠近正顶端那一块地方则会被拉长，原本平坦如镜的均匀密度立刻隆起成歪歪扭扭的山丘。换句话说，“没有理由区别对待”根本不能替你自动选中唯一坐标系——<strong>选坐标这一步，本身就已经偷偷夹带了私货。</strong></p>
+<p>更精彩的是，把视角抬升到三维球面，你就能听见贝特朗奇论在二十世纪回荡出的<strong>姊妹警钟</strong>。</p>
+<p>请回想第5卷第2章第 4 节讲过的那桩公案：安德烈·柯尔莫哥洛夫（1903—1987）在 1933 年那本 62 页小册子末尾，记下了著名的<strong>波莱尔-柯尔莫哥洛夫悖论</strong>。同样是在三维单位球面上均匀撒一颗点，如果问“已知这颗点恰好落在这条大圆上，各段位置的机会一样大吗？”——那里已经完整证明过：把大圆当成经线、用等宽经度橙瓣往零夹逼，条件密度正比于 $\cos\theta$，等于 $\frac{1}{2}\cos\theta$，偏向赤道；把同一条大圆当成赤道、用等宽平行纬带往零夹逼，条件密度却是常数 $\frac{1}{2\pi}$，处处一般大！</p>
+<p>我们绝不在这里重复展开经纬夹逼积分，只把两口大钟并排挂在一起敲响，听听它们的共鸣：
+- <strong>贝特朗奇论</strong>敲响第一声：谈论连续空间上的“随机对象”时，不先指明生成测度 $P$，同一个词就能分裂出三个答案；
+- <strong>波莱尔-柯尔莫哥洛夫悖论</strong>敲响第二声：就算全局测度 $P$ 已经焊死在球面上，一旦条件落在一个概率为零的曲线上，不先指明逼近族和子 $\sigma$-代数，条件密度照样分裂成两副面孔。</p>
+<p>难怪柯尔莫哥洛夫干脆划清了楚河汉界：纯数学只负责在<strong>已经给定</strong>概率空间 $(\Omega, \mathcal{F}, P)$ 之后做严格推演；至于眼前这个现实问题到底该给它装配哪一套 $P$，你得先去问问物理实验台上的那台机器。</p>
+<h3 id="sub-012">扔稻草能终结战争吗？杰恩斯与两位哲学家的交锋</h3>
+
+<p>听到这里，总有硬骨头的物理学家不服气。好吧，我既不用图钉机，也不用飞镖靶，难道大自然就没有一套最公正、最不带人工偏见的“随机扔线”标准吗？</p>
+<p>1973 年，美国物理学家与贝叶斯学派旗手埃德温·T·杰恩斯（1922—1998）在《物理学基础》发表名篇《适定问题》，向“贝特朗无解论”发起了正面冲锋。杰恩斯的思路帅气极了，像一场漂亮的物理学思想实验：</p>
+<p>想象你在教室地板上用粉笔画了一个圆。我退到五米外，闭着眼朝圆的方向随手撒一把笔直的长稻草，把每根压过圆盘的稻草都记作一条弦。现在请你问自己三个再朴素不过的问题：
+1. 如果我把地板上的圆往旁边<strong>平移</strong>半米，你蒙着眼撒稻草时根本不知道圆挪走了，圆内长弦的比例难道应该改变吗？不应该！
+2. 如果我把圆就地<strong>旋转</strong>三十度，比例应该改变吗？不应该！
+3. 如果我把圆的半径<strong>放大</strong>或<strong>缩小</strong>一倍（只要稻草依然足够长），比例应该改变吗？还是不应该！</p>
+<p>杰恩斯把“平移不变、旋转不变、尺度缩放不变”三条对称铁律翻译成积分方程，结果算出来一个令他振奋的结论：在前面三台机器里，<strong>只有方法二（垂距 $d$ 均匀分布）能同时扛住这三重对称检验！</strong> 不妨用直觉验算一下：为什么图钉机（方法一）不行？因为图钉固定在圆周上，把圆挪走半米，整套弦的锚点跟着硬生生挪走了，绝不可能满足平面自由撒线的不变性；为什么飞镖机（方法三）不行？因为它按大圆圆心画靶，一旦把圆往左挪或放大，原靶心外环和内圈的划分全部错位，密度也会跟着跑偏。唯有方法二——对应平面上到处一般粗细的平行线束——不管你怎么挪圆、转圆、缩放圆，长弦比例永远稳稳守在 <strong><code>1/2</code></strong>！杰恩斯甚至当真记录了学生往圆圈里扔扫帚梗的实验，实测长弦比例确实贴着一半上下摇晃。</p>
+<p>从此，不少贝叶斯拥趸把杰恩斯 1973 年的论文捧上神坛，宣称“他用变换群一锤定音，彻底终结了贝特朗奇论，二分之一才是唯一正解！”</p>
+<p><strong>慢着！这里正好藏着本章第三条强制辨伪。</strong> 杰恩斯的论证确实极富洞察力，可是他真的“唯一终结”了贝特朗奇论吗？并没有！</p>
+<p>1994 年，哲学学者路易·马里诺夫在《科学哲学》刊出《贝特朗奇论的一个消解》，旗帜鲜明地站出来捍卫“区分策略”。马里诺夫指出，杰恩斯的扔稻草实验确实漂亮，但它本质上只是在教室里搭起了<strong>一台特定物理机器</strong>（均匀散布的平面直线），恰好对应方法二。可是现实世界里完全可以造出别的同样“物理正当”的机器——比如往圆形靶盘发射散弹并按弹孔作垂线（得 $1/4$），或者从圆盘内壁发光体等角发射激光（得 $1/3$）。这些机器各有各的对称性，凭什么只许地板平移，不许靶盘均匀、不许光源等角？</p>
+<p>2007 年，英国哲学学者尼古拉斯·沙克尔在同一本《科学哲学》上发表长文，进一步解剖了“区分策略”与杰恩斯“适定化策略”的交锋。沙克尔尖锐地戳破了一层窗户纸：杰恩斯声称自己没带任何主观假设、全靠纯逻辑唯一锁定了 $1/2$，可实际上，只要他开口要求“实验结果不依赖圆的位置和大小”，他就早就暗地里偷偷选定了“平面撒线”那一套生成模型，并不能抹去不同生成机制对应不同概率空间的测度论事实。</p>
+<p>这场争论之所以迷人，正因为双方其实各有高明之处：工程和物理实验里，当你真的面对“不知圆在何处”的散射或撒线场景时，杰恩斯的变换群确实是一盏指路明灯；但在严格数学意义上，<strong>贝特朗并没有被谁推翻，他只是逼着人类学会了“先写清概率空间，再开口问答案”。</strong></p>
+<p>把三套几何推导与杰恩斯不变群核浓缩进下面这只硬核注记盒，方便你随时查验。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong></span></div><div class="callout-body"><p><strong>一、三大随机弦系综的精确几何判定</strong>
+设圆半径为 $R$，内接正三角形边长为 $L_* = \sqrt{3}R$。
+- <strong>方法一（随机端点）</strong>：固定一端，另一端极角 $\theta \sim U(0, 2\pi)$。弦长公式为 $L = 2R\sin(\theta/2)$。要使 $L &gt; \sqrt{3}R$，等价于 $\sin(\theta/2) &gt; \frac{\sqrt{3}}{2}$，即 $\theta \in \left(\frac{2\pi}{3}, \frac{4\pi}{3}\right)$，弧长占比 $\frac{2\pi/3}{2\pi} = \frac{1}{3}$。
+- <strong>方法二（随机半径垂距）</strong>：垂直距离 $d \sim U(0, R)$，弦长公式为 $L = 2\sqrt{R^2 - d^2}$。要使 $L &gt; \sqrt{3}R$，平方后化简为 $R^2 - d^2 &gt; \frac{3}{4}R^2 \iff d &lt; \frac{R}{2}$，占比 $\frac{1}{2}$。
+- <strong>方法三（圆盘面积均匀随机中点）</strong>：在极坐标下，面积微元是 $r\,dr\,d\phi$——越往外圈周长越长。若要保证撒点按面积均匀，半径的累积分布须满足 $(r/R)^2 = U$（其中 $U \sim U(0,1)$），故采样公式须取 $r = R\sqrt{U}$ 而方位角 $\phi \sim U(0, 2\pi)$。长弦充要条件仍是 $r &lt; \frac{R}{2}$，等价于 $U &lt; \frac{1}{4}$，占比 $\frac{1}{4}$。</p>
+<p><strong>二、杰恩斯（1973）欧氏不变群核简证</strong>
+在二维平面上，任意一条直线可由原点到该直线的垂距 $d \ge 0$ 与法线倾角 $\alpha \in [0, 2\pi)$ 唯一刻画。要求平面直线密度 $f(d, \alpha)\,dd\,d\alpha$ 在旋转 $\alpha \mapsto \alpha + \alpha_0$ 与平移 $(x_0, y_0)$ 下保持形式不变，积分方程唯一允许的非零局部测度（忽略总常数）正是勒贝格均匀测度 $f(d, \alpha) = \mathrm{const}$。把这群直线截入半径 $R$ 的圆内，便自动得到 $d \sim U(0, R)$，同时连尺度缩放不变性也一并满足，导出 $P = \frac{1}{2}$。</p>
+<p><strong>三、跨章姊妹警钟</strong>
+正如第5卷第2章第 4 节已证明的波莱尔-柯尔莫哥洛夫悖论（球面大圆作为经线得 $\frac{1}{2}\cos\theta$，作为赤道得 $\frac{1}{2\pi}$），连续空间里的“均匀”与“条件”绝非自带唯一答案，必须显式锚定 $(\Omega, \mathcal{F}, P)$ 与逼近机制。</p></div></aside>
+<p>三座镇馆主展厅，至此已经逛完。一个炸碎“无穷期望等于天价”，一个炸碎“剩两扇门必五五开”，一个炸碎“连续空间自带唯一等可能”。</p>
+<p>且慢去出口拿外套。馆长轻轻推开走廊侧面一扇半掩的小木门，冲你眨了眨眼：“偏厅里还摆着两只小展柜。别小看它们——那里面装的，正是前三座主展厅生出来的两个怪胎混血儿。”</p>
+<h2 id="sec-04">第四节：奇谈馆的偏厅——两信封悖论、睡美人苏醒之谜与“等可能”的幽灵</h2>
+
+<h3 id="sub-013">偏厅一：永远值得换？两信封悖论的障眼法</h3>
+
+<p>推开侧厅木门，头顶垂着一盏暖黄色吊灯。第一只玻璃展柜里并排躺着两只牛皮纸信封，外观一模一样，封口都盖着蜡印。馆长告诉你：里面装着两笔现金，<strong>一只信封里的钱数恰好是另一只的两倍</strong>。你随手抓起一只攥在手里，还没拆开。这时馆长笑眯眯地问：“要不要趁现在跟桌上那只换一下？”</p>
+<p>直觉立刻大喊：有啥好换的？两只一模一样，换来换去还不是五五开！</p>
+<p>偏偏桌边贴着一张诱人得发慌的计算纸条。纸条上是这么算的：“假设你手里攥着的那只信封里有 $x$ 元。桌上另一只信封有一半机会装着大款，也就是 $2x$ 元；还有一半机会装着小款，也就是 $\frac{x}{2}$ 元。那么换过去之后的期望金额是：”</p>
+$$\mathbb{E}_{\mathrm{switch}} = \frac{1}{2}(2x) + \frac{1}{2}\left(\frac{x}{2}\right) = \frac{5}{4}x = 1.25x$$
+<p>逐项看这行迷惑人的算式：左侧符号代表“选择交换之后能拿到的期望金额”；右侧第一项对应“手里这只是小信封，换过去金额翻倍变成 $2x$”，第二项对应“手里这只是大信封，换过去金额减半变成 $\frac{x}{2}$”。两者各乘以 $\frac{1}{2}$ 加在一起，竟然冒出了 $1.25x$！</p>
+<p>这一算不得了。你连信封都没拆，一换手似乎就白赚 <strong><code>25%</code></strong>！更荒唐的是，等你真的换完，手里拿起了另一只新信封，你可以把新信封里的钱重新叫作 $y$，再套一遍完全一模一样的算式，又算出再换回去还能再赚 <strong><code>25%</code></strong>！照这个逻辑，你就能像永动机一样在两只信封之间疯转到天荒地老。</p>
+<p>这桩迷人的鬼打墙，学术源头能追到 1930 年。比利时数学家莫里斯·克拉伊奇克（1882—1957）出版趣味名著《游戏的数学》，在书里设计了一个“领带悖论”。两位富商比谁的领带更贵，偏偏约定输家拿走对方更贵那条。两人都暗自得意：“我就算输了，不过赔掉自己这条便宜货；可一旦赢了，拿到的却是对方那条更贵的！这么算下去稳赚不赔。”到二十世纪八十年代末，这桩悖论脱下领带，装进两只牛皮纸信封，成了哲学与概率期刊里的常客。</p>
+<p>拿放大镜一照，纸条上那行看起来人畜无害的式子，其实同时踩中了<strong>三颗暗雷</strong>，而且恰好把前面一、三两座主展厅串联了起来！</p>
+<p><strong>第一颗暗雷：偷换变量名。</strong>
+别被那个无辜的字母 $x$ 骗了！假设庄家装信封时，真正先塞进去的较小数额是 $m$，较大数额则是 $2m$。当你手气好拿到<strong>大信封</strong>时，里面的钱数是 $2m$，此时换过去会<strong>亏掉 $m$</strong>；当你手气差拿到<strong>小信封</strong>时，里面的钱数是 $m$，此时换过去会<strong>赚到 $m$</strong>。一边赚 $+m$，一边亏 $-m$，两边等概率加起来，期望收益恰好是 $\frac{1}{2}(+m) + \frac{1}{2}(-m) = 0$，一分钱也没有多出来！</p>
+<p>纸条上的骗局到底骗在哪儿？它悄悄让同一个字母 $x$ 在两个平行宇宙里扮演了两种截然不同的金额：前一半假设里，$x$ 指的是小额 $m$（所以另一只是 $2m$）；后一半假设里，$x$ 却摇身变成了大额 $2m$（所以另一只是 $m$）！把两套压根不是同一个数值的东西硬合并成同类项 $\frac{5}{4}x$，就像把“半颗苹果加半颗西瓜”算成“一颗又大又甜的水果”一样荒谬。</p>
+<p><strong>第二颗暗雷：幽灵先验（遥呼贝特朗奇论）。</strong>
+聪明人立刻会反问：“慢着！假如我真的拆开信封，实打实瞄了一眼，里面确实躺着 <strong><code>100</code></strong> 块整钞！现在 $x = 100$ 是一个钉死的具体数字，绝没有偷换变量了吧？那桌上另一只信封里，不还是要么 <code>200</code>、要么 <code>50</code> 吗？如果 <code>200</code> 和 <code>50</code> 机会均等，我换过去还是白赚 <code>25</code> 块呀！”</p>
+<p>不妨先拿一个<strong>有上限的真实小游戏</strong>试一试，保证你当场恍然大悟！假设庄家只准备了三档配对：<code>(10, 20)</code>、<code>(20, 40)</code>、<code>(40, 80)</code>，每档概率各占三分之一。你随机抓起一只拆开看：
+- 看见 <strong><code>10</code></strong> 元：另一只必是 <code>20</code> 元，换过去稳赚 <strong><code>+10</code></strong>；
+- 看见 <strong><code>20</code></strong> 元：它既可能来自 <code>(10, 20)</code>，也可能来自 <code>(20, 40)</code>，机会各半。换过去一半可能是 <code>10</code>、一半可能是 <code>40</code>，期望变成 <code>25</code> 元，净赚 <strong><code>+5</code></strong>；
+- 看见 <strong><code>40</code></strong> 元：同样可能来自 <code>(20, 40)</code> 或 <code>(40, 80)</code>，换过去期望变成 <code>50</code> 元，净赚 <strong><code>+10</code></strong>；
+- 可一旦看见 <strong><code>80</code></strong> 元：它触顶了！另一只必是 <code>40</code> 元，换过去稳亏 <strong><code>-40</code></strong>！</p>
+<p>你看清账面背后那个隐蔽的真相了吗？在 <code>10</code>、<code>20</code>、<code>40</code> 这三个位置上，拆开一看都像“稳赚”；唯独在最高边界 <code>80</code> 元那一格（出现概率只有六分之一），一口气吐出了 <code>-40</code> 的巨亏。把六种等概率抓法逐一排开求和：
+- 抓到 <code>(10, 20)</code> 里的 <code>10</code> 赚 <code>+10</code>，抓到 <code>20</code> 亏 <code>-10</code>；
+- 抓到 <code>(20, 40)</code> 里的 <code>20</code> 赚 <code>+20</code>，抓到 <code>40</code> 亏 <code>-20</code>；
+- 抓到 <code>(40, 80)</code> 里的 <code>40</code> 赚 <code>+40</code>，抓到 <code>80</code> 亏 <code>-40</code>。</p>
+<p>全部六种情形加权平均，不多不少正好归零！那笔藏在边界处的 <code>-40</code> 巨亏，刚好把前面三个位置上的欢喜全数抹平。</p>
+<p>要想彻底消灭那个“触顶巨亏”的边界，让“不管你看到 $100$ 块、$1{,}000$ 块还是 $10^{100}$ 块，另一只为 $2x$ 和 $x/2$ 的机会都一模一样”，庄家就必须有本事在整条正半轴 $(0, \infty)$ 上完全均匀地抽签！</p>
+<p>三号展厅的贝特朗幽灵瞬间飘进了偏厅。在无限延展的正实数轴 $(0, \infty)$ 上，根本<strong>不存在</strong>合法的均匀概率分布。道理简单到残酷：每一段等长格子若都分到相等正概率，无穷多格相加总概率就冲破正无穷；若每格都分到零，相加总概率又是零，永远凑不成 $1$！只要回到现实世界，庄家口袋一定有上限，拆开看见大额钞票就该老老实实留着别换。</p>
+<p><strong>第三颗暗雷：重尾无穷大（遥呼圣彼得堡悖论）。</strong>
+慢着，故事还能再翻转半圈！就算禁用违法的均匀分布，数学家能不能老老实实构造一个<strong>完全合法、总概率严格等于 $1$</strong> 的分布，令你不管拆开看见多少钱，换过去算出来的期望竟然真的<strong>永远高于手里这一笔</strong>？</p>
+<p>答案出人意料：<strong>还真能！</strong></p>
+<p>不妨现场搭一套合法机关。让庄家先按几何分布抛硬币决定小信封里的钱数 $Y = 2^n$（$n = 0, 1, 2, \dots$），并按以下公式赋予出现概率：</p>
+$$p_n = \frac{1}{3}\left(\frac{2}{3}\right)^n$$
+<p>拆解每个符号：$n$ 是非负整数编号，决定小信封里的奖金翻倍几次（$n=0$ 为 $1$ 元，$n=1$ 为 $2$ 元，依此类推）；$p_n$ 就是抽中这档奖金的概率。因为这是首项 $\frac{1}{3}$、公比 $\frac{2}{3}$ 的等比数列，从 $n = 0$ 加到无穷大，总和正好等于 $\frac{1/3}{1 - 2/3} = 1$，完全符合柯尔莫哥洛夫公理！</p>
+<p>现在你抓起一只信封拆开看了一眼：
+- 如果里面正好是 $1$ 元（即 $n = 0$），它必定是小信封，另一只稳稳装着 $2$ 元，条件期望是 $2 &gt; 1$，<strong>必换</strong>；
+- 如果里面装着 $x = 2^n$ 元（$n \ge 1$），那么“手中这只是小信封（另一只是 $2x$）”与“手中这只是大信封（另一只是 $x/2$）”各自对应的先验权重，正好就是 $p_n$ 与 $p_{n-1}$。两者的比值等于 $\frac{2}{3} : 1 = 2 : 3$！归一化之后，另一只信封里装着 $2x$ 的概率为 $\frac{2}{5}$，装着 $x/2$ 的概率为 $\frac{3}{5}$。算一下换封后的条件期望：</p>
+$$\mathbb{E}[Z \mid X = 2^n] = \frac{2}{5}(2x) + \frac{3}{5}\left(\frac{x}{2}\right) = \frac{11}{10}x &gt; x$$
+<p>逐符号拆开看：$X$ 是你手里已经拆开的那只信封金额，$Z$ 是桌上没拆开的另一只信封金额；竖线右边写着观测到的具体数值 $X = 2^n$（简记为 $x$）。右侧两项分别把“翻倍变成 $2x$”和“减半变成 $x/2$”乘上各自的后验概率 $\frac{2}{5}$ 与 $\frac{3}{5}$，合起来刚好等于 $\frac{4}{5}x + \frac{3}{10}x = \frac{11}{10}x$！</p>
+<p><strong>无论你拆开看到的是 $2$ 块、$1{,}024$ 块还是一百亿</strong>，算出来的换封条件期望都稳稳多出 <strong><code>10%</code></strong>！这下不换难道真成傻瓜了？</p>
+<p>别慌，请一号展厅的圣彼得堡怪兽出来验明正身。算一算小信封金额的总体数学期望 $\mathbb{E}[Y]$：</p>
+$$\mathbb{E}[Y] = \sum_{n=0}^{\infty} \frac{1}{3}\left(\frac{2}{3}\right)^n \cdot 2^n = \frac{1}{3}\sum_{n=0}^{\infty}\left(\frac{4}{3}\right)^n = +\infty$$
+<p>公式里每一项都是“小信封概率 $p_n$ 乘以金额 $2^n$”。因为概率只以 $\frac{2}{3}$ 的速度衰减，金额却以 $2$ 倍速度暴涨，两者一乘变成公比 $\frac{4}{3} &gt; 1$ 的发散级数，总期望直接炸成正无穷！</p>
+<p>这一下子就水落石出了。这套“永远值得换”的机关，本质上是一张披着牛皮纸外衣的圣彼得堡赌票。你不能因为每次拆开看都觉得“赚了十分之一”，就推出“总体上 $\mathbb{E}[Z] &gt; \mathbb{E}[X]$”——两只信封的总体期望双双发散为正无穷，而<strong>正无穷减正无穷在数学上是没法做减法的</strong>！至于不拆封直接问要不要换，两只信封完全对称，换和不换依旧一模一样。现实里没有哪家银行印得出无限钞票，只要一加上资金上限，那个“永远值得换”的魔法就瞬间消失得无影无踪。</p>
+<h3 id="sub-014">偏厅二：星期一醒来的睡美人，硬币朝上的概率是多少？</h3>
+
+<p>告别两只牛皮纸信封，偏厅尽头还有一张挂着天蓝色帷幔的软床。展柜铭牌上写着一个如童话般柔和、却让二十一世纪概率哲学界吵了二十多年的名字：<strong>睡美人问题</strong>。</p>
+<p>2000 年，美国普林斯顿大学哲学家亚当·埃尔加在期刊《分析》发表短文《自我定位信念与睡美人问题》，正式引爆了这场至今未歇的大论战。规则干净利落，像一场精致的记忆抹除实验：</p>
+<p>周日晚上，研究团队请睡美人躺下入睡。等她睡熟，研究者偷偷抛一枚绝对均匀的公平硬币。
+- 如果硬币<strong>正面朝上</strong>：团队只在<strong>星期一</strong>叫醒她一次，问她一个问题：“此时此刻，你认为周日那枚硬币是正面朝上的概率是多少？”答完让她再睡过去，周三实验彻底结束。
+- 如果硬币<strong>反面朝上</strong>：团队在<strong>星期一</strong>叫醒她一次，问完同一个问题后，给她喝下一杯温和的<strong>遗忘药水</strong>——药效精准抹去她关于星期一醒来这件事的全部记忆。等到<strong>星期二</strong>，团队再叫醒她一次，问她一模一样的问题，周三结束实验。</p>
+<p>睡美人事先对整套实验规矩了如指掌。可惜她没有闹钟，没有日历，也闻不出药水味。现在她揉着惺忪睡眼被叫醒了。请你替她回答：<strong>硬币正面朝上的概率（主观信念度），应该是二分之一，还是三分之一？</strong></p>
+<p>先用一张清爽的小表，把全部可能落入的清醒场景摆在眼前：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>周日硬币结果</th>
+<th>星期一是否醒来</th>
+<th>星期二是否醒来</th>
+<th>睡美人睁眼时能区分哪一天吗？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>正面（概率 $1/2$）</strong></td>
+<td>醒来（场景 A）</td>
+<td>熟睡，不醒</td>
+<td>无法区分，以为可能是 A、B、C 任一</td>
+</tr>
+<tr>
+<td><strong>反面（概率 $1/2$）</strong></td>
+<td>醒来（场景 B）</td>
+<td>失忆后再醒（场景 C）</td>
+<td>无法区分，以为可能是 A、B、C 任一</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个问题最迷人也最折磨人的地方在于：两大阵营都请出了响当当的逻辑高手，而且各自听起来都无懈可击。</p>
+<p><strong>“二分之一派”的铁证：</strong>
+听好了！周日抛硬币之前，睡美人明明知道正面朝上的概率是 $\frac{1}{2}$。接着她醒过来了。可她提前早就知道，<strong>不管硬币是正是反，周三前自己都至少会醒来一次</strong>！换句话说，“我现在醒着”根本不是一条能帮她区分正面还是反面的新证据。既然没收到关于硬币的任何新信息，凭什么把原来的 $\frac{1}{2}$ 改掉呢？这就跟三门问题里主持人还没开门之前一样，信念理应死死停在 <strong><code>1/2</code></strong>！</p>
+<p><strong>“三分之一派”（埃尔加本人领衔）的铁证：</strong>
+别急，请把实验连续做 <strong><code>1,000</code></strong> 轮。大约 <code>500</code> 轮是正面，一共产生 <code>500</code> 次“正面醒来”（全是场景 A）；大约 <code>500</code> 轮是反面，因为每轮醒两次，一共产生 <strong><code>1,000</code></strong> 次“反面醒来”（<code>500</code> 次场景 B 加 <code>500</code> 次场景 C）！整整 <strong><code>1,500</code></strong> 次清醒时刻排成一列，其中只有 <strong><code>500</code></strong> 次对应硬币正面——实打实的比例是 $500 / 1{,}500 =$ <strong><code>1/3</code></strong>！</p>
+<p>更令“二分之一派”坐立不安的是埃尔加补上的“星期一提示”推理。假设睡美人刚睁眼时，研究者先递过一张纸条：“今天确实是星期一。”这一来，场景 C（反面加星期二）被瞬间划掉了，剩下的只有同样可能的场景 A（正面加星期一）与场景 B（反面加星期一），此刻她的信念理应稳稳回到 $\frac{1}{2}$。</p>
+<p>现在倒过来想！<strong>既然得知“今天是星期一”这条额外消息，会把你心里对正面的信心抬高到 $\frac{1}{2}$，那就说明在你还没拿到纸条之前，你心底挂着的信念原本就低于 $\frac{1}{2}$——恰好就是 $\frac{1}{3}$！</strong> 听上去，这跟二号展厅里主持人开门泄密、改变后验概率的戏法像极了！</p>
+<p>要是再引入“真金白银对赌”呢？连下注检验都吵成了一锅粥：
+- 如果庄家约定<strong>每次醒来</strong>都邀她下注赌正面，反面轮她会被迫连押两次，只有押“赔率按 $1 : 2$（即主观概率 <strong><code>1/3</code></strong>）”才不会稳亏；
+- 可如果庄家约定只在<strong>整轮实验里随机挑一次</strong>（或者干脆看周三结算总盈亏），反面轮和正面轮各算一回，支持 <strong><code>1/2</code></strong> 的学者立刻指出，按总轮次算账她并不吃亏！</p>
+<p>看到这里，你大概忍不住要催问：别卖关子了，最后到底谁赢了？</p>
+<p>对不起，这座展柜特意挂了一张透明的“诚实标签”：<strong>时至今日，哲学界与概率论界对睡美人问题依然没有单一的定论！</strong> 它之所以卡得如此彻底，是因为睡美人把概率论逼进了一个古典框架从未真正想透的盲区：<strong>自我定位信念</strong>。当你失忆到连“此刻的我是周二还是周一”都分不清时，贝叶斯更新的对象究竟是一枚客观不变的物理硬币，还是你在时间流里随机落下的某一个“清醒瞬间”？只要这一步定义尚未统一，二分之一与三分之一就各自自洽、谁也杀不死谁。</p>
+<h3 id="sub-015">偏厅的回音：三大展品并非各自孤岛</h3>
+
+<p>站在这座侧厅的中央回头望一眼，你会忽然笑出来：刚才逛过的五件展品，哪里是东拼西凑的五个脑筋急转弯，它们根本就是同一棵大树上的五根枝杈！</p>
+<ul>
+<li><strong>两信封悖论</strong>一只手牵着<strong>圣彼得堡悖论</strong>（合法重尾分布下期望双双发散，让你没法用 $\infty - \infty$ 下结论），另一只手牵着<strong>贝特朗奇论</strong>（$(0, \infty)$ 上压根不存在均匀先验）；</li>
+<li><strong>睡美人问题</strong>则死死扣住<strong>蒙提霍尔三门问题</strong>（核心都在于观测瞬间究竟产生了怎样的信息筛选，以及“问题问的究竟是哪种参考系”）。</li>
+</ul>
+<p>馆长拉动门边黄铜拉铃，清脆的叮当声响彻展馆。闭馆前最后十分钟，我们移步出口大厅。那里没有新悖论，只有一张把五件展品全部钉在墙上的总诊断表，以及三把能让你随身装进口袋、终生防雷的“拆雷钳”。</p>
+<h2 id="sec-05">第五节：三把拆雷钳与诚实边界——走出直觉泥潭，迈向随机过程与重尾风暴</h2>
+
+<h3 id="sub-016">出口大厅：五座奇谈的总诊断矩阵</h3>
+
+<p>出口大厅宽敞明亮。正对着大门的石墙上，不再挂着硬币、木门、圆盘或信封，而是刻着一张简洁的对照清单。把一路走来看过的五件奇谈并排放在灯光下，它们各自藏着的陷阱一眼望穿：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>展品名称</th>
+<th>炸碎的常识直觉</th>
+<th>真正隐藏的数学病根</th>
+<th>拆雷解法与核心工具</th>
+<th>历史引爆节点与现代回响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>圣彼得堡悖论</strong></td>
+<td>期望越大甚至无穷大，就越该掏天价买单</td>
+<td>尾部概率衰减与奖金翻倍抵消，均值发散且远高于中位数</td>
+<td>费勒 $\frac{1}{2}\log_2 N$ 标尺、有界效用与资金封顶</td>
+<td>1713—1947；金融肥尾风险与期望效用公理</td>
+</tr>
+<tr>
+<td><strong>蒙提霍尔三门</strong></td>
+<td>场上只剩两个选项，胜率必然各占一半</td>
+<td>忽视主持人“知情避车挑羊”的主动信息筛选动作</td>
+<td>贝叶斯似然比 <code>2:1</code>、先核查主持人的选门规则</td>
+<td>1959—1995；医疗筛查偏差与条件信息泄露</td>
+</tr>
+<tr>
+<td><strong>贝特朗奇论</strong></td>
+<td>几何连续空间里存在天然唯一的“随机”</td>
+<td>无差别原则在连续无穷空间失灵，不同生成机对应不同测度</td>
+<td>先显式锚定 $(\Omega,\mathcal{F},P)$ 与物理生成装置</td>
+<td>1888—2007；贝叶斯先验参数化与高维采样</td>
+</tr>
+<tr>
+<td><strong>两信封悖论</strong></td>
+<td>不拆封也能算出“换过去稳赚百分之二十五”</td>
+<td>偷换条件变量 $x$；$(0,\infty)$ 无均匀先验；重尾期望双发散</td>
+<td>固定底数 $m$ 写清对称性，排查先验界与可积性</td>
+<td>1930 领带原型；跨学科条件期望误用警报</td>
+</tr>
+<tr>
+<td><strong>睡美人问题</strong></td>
+<td>没收到关于硬币的新证据，信念绝不会变</td>
+<td>失忆下自我定位信念与“按轮 vs 按次”参考系分歧</td>
+<td>明确问题问的是客观硬币，还是随机抽取的清醒瞬间</td>
+<td>2000 埃尔加；学界至今尚无单一哲学定论</td>
+</tr>
+</tbody>
+</table></div>
+<p>回头看这张表，最让人释然的一点在于：这五件奇谈没有一件是“概率论自相矛盾、算错了数”。恰恰相反，<strong>每一次翻车，都是数学老老实实执行了我们含糊不清的指令</strong>。人类大脑是在石器时代的部落里进化出来的，习惯了数得清的果子、有限的野兔和对称的小石子；一旦把这副旧眼镜戴上无穷肥尾、博弈对手和连续几何，镜片当然要起雾。</p>
+<h3 id="sub-017">装进口袋的三把拆雷钳</h3>
+
+<p>既然直觉会起雾，逛完奇谈馆总不能空手出门。下次在新闻报道、投资合同、人工智能论文或是日常吵架里，碰到任何让你觉得“这数字怎么邪门到违背常识”的概率结论，不妨先掏出下面这三把随身拆雷钳，依次夹一遍。</p>
+<p><strong>第一把钳子：核查期望与尾分布（防圣彼得堡型陷阱）。</strong>
+面对光鲜的“平均回报率”，先冷静核查三个短问题：第一，这组数据的平均值在数学上真的收敛吗，还是被极少数天文数字事件拽上天的？第二，平均值和中位数差了多远——普通参与者拿到手的，更接近中位数、费勒那种慢悠悠的典型爬坡线，还是那个几乎碰不到的平均值？第三，如果游戏真遇上爆雷赔付，庄家兜里到底有没有那么多真金白银，你自己又能不能熬过连输几十局的现金流低谷？</p>
+<p>放到现实生活里，这把钳子每天都在救命。譬如街边小酒馆里原本坐着十位普通工薪族，人均年收入十万；突然推门走进一位千亿富豪，屋里十一人的“平均年收入”瞬间飙升到将近百亿，可那十位酒客的工资一分没涨。再譬如巨灾再保险和风险投资领域：只要赔付或收益服从长尾分布，表面上再诱人的“历史平均收益率”，只要碰上一次十年不遇甚至百年不遇的极端大回撤，就能让杠杆过高的机构一夜归零。遇到“均值光鲜、多数人亏钱”的游戏，先别问它平均赚多少，先问它的中位数和最大亏损底线在哪儿。</p>
+<p><strong>第二把钳子：核查信息生成与筛选规则（防蒙提霍尔型陷阱）。</strong>
+看到一个让人心动的条件概率，立刻把镜头往后拉远，去盯住那个给你递消息的人或算法。追问三个短问题：第一，这段消息是谁、在什么规则下挑出来给你看的？第二，如果真相是另一个版本，他还会说出同一句话吗（也就是比较似然比！）？第三，那些没被挑中、没能活下来走进你视野的失败样本去哪儿了？</p>
+<p>现实中这套障眼法比电视综艺精明百倍。一位创业导师登台演讲，宣布“我辅导过的学员八成拿到了融资”——你得立刻问：那些没拿到融资就关门大吉的学员，是不是早就从统计名单里被默默抹掉了？一本学术期刊今年连发二十篇“某新药有效率显著高于安慰剂”的论文，你得追问：抽屉里是不是压着另外三百份“没测出显著差异”因而遭拒稿的阴性报告？在人工智能推荐系统里，平台把最极端、最易激发愤怒的帖子优先推送到你眼前，让你误以为全世界天天都在吵架——其实它扮演的正是那位偏心眼的蒙蒂·霍尔，用眼睛专挑特定门打开给你看。不知道信息怎么筛出来的，就绝不敢随口喊出“三分之二”或“五五开”。</p>
+<p><strong>第三把钳子：核查连续测度与对称参数化（防贝特朗型陷阱）。</strong>
+只要题目里冒出“随机选一个数”“均匀分布”“完全无信息”这类字眼，立刻竖起汗毛。追问三个短问题：第一，这里的“随机”具体是靠哪一台物理机器、哪一段采样代码或哪套坐标参数生成的？第二，如果我把坐标做一次平方、取个对数或换成二维面积，原本的“均匀”是不是立刻变了模样？第三，在连续无穷空间里，总概率能不能真的归一化成 $1$——有没有偷偷使用两信封悖论里那种在 $(0, \infty)$ 上并不存在的幽灵均匀先验？</p>
+<p>这把钳子在现代工程和机器学习里同样锋利。举一个电脑三维渲染里天天会踩的坑：你想在三维球面上“均匀随机发射一条光线”。要是有新手图省事，直接让纬度角和经度角各自均匀抽签，渲染出来的光束会密密麻麻扎堆在南北两极，像一只刺猬——原因和贝特朗圆盘里飞镖扎堆外环一模一样，球面靠近赤道的面积远比两极宽阔。再比如，在做贝叶斯统计建模时，甲研究员对参数“标准差 $\sigma$”设均匀先验，乙研究员对“方差 $\sigma^2$”设均匀先验，两人明明都嘴上喊着“我毫无偏见”，算出来的后验区间却截然不同。写清生成代码和坐标参数化，是连续概率世界的第一条卫生守则。</p>
+<h3 id="sub-018">闭馆前的三道快问快答</h3>
+
+<p>在迈出出口大门之前，不妨借这三道一分钟小测验，试试你手里刚领到的三把钳子趁不趁手：</p>
+<ul>
+<li><strong>快问一</strong>：某小众加密赌局宣称“只要连翻倍押注，期望回报稳超十倍，哪怕连亏十次也能一次翻本”。掏哪把钳子？——<strong>第一把钳子</strong>。立刻问清你的本金上限与庄家赔付封顶：连亏二十次的概率并不为零，只要资金有限，高均值永远抵消不了爆仓归零。</li>
+<li><strong>快问二</strong>：一款电视相亲节目让你从十位嘉宾里先圈定一位，导演接着偷偷淘汰了八位“确定不合眼缘”的普通嘉宾，只留下一位条件极佳的对手问你换不换。掏哪把钳子？——<strong>第二把钳子</strong>。先暂缓喊换！先查清楚导演是不是<strong>知情且必定按固定规则保留候选人</strong>；如果导演只是为了收视率专门等你选错才把真命天子留到最后，那还真得换；如果他单纯靠抽签淘汰且刚好没淘汰掉你心仪的那位，概率又是另一回事。</li>
+<li><strong>快问三</strong>：一位同学想写程序从零到无穷大之间“等概率随机抽一个正整数”，然后测试它是不是素数。掏哪把钳子？——<strong>第三把钳子</strong>。别写代码了，这条需求在数学上直接违背可数可加性：正整数集上压根不存在均匀概率分布。必须先给定明确上限 $N$，再谈在 $\{1, 2, \dots, N\}$ 上均匀抽签。</li>
+</ul>
+<p>三道小考全过关，恭喜你正式从奇谈馆毕业。</p>
+<h3 id="sub-019">全章演进拓扑与诚实边界</h3>
+
+<p>为了让你把整座奇谈馆的三条思想支流一口气收入眼底，下面这张演化图串联起了从 1713 年圣彼得堡通信到 2000 年睡美人争议的全景脉络，以及它们各自汇入现代数学深水区的出口。</p>
+<div class="mermaid-wrap"><pre class="mermaid" data-mermaid-src="flowchart LR
+    A[&quot;概率直觉三大盲区&quot;] --&gt; B[&quot;期望发散陷阱: 圣彼得堡 1713-1738&quot;]
+    A --&gt; C[&quot;信息干预陷阱: 蒙提霍尔 1959-1995&quot;]
+    A --&gt; D[&quot;连续等可能陷阱: 贝特朗 1888-1889&quot;]
+    B --&gt; B1[&quot;1728 克拉默封顶 / 1738 丹尼尔对数效用&quot;]
+    B --&gt; B2[&quot;1777 布丰 2048 局实验 / 1945 费勒标度律&quot;]
+    B1 --&gt; B3[&quot;1934 门格尔超级悖论与 1947 有界期望效用&quot;]
+    C --&gt; C1[&quot;1959 加德纳三囚犯 / 1975 塞尔文命名&quot;]
+    C --&gt; C2[&quot;1990 莎凡特论战 / 1991 摩根条件剖解&quot;]
+    C2 --&gt; C3[&quot;Monty Fall 退回 1/2 与 2000 睡美人争议&quot;]
+    D --&gt; D1[&quot;随机端点 1/3 / 随机半径 1/2 / 随机中点 1/4&quot;]
+    D --&gt; D2[&quot;1930 两信封无均匀先验与第5卷第2章姊妹警钟&quot;]
+    D1 --&gt; D3[&quot;1973 杰恩斯变换群与 1994/2007 哲学争鸣&quot;]
+    B3 --&gt; E[&quot;三把拆雷钳: 交棒随机过程、肥尾金融与博弈论&quot;]
+    C3 --&gt; E
+    D3 --&gt; E">flowchart LR
+    A["概率直觉三大盲区"] --&gt; B["期望发散陷阱: 圣彼得堡 1713-1738"]
+    A --&gt; C["信息干预陷阱: 蒙提霍尔 1959-1995"]
+    A --&gt; D["连续等可能陷阱: 贝特朗 1888-1889"]
+    B --&gt; B1["1728 克拉默封顶 / 1738 丹尼尔对数效用"]
+    B --&gt; B2["1777 布丰 2048 局实验 / 1945 费勒标度律"]
+    B1 --&gt; B3["1934 门格尔超级悖论与 1947 有界期望效用"]
+    C --&gt; C1["1959 加德纳三囚犯 / 1975 塞尔文命名"]
+    C --&gt; C2["1990 莎凡特论战 / 1991 摩根条件剖解"]
+    C2 --&gt; C3["Monty Fall 退回 1/2 与 2000 睡美人争议"]
+    D --&gt; D1["随机端点 1/3 / 随机半径 1/2 / 随机中点 1/4"]
+    D --&gt; D2["1930 两信封无均匀先验与第5卷第2章姊妹警钟"]
+    D1 --&gt; D3["1973 杰恩斯变换群与 1994/2007 哲学争鸣"]
+    B3 --&gt; E["三把拆雷钳: 交棒随机过程、肥尾金融与博弈论"]
+    C3 --&gt; E
+    D3 --&gt; E</pre></div>
+<p>合上这张拓扑图之前，还有一件关乎诚实的功课必须做完。许多人爱把概率悖论讲成“高智商酒桌脑筋急转弯”，仿佛看完笑一笑就翻篇了。其实它们每一条，都在二十世纪和二十一世纪的真实工程、金融与科研事故里留下了昂贵的学费账单。把这份跨章对接与诚实边界，完整锁进全章最后一只硬核注记盒里。</p>
+<aside class="callout callout-note"><div class="callout-title"><span class="callout-badge">NOTE</span><span class="callout-title-text"><strong>【硬核注记 / 直觉透视】</strong></span></div><div class="callout-body"><p><strong>奇谈馆的三类现实对应与跨卷交棒路线</strong>
+- <strong>期望发散与极端肥尾（交棒第5卷第9章与第5卷第10章）</strong>：现代金融市场、巨灾保险与互联网流量分配往往不服从温和的正态钟形曲线，而是潜伏着类似圣彼得堡游戏的肥尾分布。一旦传统均值方差框架失灵，机构就会在十年风平浪静中低估一次足以令其破产的极端崩盘。与此同时，冯·诺依曼（1903—1957）与摩根斯特恩（1902—1977）在 1947 年建立的期望效用公理，将在第5卷第10章的博弈论与机制设计里开花结果；而丹尼尔·卡尼曼（1934—2024）与阿莫斯·特沃斯基（1937—1996）揭示的前景理论也诚实提醒我们：即便理论划清了理性定价边界，真实市场仍由带着情绪与损失厌恶的人类共同博弈。
+- <strong>信息筛选与观测偏差（呼应第5卷第5章）</strong>：医学筛查里的误诊率错觉、推荐算法造成的回音室统计，以及学术期刊偏爱发表“显著阳性结果”引发的可重复性危机，在骨架上全都是蒙提霍尔的变体——数据在抵达你的双眼之前，已经经过了一只知情或不自知的筛选之手。
+- <strong>先验测度与坐标参数化（回扣第5卷第4章并交棒第5卷第7章至第8章）</strong>：在贝叶斯推断里，换一套参数写“均匀无信息先验”往往会改变后验结论，这逼出了哈罗德·杰弗里斯在 1946 年提出的不变先验（第5卷第4章已详述）；而在即将展开的连续时间布朗运动与高维随机微积分里，怎么在无穷维函数空间上选对测度、又如何防范看似无害的坐标变换改写物理定律（如伊藤积分与斯特拉托诺维奇积分的分叉），正是第5卷第7章与第5卷第8章的主战场。</p></div></aside>
+<h3 id="sub-020">走出奇谈馆：直觉误区与诊断钥匙的最后对照</h3>
+
+<p>黄铜大门在身后缓缓合拢。阳光洒在馆外的石阶上，这些看似折磨人的奇谈，其实并非怪癖藏品，而是给大脑接种的一剂免疫疫苗。它们没有动摇第5卷第1章到第4章打下的地基，反而替它剥去了虚浮的直觉糖衣，露出冷硬可靠的骨架。临别前，把整座展馆凝练成三组正面对照：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>直觉误区</th>
+<th>诊断钥匙（三把拆雷钳）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把发散的期望值当作现实公道价</td>
+<td><strong>第一把钳子</strong>：核查均值是否收敛、中位数与典型爬坡线在哪、资金有无封顶</td>
+</tr>
+<tr>
+<td>看到剩下两个选项就默认五五开</td>
+<td><strong>第二把钳子</strong>：追问信息经谁按何规则筛选、比较似然比与沉默样本去向</td>
+</tr>
+<tr>
+<td>以为连续空间自带唯一的“均匀”</td>
+<td><strong>第三把钳子</strong>：显式写清生成机制、坐标参数化与概率空间 $(\Omega, \mathcal{F}, P)$</td>
+</tr>
+</tbody>
+</table></div>
+<p>1713 年敲打“只盯均值”的贪婪，1888 年敲打“以为连续世界自带均匀”的懒惰，1990 年敲打“只看结果不管筛选”的轻率，2000 年睡美人问题更坦荡提醒人类连“自我定位信念”都尚无终局。</p>
+<p>带着这三把清醒的拆雷钳往前走吧。接下来推开的大门，不再是一张静态赌桌或一只孤立圆盘，而是<strong>时间开始流动的随机宇宙</strong>。第5卷第7章里，俄罗斯数学家将用《叶甫盖尼·奥涅金》的两万个字母证明无记忆链条的魔力，花粉粒则要在显微镜下拖着锯齿轨迹狂舞出布朗运动。直觉的风浪才刚刚开始，而这一次，你已经清醒多了。</p>
+<h2>参考资料与史料来源</h2>
+<ol>
+<li><strong>Bernoulli, D. (1738)</strong>. <em>Specimen theoriae novae de mensura sortis</em>. Commentarii Academiae Scientiarum Imperialis Petropolitanae, Tomus V, 175–192. （英译：Louise Sommer, 1954, <em>Econometrica</em>, 22(1), 23–36；附卡尔·门格尔与威廉·鲍莫尔评注）</li>
+<li><strong>Montmort, P. R. de (1713)</strong>. <em>Essay d'analyse sur les jeux de hasard</em> (2nd ed., 含 1713 年 9 月 9 日尼古拉斯·伯努利来信；加布里埃尔·克拉默 1728 年 5 月致尼古拉斯通信亦见后世伯努利全集与丹尼尔 1738 年论文附注引录).</li>
+<li><strong>Buffon, G.-L. L. (1777)</strong>. <em>Essai d'arithmétique morale</em>. Supplément à l'Histoire naturelle, Tome IV.（记录 2,048 局实物抛币，总派彩 10,057 埃居）</li>
+<li><strong>Bertrand, J. (1888/1889)</strong>. <em>Calcul des probabilités</em>. Paris: Gauthier-Villars.（1888 年初印、1889 年扉页刊行，第 4—5 页首载随机弦奇论）</li>
+<li><strong>Kraitchik, M. (1930)</strong>. <em>La mathématique des jeux</em>. Bruxelles: Stevens Frères.（领带悖论原型）</li>
+<li><strong>Menger, K. (1934)</strong>. <em>Das Unsicherheitsmoment in der Wertlehre</em>. Zeitschrift für Nationalökonomie, 5(4), 459–485.</li>
+<li><strong>von Neumann, J., &amp; Morgenstern, O. (1944 / 1947)</strong>. <em>Theory of Games and Economic Behavior</em> (2nd ed., 1947 附录公理化期望效用). Princeton University Press.</li>
+<li><strong>Feller, W. (1945)</strong>. Note on the law of large numbers and "fair" games. <em>The Annals of Mathematical Statistics</em>, 16(3), 301–304. 亦见其 <em>An Introduction to Probability Theory and Its Applications</em>, Vol. I, Ch. X, §4.</li>
+<li><strong>Gardner, M. (1959, Oct)</strong>. Mathematical Games: Problems involving questions of probability and ambiguity (Three Prisoners Problem). <em>Scientific American</em>, 201(4).</li>
+<li><strong>Jaynes, E. T. (1973)</strong>. The well-posed problem. <em>Foundations of Physics</em>, 3(4), 477–492.</li>
+<li><strong>Selvin, S. (1975)</strong>. A problem in probability; On the Monty Hall problem. <em>The American Statistician</em>, 29(1), 67; 29(3), 134.</li>
+<li><strong>Samuelson, P. A. (1977)</strong>. St. Petersburg paradoxes: Defanged, dissected, and historically described. <em>Journal of Economic Literature</em>, 15(1), 24–55.</li>
+<li><strong>vos Savant, M. (1990, Sep 9)</strong>. Ask Marilyn. <em>Parade</em> magazine.（刊出 Craig F. Whitaker 来信及换门三分之二解答）</li>
+<li><strong>Morgan, J. P., Chaganty, N. R., Dahiya, R. C., &amp; Doviak, M. J. (1991)</strong>. Let's make a deal: The player's dilemma. <em>The American Statistician</em>, 45(4), 284–289.</li>
+<li><strong>Marinoff, L. (1994)</strong>. A resolution of Bertrand's paradox. <em>Philosophy of Science</em>, 61(1), 1–24.</li>
+<li><strong>Hoffman, P. (1998)</strong>. <em>The Man Who Loved Only Numbers: The Story of Paul Erdős and the Search for Mathematical Truth</em>. Hyperion.（收录瓦佐尼与埃尔德什三门模拟掌故）</li>
+<li><strong>Elga, A. (2000)</strong>. Self-locating belief and the Sleeping Beauty problem. <em>Analysis</em>, 60(2), 143–147.</li>
+<li><strong>Shackel, N. (2007)</strong>. Bertrand's paradox and the principle of indifference. <em>Philosophy of Science</em>, 74(2), 150–175.</li>
+<li><strong>UC Berkeley School of Public Health / Amstat (2026)</strong>. Steve Selvin (July 4, 1941 – September 30, 2026) obituary and biography verification.</li>
+</ol>
+    </article>
+    <nav class="pager" aria-label="章节翻页">
+      <a class="pager-card prev" id="pager-prev" href="vol05_ch05.html"><span class="pager-dir">← 上一章</span><span class="pager-title">第 5 章 统计学的暗礁：辛普森悖论、基础概率谬误与 p 值的误用危机</span></a>
+      <a class="pager-card home" href="index.html">全书目录</a>
+      <a class="pager-card next" id="pager-next" href="vol05_ch07.html"><span class="pager-dir">下一章 →</span><span class="pager-title">第 7 章 无记忆的马尔可夫链与花粉狂舞：爱因斯坦、维纳与布朗运动</span></a>
+    </nav>
+  </div>
+</main>
+<nav class="toc" id="toc" aria-label="本章目录"><div class="toc-title"><span>本章目录</span><button type="button" class="toc-close-btn" id="toc-close" title="隐藏本章目录">隐藏</button></div><ul><li><a class="" href="#sec-01">第一节：圣彼得堡悖论——期望无穷大的赌局、效用革命与费勒的 $\frac{1}{2}\log_2 N$ 标尺</a></li><li><a class="toc-sub" href="#sub-001">推开概率奇谈馆的黄铜大门</a></li><li><a class="toc-sub" href="#sub-002">第一展厅：抛一枚硬币，赌场就得破产？</a></li><li><a class="toc-sub" href="#sub-003">布丰的 2,048 局实物抛币与费勒的缓慢标尺</a></li><li><a class="toc-sub" href="#sub-004">对数没能杀死怪物：门格尔、冯·诺依曼与现实定价</a></li><li><a class="" href="#sec-02">第二节：蒙提霍尔三门问题——一万封愤怒来信、埃尔德什的屈服与主持人的信息之手</a></li><li><a class="toc-sub" href="#sub-005">从三囚犯谜题到一万封咆哮来信</a></li><li><a class="toc-sub" href="#sub-006">从一百扇门到贝叶斯：拆穿三扇门的魔术</a></li><li><a class="toc-sub" href="#sub-007">面板 B 实测与“无条件三分之二”的破产</a></li><li><a class="toc-sub" href="#sub-008">为什么聪明的大脑也会在这里集体宕机？</a></li><li><a class="" href="#sec-03">第三节：贝特朗奇论——当“随机画一条弦”同时算出三分之一、二分之一与四分之一</a></li><li><a class="toc-sub" href="#sub-009">巴黎教室里炸碎“等可能”的粉笔头</a></li><li><a class="toc-sub" href="#sub-010">三台物理机器：三分之一、二分之一与四分之一</a></li><li><a class="toc-sub" href="#sub-011">庞加莱的沉思与球面上的姊妹警钟</a></li><li><a class="toc-sub" href="#sub-012">扔稻草能终结战争吗？杰恩斯与两位哲学家的交锋</a></li><li><a class="" href="#sec-04">第四节：奇谈馆的偏厅——两信封悖论、睡美人苏醒之谜与“等可能”的幽灵</a></li><li><a class="toc-sub" href="#sub-013">偏厅一：永远值得换？两信封悖论的障眼法</a></li><li><a class="toc-sub" href="#sub-014">偏厅二：星期一醒来的睡美人，硬币朝上的概率是多少？</a></li><li><a class="toc-sub" href="#sub-015">偏厅的回音：三大展品并非各自孤岛</a></li><li><a class="" href="#sec-05">第五节：三把拆雷钳与诚实边界——走出直觉泥潭，迈向随机过程与重尾风暴</a></li><li><a class="toc-sub" href="#sub-016">出口大厅：五座奇谈的总诊断矩阵</a></li><li><a class="toc-sub" href="#sub-017">装进口袋的三把拆雷钳</a></li><li><a class="toc-sub" href="#sub-018">闭馆前的三道快问快答</a></li><li><a class="toc-sub" href="#sub-019">全章演进拓扑与诚实边界</a></li><li><a class="toc-sub" href="#sub-020">走出奇谈馆：直觉误区与诊断钥匙的最后对照</a></li></ul></nav>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="图片放大预览">
+  <img id="lightbox-img" src="" alt="" />
+  <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+<div class="search-backdrop" id="search-backdrop">
+  <div class="search-modal" role="dialog" aria-label="站内搜索">
+    <div class="search-input-wrap">
+      <span>🔍</span>
+      <input type="search" id="search-input" placeholder="搜索章节、小节、数学家或术语（支持 Ctrl+K / 快捷键 /）…" autocomplete="off" />
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+<script src="search-index.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
